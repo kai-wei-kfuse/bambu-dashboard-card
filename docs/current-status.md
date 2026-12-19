@@ -29,6 +29,9 @@ rendered three tiles using live HA registry and selected state data, and
 opened a read-only Mega detail with ETA and temperatures. No printer command
 was sent. Browser display and camera playback were not verified by this check.
 
+The final branch passed all 160 tests across 21 files, type checking and a
+production build. The rebuilt module matched the deployed file by SHA256.
+
 ## Initial implementation
 
 Implemented: complete multi-printer dashboard, device/entity discovery, complete parameter search, camera rendering, AMS and external spools, current-project cover, light/speed/print service integration, cached files and 3MF preflight, explicit command confirmation, and the visual editor.

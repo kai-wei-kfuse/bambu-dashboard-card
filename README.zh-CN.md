@@ -4,7 +4,7 @@
 
 **开发版新增创想三维只读监控**（尚未包含在 v0.1.1）。可与拓竹同屏查看任务、进度、预计完成时间、喷嘴与热床温度、故障码和摄像头。已验证 Ender-3 V3 Mega（F027）的实机数据上报；摄像头需单独接入验证。
 
-1. 在 HACS 安装 Creality WebSocket Integration，重启 HA。对照开发的 0.9.10 要求 HA 2026.7.0 或更高版本。
+1. 在 HACS 安装 Creality WebSocket Integration。若 HACS 提示需要重启，请重启 HA。本次验证使用的集成版本 0.9.10 要求 HA 2026.7.0 或更高版本。
 2. 在「设置 → 设备与服务 → 添加集成」中搜索该集成，填写打印机局域网 IP。确认打印状态和温度会更新，仅添加设备成功不足以确认兼容。
 3. 按[安装说明](docs/installation.md#creality-monitoring-development-build)加载本分支构建的 JS，保留原有仪表盘。使用手动筛选时需在编辑器勾选新设备。小米摄像头接入 HA 后，在该打印机的「外接摄像头」中选择。
 

@@ -25,14 +25,15 @@ Release v0.1.1 is a public milestone for early use, not a claim that all hardwar
 
 ## Creality monitoring (development build)
 
-1. Install **Creality WebSocket Integration** in HACS and restart HA. The
-   integration version used for development (0.9.10) requires HA 2026.7.0+.
+1. Install **Creality WebSocket Integration** in HACS. Restart HA if HACS
+   prompts you to. The tested integration version (0.9.10) requires HA 2026.7.0+.
 2. In **Settings → Devices & services → Add integration**, choose that
    integration and enter the printer's LAN IP or hostname. HA must reach
    the printer on TCP 9999. The setup probe checks connectivity only.
    Confirm **Print status** is enabled and reports a real state, then compare
-   temperatures and progress with the printer during a normal job. The
-   upstream compatibility list does not explicitly include Ender-3 V3 Mega.
+   temperatures and progress with the printer during a normal job. We verified
+   telemetry on an Ender-3 V3 Mega (F027) with HA 2026.10.2. During warm-up,
+   the card shows **Estimating…** while progress and remaining time are both zero.
 3. Use this branch's `dist/bambu-dashboard-card.js`, not the v0.1.1 release.
    Copy it to `<config>/www/bambu-dashboard/bambu-dashboard-card.js`. In
    **Settings → Dashboards → Resources**, record the current resource URL
