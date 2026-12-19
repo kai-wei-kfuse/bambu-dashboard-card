@@ -11,7 +11,15 @@ describe('cached project protocol', () => {
   it('rejects traversal and malformed API results rather than returning an empty list', () => {
     for (const path of ['SERIAL/prints/../secret', '/SERIAL/prints/a', 'SERIAL/prints/a\\b']) expect(() => cacheLocation(path)).toThrow();
     expect(() => validateFileList({ error: 'failed' })).toThrow();
-    expect(() => validateFileList({ files: [{ ...project, size: 0 }] })).toThrow();
+    for (const size of [-1, 1.5, '0', null, undefined, Number.MAX_SAFE_INTEGER + 1]) {
+      expect(() => validateFileList({ files: [project, { ...project, size }] })).toThrow('size');
+    }
+    expect(() => validateFileList({ files: [{ ...project, size: 0, path: 'S/prints/../private' }] })).toThrow('path');
+  });
+  it('keeps empty entries visible even if every cached file is empty', () => {
+    const empty = { ...project, size: 0 };
+    expect(validateFileList({ files: [empty] })).toEqual([empty]);
+    expect(validateFileList({ files: [] })).toEqual([]);
   });
   it('honors legacy paths and only accepts successful file-check statuses', () => {
     expect(remoteProjectPath(project, { status: 'use_legacy_path', detail: '/cache/project.3mf' })).toBe('cache/project.3mf');

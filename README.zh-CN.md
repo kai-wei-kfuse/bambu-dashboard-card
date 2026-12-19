@@ -2,13 +2,13 @@
 
 一套用于 Home Assistant 的拓竹多机可视化仪表盘，包含可复用的原生自定义卡片和完整仪表盘配置。
 
-**开发版新增创想三维只读监控**（尚未包含在 v0.1.1）。可与拓竹同屏查看任务、进度、预计完成时间、喷嘴与热床温度、故障码和摄像头。已验证 Ender-3 V3 Mega（F027）的实机数据上报；摄像头需单独接入验证。
+**[v0.2.0](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.2.0) 新增创想三维只读监控**，可与拓竹同屏查看任务、进度、预计完成时间、喷嘴与热床温度和故障码。面板内置 [60 份语言包](docs/installation.md#languages)，默认跟随 HA，也可以在编辑器里切换。感谢 @Ralle1968 贡献德语翻译。多数新增语言使用了机器翻译，欢迎校正。
 
 1. 在 HACS 安装 Creality WebSocket Integration。若 HACS 提示需要重启，请重启 HA。本次验证使用的集成版本 0.9.10 要求 HA 2026.7.0 或更高版本。
 2. 在「设置 → 设备与服务 → 添加集成」中搜索该集成，填写打印机局域网 IP。确认打印状态和温度会更新，仅添加设备成功不足以确认兼容。
-3. 按[安装说明](docs/installation.md#creality-monitoring-development-build)加载本分支构建的 JS，保留原有仪表盘。使用手动筛选时需在编辑器勾选新设备。小米摄像头接入 HA 后，在该打印机的「外接摄像头」中选择。
+3. 在 HACS 中将面板更新到 v0.2.0，刷新前端即可保留原有仪表盘。使用手动筛选时需在编辑器勾选新设备。摄像头单独接入 HA 后，在该打印机的「外接摄像头」中选择。
 
-**当前版本：[v0.1.1](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.1.1)**，早期试用与反馈版本。已在 HA 2026.10.2、ha-bambulab 2.2.26、A1 / AMS Lite 上验证界面和数据；实体打印控制、真实外接摄像头以及包括 P2S 在内的更多机型仍待真机验收。
+已在 HA 2026.10.2 上验证 A1 / AMS Lite 和 Ender-3 V3 Mega（F027）的实机数据。实体打印控制、外接摄像头播放和更多机型仍待真机验收。
 
 [English](README.md) · [通过 HACS 添加](https://my.home-assistant.io/redirect/hacs_repository/?owner=kai-wei-kfuse&repository=bambu-dashboard-card&category=plugin) · [反馈问题](https://github.com/kai-wei-kfuse/bambu-dashboard-card/issues/new/choose)
 
@@ -40,6 +40,8 @@
 ## 最近文件与打印历史
 
 文件列表展示插件保留的缓存项目，排序时间是缓存文件修改时间。这不是完整打印历史。完整云端历史与持久化不属于当前版本范围。
+
+0 字节的文件会单独标记，无法下载或重打，不影响其他项目。修复缓存后刷新列表即可恢复操作。感谢 @normanrade 提供复现步骤。
 
 温度趋势和近期事件读取 HA History / Recorder 已记录的对应打印机实体。近期事件是状态变化，不是完整打印履历；卡片不会修改 Recorder 配置。累计使用时长来自集成估算，不代表部件寿命。详见[诊断与历史说明](docs/installation.md#diagnostics-and-recorded-history)。
 

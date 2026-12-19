@@ -1,11 +1,26 @@
 # Current status
 
+## v0.2.0 — 2026-12-19
+
+Stage 2 v1.19 ships Creality monitoring, the zero-byte cache fix and 60
+bundled locales. See [ADR 011](adr/011-cache-and-locales.md) and the
+[translation guide](translations.md). Most new translations are initial
+machine-assisted drafts, not a claim of native-speaker review.
+
+179 tests across 22 files, type checking and the production build passed.
+The cache regression covers 55 usable files and one empty entry, plus
+recovery on refresh. Chromium loaded the production module with synthetic HA
+data at 360 and 1280 CSS pixels. All 60 locales rendered the overview and
+recent files, including disabled actions for empty files and RTL direction
+for four locales. No printer or phone commands were sent. Live Mega media
+and a clean HACS installation remain separate acceptance items.
+
 ## Creality monitoring — 2026-12-19 (development build)
 
 Stage 2 v1.17 adds read-only ha_creality_ws discovery and monitoring alongside
 Bambu, per [ADR 010](adr/010-creality-monitoring.md). Reviewed against
-ha_creality_ws 0.9.10 (58c0081). The [setup guide](installation.md#creality-monitoring-development-build)
-distinguishes this build from the published v0.1.1.
+ha_creality_ws 0.9.10 (58c0081). The [setup guide](installation.md#creality-monitoring)
+describes the integration introduced in v0.2.0.
 
 159 tests across 21 files, type checking and production build passed. A
 synthetic HA session loaded the built module in happy-dom, opened the Chinese

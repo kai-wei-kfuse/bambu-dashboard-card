@@ -41,6 +41,12 @@ export function fileApiPath(path: string): string {
   return `/api/bambu_lab/file_cache/${parts.map(encodeURIComponent).join('/')}`;
 }
 
+// An empty file is valid cache metadata, but cannot be downloaded or printed.
+export function hasProjectContent(size: unknown): boolean {
+  if (typeof size !== 'number' || !Number.isSafeInteger(size) || size < 0) throw new Error('Invalid cached-project size.');
+  return size > 0;
+}
+
 export function validateFileList(value: unknown): CachedProject[] {
   if (typeof value !== 'object' || value === null || !('files' in value) || !Array.isArray(value.files)) {
     throw new Error('The cached-project API returned an invalid response.');
@@ -51,7 +57,7 @@ export function validateFileList(value: unknown): CachedProject[] {
     for (const field of ['filename', 'path', 'modified', 'printer_serial', 'printer_device_id', 'printer_name', 'printer_model']) {
       if (typeof record[field] !== 'string') throw new Error(`Cached project is missing ${field}.`);
     }
-    if (typeof record.size !== 'number' || !Number.isSafeInteger(record.size) || record.size <= 0) throw new Error('Invalid cached-project size.');
+    hasProjectContent(record.size);
     cacheLocation(record.path as string);
     return record as unknown as CachedProject;
   });

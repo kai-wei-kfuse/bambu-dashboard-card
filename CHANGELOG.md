@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-19
+
+- Recent files ([#7](https://github.com/kai-wei-kfuse/bambu-dashboard-card/issues/7), reported by @normanrade): a zero-byte file no longer prevents valid projects from loading. It stays visible with a warning and cannot be downloaded or printed.
+- Languages ([#8](https://github.com/kai-wei-kfuse/bambu-dashboard-card/issues/8)): thanks to @Ralle1968 for German UI and reminder translations. The dashboard now bundles 60 locales, including machine-assisted first drafts, regional matching and four right-to-left layouts.
 
 - Monitor Creality printers registered through ha_creality_ws alongside Bambu printers. Includes job, progress, time, temperature trends, faults, history and camera selection. Creality commands are not exposed. Verified Ender-3 V3 Mega telemetry on HA 2026.10.2; camera playback remains unverified.
+- Validation: 179 tests, type checking, production build and Chromium smoke checks of the overview and file list in all 60 locales at 360px and 1280px.
 
 ## 0.1.1 — 2026-11-23
 

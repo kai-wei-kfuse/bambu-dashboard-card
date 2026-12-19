@@ -1,3 +1,5 @@
+import type { Language } from '../ui/i18n';
+
 export interface HassEntity {
   entity_id: string;
   state: string;
@@ -60,7 +62,7 @@ export interface CardConfig {
   discovery?: 'auto' | 'selected';
   devices?: string[];
   default_device?: string;
-  language?: 'auto' | 'en' | 'zh' | 'da';
+  language?: 'auto' | Language;
 }
 
 export interface RegistrySnapshot {

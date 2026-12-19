@@ -1,8 +1,8 @@
 # Stage 2 — completion notifications and release validation
 
-Version: 1.18
+Version: 1.19
 
-## Current Plan (v1.18)
+## Current Plan (v1.19)
 
 The prior Stage 2 release-validation-only scope in development order v1.0 is superseded by the user-requested notification scope in [change proposal 002](../initial-changes/002-completion-notifications.md) and [ADR 002](../adr/002-native-completion-notifications.md). Existing release checks remain required.
 
@@ -30,6 +30,7 @@ The prior Stage 2 release-validation-only scope in development order v1.0 is sup
 - [x] Add read-only ha_creality_ws monitoring and verify mixed-fleet isolation (v1.17, [ADR 010](../adr/010-creality-monitoring.md)).
 - [x] Verify Mega telemetry, temperature history and mixed-device discovery on HA (v1.18).
 - [ ] Verify live camera playback and preview images on the Mega.
+- [x] Prepare v0.2.0 (v1.19): isolate empty cached files, include the German contribution and 60 bundled locales, and ship Creality monitoring. See [ADR 011](../adr/011-cache-and-locales.md). The GitHub Release records publication and assets.
 - [ ] Publish a stable release after the remaining validation.
 
 ## Revision History
@@ -55,3 +56,4 @@ The prior Stage 2 release-validation-only scope in development order v1.0 is sup
 | 1.16 | 2026-10-23 | User requested a stage milestone for everyday use. Prepare v0.1.0 distribution and publication while retaining uncompleted stable-release validation. This is a release/checklist clarification; architecture and implemented scope are unchanged. |
 | 1.17 | 2026-12-19 | Extend Stage 2 with read-only Creality monitoring per proposal 003 and ADR 010. Preserve existing Bambu commands and release checks. |
 | 1.18 | 2026-12-19 | Record successful HA telemetry and mixed-fleet verification separately from pending media checks. |
+| 1.19 | 2026-12-19 | Add the v0.2.0 milestone and the cache and localization changes from issues #7 and #8 per ADR 011. Hardware and clean-install acceptance stay open. |

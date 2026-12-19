@@ -1,11 +1,15 @@
 import { asError } from './catalog';
 import type { EntityBinding, Printer } from '../domain/printers';
 import { canStart, isAvailable, isBambu } from '../domain/printers';
-import { cacheLocation, fileApiPath, remoteProjectPath, validateFileList, validatePrintOptions } from '../domain/projects';
+import { cacheLocation, fileApiPath, hasProjectContent, remoteProjectPath, validateFileList, validatePrintOptions } from '../domain/projects';
 import type { CachedProject, PrintOptions } from '../domain/projects';
 import type { HomeAssistant } from './types';
 
 export interface UploadProgress { sent: number; total: number }
+
+function requireContent(size: number): void {
+  if (!hasProjectContent(size)) throw new Error('The cached project is empty (0 B).');
+}
 
 export class BambuClient {
   constructor(private hass: HomeAssistant) {}
@@ -19,11 +23,14 @@ export class BambuClient {
     }
   }
 
-  async fileBytes(path: string): Promise<Uint8Array> {
+  async fileBytes(file: CachedProject): Promise<Uint8Array> {
+    requireContent(file.size);
     if (typeof this.hass.fetchWithAuth !== 'function') throw new Error('This HA frontend does not expose authenticated file requests.');
-    const response = await this.hass.fetchWithAuth(fileApiPath(path));
+    const response = await this.hass.fetchWithAuth(fileApiPath(file.path));
     if (!response.ok) throw new Error(`Cached file request failed: HTTP ${response.status}.`);
-    return new Uint8Array(await response.arrayBuffer());
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    requireContent(bytes.byteLength);
+    return bytes;
   }
 
   async press(printer: Printer, action: 'pause' | 'resume' | 'stop'): Promise<void> {
@@ -60,7 +67,7 @@ export class BambuClient {
     if (!printer.serial) throw new Error('The target printer serial is missing from the device registry.');
     if (!canStart(printer)) throw new Error('The target printer is not idle.');
     cacheLocation(file.path);
-    if (!Number.isSafeInteger(file.size) || file.size <= 0) throw new Error('Invalid cached-project size.');
+    requireContent(file.size);
     const targetSerial = printer.serial;
     const unsubscribe = await this.hass.connection.subscribeEvents((event) => {
       const data = event.data;

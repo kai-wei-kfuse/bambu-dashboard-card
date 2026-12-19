@@ -1,6 +1,6 @@
 {
   "name": "bambu-dashboard-card",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "A complete, device-aware Bambu Lab dashboard for Home Assistant.",
   "type": "module",

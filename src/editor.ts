@@ -4,7 +4,7 @@ import { catalogFor } from './ha/catalog';
 import type { CatalogState } from './ha/catalog';
 import { discoverPrinters } from './domain/printers';
 import type { CardConfig, HomeAssistant, Unsubscribe } from './ha/types';
-import { languageFor, text } from './ui/i18n';
+import { catalogs, languageFor, languages, text } from './ui/i18n';
 import { syncSelectValues } from './ui/select-values';
 
 export class BambuDashboardEditor extends LitElement {
@@ -57,9 +57,9 @@ export class BambuDashboardEditor extends LitElement {
     const defaultDevice = this._config.default_device || 'auto';
     const customMissing = defaultDevice !== 'auto' && defaultDevice !== 'overview' && !availablePrinters.some((printer) => printer.id === defaultDevice);
     return html`<label>${t('title')}<input type="text" .value=${this._config.title || ''} @input=${(event: Event) => this.change({ title: (event.target as HTMLInputElement).value })}/></label>
-      <label>${t('language')}<select data-value=${this._config.language || 'auto'} @change=${(event: Event) => this.change({ language: (event.target as HTMLSelectElement).value as CardConfig['language'] })}><option value="auto">${t('automatic')}</option><option value="en">English</option><option value="zh">简体中文</option><option value="da">Dansk</option></select></label>
+      <label>${t('language')}<select data-value=${this._config.language || 'auto'} @change=${(event: Event) => this.change({ language: (event.target as HTMLSelectElement).value as CardConfig['language'] })}><option value="auto">${t('automatic')}</option>${languages.map((code) => html`<option value=${code} lang=${code}>${catalogs[code].name}</option>`)}</select></label>
       <label class="check"><input type="checkbox" .checked=${this._config.discovery === 'selected'} @change=${(event: Event) => this.change({ discovery: (event.target as HTMLInputElement).checked ? 'selected' : 'auto', devices: this._config.devices || [] })}/>${t('selectedDevices')}</label>
-      ${this._config.discovery === 'selected' ? html`${printers.map((printer) => html`<div class="row"><label class="check"><input type="checkbox" .checked=${devices.includes(printer.id)} @change=${(event: Event) => this.change({ devices: (event.target as HTMLInputElement).checked ? [...devices, printer.id] : devices.filter((id) => id !== printer.id) })}/>${printer.name} <small>${printer.model}</small></label>${devices.includes(printer.id) ? html`<button aria-label="Move up" @click=${() => this.move(printer.id, -1)}>↑</button><button aria-label="Move down" @click=${() => this.move(printer.id, 1)}>↓</button>` : nothing}</div>`)}` : html`<small>${t('allPrinters')} · ${printers.length}</small>`}
+      ${this._config.discovery === 'selected' ? html`${printers.map((printer) => html`<div class="row"><label class="check"><input type="checkbox" .checked=${devices.includes(printer.id)} @change=${(event: Event) => this.change({ devices: (event.target as HTMLInputElement).checked ? [...devices, printer.id] : devices.filter((id) => id !== printer.id) })}/>${printer.name} <small>${printer.model}</small></label>${devices.includes(printer.id) ? html`<button aria-label=${t('moveUp')} @click=${() => this.move(printer.id, -1)}>↑</button><button aria-label=${t('moveDown')} @click=${() => this.move(printer.id, 1)}>↓</button>` : nothing}</div>`)}` : html`<small>${t('allPrinters')} · ${printers.length}</small>`}
       <label>${t('defaultView')}<select aria-label=${t('defaultView')} data-value=${defaultDevice} @change=${(event: Event) => this.change({ default_device: (event.target as HTMLSelectElement).value })}><option value="auto">${t('defaultViewAuto')}</option><option value="overview">${t('allPrinters')}</option>${customMissing ? html`<option value=${defaultDevice}>${defaultDevice}</option>` : nothing}${availablePrinters.map((printer) => html`<option value=${printer.id}>${printer.name} · ${printer.model}</option>`)}</select></label>
       ${this._catalog.error ? html`<p class="error">${this._catalog.error.message}</p>` : nothing}`;
   }
