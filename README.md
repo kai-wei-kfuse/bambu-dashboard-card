@@ -2,7 +2,7 @@
 
 A multi-printer dashboard for Home Assistant, built with TypeScript and Lit. Manage Bambu printers with [ha-bambulab](https://github.com/greghesp/ha-bambulab).
 
-**Development build:** [Creality monitoring](docs/installation.md#creality-monitoring-development-build) adds read-only printers from ha_creality_ws alongside Bambu printers. This feature is not in v0.1.1. Ender-3 V3 Mega hardware compatibility remains unverified.
+**Development build:** [Creality monitoring](docs/installation.md#creality-monitoring-development-build) adds read-only printers from ha_creality_ws alongside Bambu printers. This feature is not in v0.1.1. Verified live WebSocket telemetry on an Ender-3 V3 Mega (F027); camera playback remains a separate check.
 
 **Current release: [v0.1.1](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.1.1)** — early-use milestone. Tested with HA 2026.10.2 and ha-bambulab 2.2.26 on A1 / AMS Lite. Physical printer controls, real external-camera playback and broader models including P2S still need hardware validation.
 

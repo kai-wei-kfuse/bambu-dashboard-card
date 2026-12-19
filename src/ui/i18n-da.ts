@@ -151,6 +151,7 @@ export const da: Record<Message, string> = {
   remaining: 'Tilbage',
   estimatedFinish: 'Forventet færdig',
   estimatePaused: 'Genberegnes når printet genoptages',
+  estimatePending: 'Beregner…',
   haName: 'HA-navn',
   hourUnit: 't',
   minuteUnit: 'min',

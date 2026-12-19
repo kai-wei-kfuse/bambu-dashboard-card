@@ -10,7 +10,15 @@ distinguishes this build from the published v0.1.1.
 159 tests across 21 files, type checking and production build passed. A
 synthetic HA session loaded the built module in happy-dom, opened the Chinese
 Mega detail view, updated progress and refreshed the preview without a
-printer command. Real Mega connectivity, live data and media remain unverified.
+printer command.
+
+A subsequent read-only check confirmed a real Mega reports model F027 and
+emits live WebSocket telemetry. The upstream 0.9.10 decoder recognized a
+running job during warm-up with both progress and remaining seconds at zero.
+The card now shows the Mega model name and waits for an estimate in that
+state. Verified with 35 targeted tests, type checking, a production build
+and a live frame mapped into a synthetic HA registry. This checks the printer
+and frontend independently of HA installation and camera playback.
 
 ## Initial implementation
 

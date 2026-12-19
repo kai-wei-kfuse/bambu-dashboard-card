@@ -152,6 +152,7 @@ const messages = {
   remaining: ['Remaining', '剩余时间'],
   estimatedFinish: ['Estimated finish', '预估完成时间'],
   estimatePaused: ['Recalculate after resuming', '恢复打印后重新估算'],
+  estimatePending: ['Estimating…', '估算中…'],
   haName: ['HA name', 'HA 名称'],
   hourUnit: ['h', '小时'],
   minuteUnit: ['min', '分钟'],

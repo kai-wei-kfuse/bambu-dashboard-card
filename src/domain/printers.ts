@@ -136,10 +136,12 @@ function printerDirectory(snapshot: RegistrySnapshot, hass: HomeAssistant) {
 }
 
 function crealityPrinter(device: DeviceEntry, entities: EntityBinding[], sensor: EntityBinding): Printer {
-  const haName = device.name_by_user || device.name || device.model || 'Creality';
+  // Creality Print identifies F027 as the Mega; the integration still reports the board code.
+  const model = device.model === 'F027' ? 'Ender-3 V3 Mega' : device.model;
+  const haName = device.name_by_user || device.name || model || 'Creality';
   const file = sensor.state?.attributes.file;
   return {
-    id: device.id, platform: 'ha_creality_ws', device, name: haName, haName, model: device.model || 'Unknown',
+    id: device.id, platform: 'ha_creality_ws', device, name: haName, haName, model: model || 'Unknown',
     entities, allEntities: entities, ams: [],
     status: crealityStatus(sensor.state?.state ?? 'unknown'),
     task: typeof file === 'string' && scalar(sensor) !== null ? file.trim() : undefined,

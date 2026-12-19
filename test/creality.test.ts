@@ -17,7 +17,7 @@ function mixedFleet() {
   const fetchWithAuth = vi.fn().mockImplementation(async () => new Response(new Uint8Array([1])));
   const api = diagnosticFixture({ callApi, fetchWithAuth, callService: vi.fn() });
   const { registry, hass } = api;
-  registry.devices.push({ id: 'mega', name_by_user: 'My Ender', model: 'Ender-3 V3 Mega', identifiers: [['ha_creality_ws', 'printer.invalid']] });
+  registry.devices.push({ id: 'mega', name_by_user: 'My Ender', model: 'F027', identifiers: [['ha_creality_ws', 'printer.invalid']] });
   const add = (id: string, key: string, state: string, unit?: string) => {
     registry.entities.push({ device_id: 'mega', platform: 'ha_creality_ws', entity_id: id, translation_key: key });
     hass.states[id] = { entity_id: id, state, attributes: unit ? { unit_of_measurement: unit } : {} };
@@ -46,7 +46,7 @@ describe('Creality WebSocket monitoring', () => {
     const { registry, hass, mega } = mixedFleet();
     const selected = discoverPrinters(registry, hass, { type: 'custom:bambu-dashboard-card', discovery: 'selected', devices: ['mega', 'printer-one'] });
     expect(selected.map((p) => p.id)).toEqual(['mega', 'printer-one']);
-    expect(mega()).toMatchObject({ name: 'My Ender', status: 'running', task: 'Bracket.gcode', progress: 0, ams: [] });
+    expect(mega()).toMatchObject({ name: 'My Ender', model: 'Ender-3 V3 Mega', status: 'running', task: 'Bracket.gcode', progress: 0, ams: [] });
     expect(mega().allEntities.find((e) => e.entry.entity_id === 'sensor.renamed')?.state?.state).toBe('printing');
     expect(speedPercentage(mega())).toBe(82);
     expect(remainingDuration(mega())).toBe(4_500_000);
@@ -55,6 +55,23 @@ describe('Creality WebSocket monitoring', () => {
     expect(mega().progress).toBeNull();
     registry.entities.find((e) => e.entity_id === 'sensor.renamed')!.disabled_by = 'user';
     expect(mega()).toBeUndefined();
+  });
+
+  it('shows an estimate pending during Mega warm-up and accepts the first ETA even at 0% progress', async () => {
+    const { hass, mega } = mixedFleet();
+    hass.states['sensor.seconds'].state = '0';
+    const card = new BambuDashboardCard();
+    card.setConfig({ type: 'custom:bambu-dashboard-card', default_device: 'mega', language: 'zh' });
+    card.hass = hass;
+    document.body.append(card);
+    const summary = () => card.shadowRoot!.querySelector('.job-summary');
+    await vi.waitFor(() => expect(summary()?.textContent).toContain('估算中'));
+    expect(summary()!.querySelector('time')).toBeNull();
+    expect(remainingDuration(mega())).toBe(0);
+    hass.states['sensor.seconds'].state = '600';
+    card.hass = { ...hass };
+    await vi.waitFor(() => expect(summary()?.textContent).toContain('10 分钟'));
+    expect(summary()!.querySelector('time')).not.toBeNull();
   });
 
   it('keeps busy, cancelled, error, disconnected and unknown states distinct, without a running ETA', () => {

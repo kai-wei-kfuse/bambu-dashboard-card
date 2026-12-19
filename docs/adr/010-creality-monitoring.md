@@ -28,6 +28,12 @@ nozzle_target/bed_target for live and historical temperatures. Optional
 printer_camera and current_print_preview use HA media or the existing
 unavailable states. A separately registered camera remains selectable.
 
+The Mega reports F027, the model code in Creality Print's machine list.
+Expand it for display only. During a live warm-up the printer reported
+printing with zero progress and zero seconds remaining. In that combination
+show a pending estimate instead of the current time; keep the raw zero and
+accept the first positive estimate even if progress is still zero.
+
 ## Validation
 
 Test renamed entities, missing state and optional media, disabled entries,

@@ -8,7 +8,7 @@ import type { CardConfig, HomeAssistant, Unsubscribe } from './ha/types';
 import { BambuClient } from './ha/client';
 import { canStart, discoverPrinters, domainOf, entityName, filamentColor, filamentRemaining, findEntity, isAvailable, isBambu, numeric, previewVersion, printerReading, parameterAttributes, scalar, speedPercentage } from './domain/printers';
 import type { AmsUnit, EntityBinding, Printer } from './domain/printers';
-import { estimateCompletion, remainingDuration } from './domain/timing';
+import { estimateCompletion, estimatePending, remainingDuration } from './domain/timing';
 import { fleetCounts, fleetState, matchesFleetFilter } from './domain/fleet';
 import type { FleetFilter } from './domain/fleet';
 import { inspectProject, projectCompatibility, validatePrintOptions } from './domain/projects';
@@ -192,6 +192,7 @@ export class BambuDashboardCard extends LitElement {
   private remaining(printer: Printer): string {
     const entity = printerReading(printer, 'remaining_time', 'sensor', true);
     const duration = remainingDuration(printer);
+    if (estimatePending(printer, duration)) return this.t('estimatePending');
     if (duration === null) return this.value(entity);
     // ha-bambulab reports minute estimates as fractional hours; round away floating-point noise.
     const minutes = Math.round(duration / 60_000);
