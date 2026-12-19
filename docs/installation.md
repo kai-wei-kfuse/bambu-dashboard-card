@@ -3,7 +3,7 @@
 ## Requirements
 
 - Home Assistant with authenticated frontend file requests and the device/entity registries. The initial implementation is tested on HA 2026.10.2; older versions have not been verified rather than being blocked by an arbitrary version gate.
-- [ha-bambulab](https://github.com/greghesp/ha-bambulab) for Bambu printers, or [ha_creality_ws](https://github.com/3dg1luk43/ha_creality_ws) for Creality monitoring in the development build. A mixed fleet uses both.
+- [ha-bambulab](https://github.com/greghesp/ha-bambulab) for Bambu printers, or [ha_creality_ws](https://github.com/3dg1luk43/ha_creality_ws) for Creality monitoring. A mixed fleet uses both.
 - Permission to read the device/entity registries and invoke the required HA services.
 
 The first implementation targets the entity and file API contracts inspected in ha-bambulab v2.2.26. A1 and AMS Lite are the initial hardware targets. Other models require verification; do not assume identical controls or slicing compatibility.
@@ -13,17 +13,17 @@ The first implementation targets the entity and file API contracts inspected in 
 **Recommended — search in HACS**
 
 1. Open HACS and search for **Bambu Dashboard Card** (or open the [HACS repository link](https://my.home-assistant.io/redirect/hacs_repository/?owner=kai-wei-kfuse&repository=bambu-dashboard-card&category=plugin)).
-2. Download the component and select release **v0.1.1**. The default branch remains available for development builds.
+2. Download the component and select release **v0.2.0**. The default branch remains available for development builds.
 3. Check that the resource `/hacsfiles/bambu-dashboard-card/bambu-dashboard-card.js` is registered as a JavaScript module.
 4. Refresh the HA frontend and add **Bambu Dashboard** through the card picker.
 
 **Fallback — HACS custom repository**
 
-If the project is not yet visible in your local HACS catalog, refresh the catalog or open **HACS → Custom repositories**, add `https://github.com/kai-wei-kfuse/bambu-dashboard-card` with type **Dashboard**, then download **v0.1.1** and follow steps 3–4 above. Default-store inclusion was merged in [hacs/default#12488](https://github.com/hacs/default/pull/12488), though clean HACS installation remains a separate verification task; see [distribution status](distribution.md).
+If the project is not yet visible in your local HACS catalog, refresh the catalog or open **HACS → Custom repositories**, add `https://github.com/kai-wei-kfuse/bambu-dashboard-card` with type **Dashboard**, then download **v0.2.0** and follow steps 3–4 above. Default-store inclusion was merged in [hacs/default#12488](https://github.com/hacs/default/pull/12488), though clean HACS installation remains a separate verification task; see [distribution status](distribution.md).
 
-Release v0.1.1 is a public milestone for early use, not a claim that all hardware controls or models have been physically validated. Its assets include `bambu-dashboard-card.js`, `bambu-dashboard.yaml` and `SHA256SUMS.txt`. Manual users can copy the release JavaScript into HA's `www/bambu-dashboard/` directory and use the dashboard YAML below.
+Release v0.2.0 is a public milestone for early use, not a claim that all hardware controls or models have been physically validated. Its assets include `bambu-dashboard-card.js`, `bambu-dashboard.yaml` and `SHA256SUMS.txt`. Manual users can copy the release JavaScript into HA's `www/bambu-dashboard/` directory and use the dashboard YAML below.
 
-## Creality monitoring (development build)
+## Creality monitoring
 
 1. Install **Creality WebSocket Integration** in HACS. Restart HA if HACS
    prompts you to. The tested integration version (0.9.10) requires HA 2026.7.0+.
@@ -34,12 +34,9 @@ Release v0.1.1 is a public milestone for early use, not a claim that all hardwar
    temperatures and progress with the printer during a normal job. We verified
    telemetry on an Ender-3 V3 Mega (F027) with HA 2026.10.2. During warm-up,
    the card shows **Estimating…** while progress and remaining time are both zero.
-3. Use this branch's `dist/bambu-dashboard-card.js`, not the v0.1.1 release.
-   Copy it to `<config>/www/bambu-dashboard/bambu-dashboard-card.js`. In
-   **Settings → Dashboards → Resources**, record the current resource URL
-   and change that entry to `/local/bambu-dashboard/bambu-dashboard-card.js?v=creality`
-   (JavaScript module). If none exists, add it once. Do not load two copies.
-   Hard-refresh HA. To roll back, restore the previous URL or manual file.
+3. Install or update Bambu Dashboard Card in HACS. If you previously used
+   a local development build, switch the existing resource back to the HACS
+   URL above. Register only one copy and refresh the frontend.
 4. Keep your existing dashboard YAML. Auto discovery includes both brands.
    In selected mode, also check the new printer in the editor. If the printer
    is missing, check its enabled print-status sensor and refresh the registry.
@@ -52,6 +49,24 @@ Processing may mean a cancellation, so it has no running ETA. The current
 error code is not a historical error log. Temperature charts use the recorded
 sensor and number entities. AMS, cached projects, printer controls, Bambu
 device diagnostics and completion automations below apply only to Bambu.
+
+## Languages
+
+The card bundles 60 locales in one JavaScript file. With `language: auto`
+(the default), it follows your HA profile. The visual editor lists the
+languages by their native names. To override in YAML use a catalog code,
+such as `language: de`, `language: fr` or `language: zh-Hant`.
+
+Regional tags use the base language where appropriate, e.g. de-AT → de,
+pt-BR → pt and es-419 → es. Traditional Chinese and Latin-script Serbian
+have separate catalogs; zh and zh-Hans use Simplified Chinese. Swiss German
+uses German, and Norwegian Nynorsk uses Bokmål. Other unrecognized languages
+use English. Arabic, Hebrew, Persian and Urdu use a right-to-left layout.
+
+Most new catalogs are machine-assisted. The card sends no data to translation
+services. HA-provided entity names, printer values and technical errors may
+remain in their original language. Saved reminders keep their language until
+you save them again. See [translation guidelines](translations.md).
 
 ## Complete dashboard
 
@@ -110,7 +125,7 @@ Legacy v1 order-only values load into the v2 presentation schema without changin
 
 ## Manual installation / local development
 
-Build with `npm ci` and `npm run build`. Copy `dist/bambu-dashboard-card.js` into `<HA config>/www/bambu-dashboard/`, then register `/local/bambu-dashboard/bambu-dashboard-card.js` as a JavaScript module. A query parameter such as `?v=0.1.1` can identify a new build after deployment.
+Build with `npm ci` and `npm run build`. Copy `dist/bambu-dashboard-card.js` into `<HA config>/www/bambu-dashboard/`, then register `/local/bambu-dashboard/bambu-dashboard-card.js` as a JavaScript module. A query parameter such as `?v=0.2.0` can identify a new build after deployment.
 
 Do not register both the HACS resource and a manual resource at the same time: both register the same custom element.
 
@@ -119,7 +134,7 @@ Do not register both the HACS resource and a manual resource at the same time: b
 - A1 cameras use the integration's image camera. The component delegates rendering and authentication to HA's picture-entity card.
 - A registered light does not prove the physical printer has a working controllable lamp. This is explicitly a hardware validation item.
 - Speed options come from the actual select entity and are available while printing.
-- The cached-file list is not a complete print log. Missing file APIs produce an explicit compatibility/error message.
+- The cached-file list is not a complete print log. Empty files stay visible with download and reprint disabled; other projects remain usable. Refresh after fixing the cache. Malformed responses, unsafe paths and API errors remain explicit.
 - LAN-mode print previews require `ha-bambulab`'s file cache / FTP to extract `.3mf` cover thumbnails; when HA's image proxy reports no cover image yet (HTTP 500), the card shows the empty preview state until an updated cover arrives.
 - Cached projects are inspected for sliced plates, printer model and nozzle before reprinting. Known SD paths require explicit operator verification.
 - New print commands and stop operations use a confirmation dialog. A command response is displayed as submitted until a matching HA state is observed.

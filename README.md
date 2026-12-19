@@ -2,9 +2,9 @@
 
 A multi-printer dashboard for Home Assistant, built with TypeScript and Lit. Manage Bambu printers with [ha-bambulab](https://github.com/greghesp/ha-bambulab).
 
-**Development build:** [Creality monitoring](docs/installation.md#creality-monitoring-development-build) adds read-only printers from ha_creality_ws alongside Bambu printers. This feature is not in v0.1.1. Verified live WebSocket telemetry on an Ender-3 V3 Mega (F027); camera playback remains a separate check.
+**New in [v0.2.0](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.2.0):** [monitor Creality printers](docs/installation.md#creality-monitoring) alongside Bambu printers, switch between [60 bundled locales](docs/installation.md#languages) and keep using Recent files when a cached project is empty. Thanks to @Ralle1968 for the German translation and @normanrade for the cache report.
 
-**Current release: [v0.1.1](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.1.1)** — early-use milestone. Tested with HA 2026.10.2 and ha-bambulab 2.2.26 on A1 / AMS Lite. Physical printer controls, real external-camera playback and broader models including P2S still need hardware validation.
+Verified telemetry on HA 2026.10.2 with A1 / AMS Lite and Ender-3 V3 Mega (F027). Creality monitoring is read-only. Physical controls, external-camera playback and broader model coverage still need hardware validation. Most new translations are machine-assisted and welcome corrections.
 
 [简体中文](README.zh-CN.md) · [Install with HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=kai-wei-kfuse&repository=bambu-dashboard-card&category=plugin) · [Report an issue](https://github.com/kai-wei-kfuse/bambu-dashboard-card/issues/new/choose)
 
@@ -17,7 +17,7 @@ The screenshot uses explicitly labeled synthetic devices and camera illustration
 
 The deliverable includes both the custom frontend component and a complete dashboard configuration. Device discovery is dynamic; printer IDs, addresses, credentials, and a fixed printer count are not embedded in the source.
 
-## Implemented initial version
+## Features
 
 - Multi-printer overview and a responsive masonry detail workspace with independent camera, job, control, parameter and filament cards.
 - Alert center with HMS/print-error details and official troubleshooting links; device/connection readings, translated task stages and hotend fan speed.

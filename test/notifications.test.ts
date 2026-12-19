@@ -4,6 +4,7 @@ import type { NotificationSettings } from '../src/domain/notifications';
 import { discoverPrinters } from '../src/domain/printers';
 import { NotificationClient } from '../src/ha/notifications';
 import { fixtureHass, fixtureRegistry } from './fixtures';
+import { languages } from '../src/ui/i18n';
 
 const printer = discoverPrinters(fixtureRegistry(), fixtureHass(), { type: 'custom:bambu-dashboard-card' }).find((candidate) => candidate.id === 'printer-one')!;
 const standard: NotificationSettings = { enabled: true, target: { kind: 'entity', id: 'notify.test_phone' }, language: 'en', style: 'standard' };
@@ -92,6 +93,26 @@ describe('completion notification model', () => {
     expect(parseNotificationAutomation(printer, config).settings).toEqual(settings);
     expect(JSON.stringify(config.actions)).not.toContain('alarm_stream_max');
     expect(() => buildTestNotification(printer, { ...standard, style: 'android_tts' })).toThrow('specific mobile_app');
+  });
+
+  it('round-trips every locale without interpreting printer names as replacement patterns or template tokens', () => {
+    for (const language of languages) {
+      const settings = { ...alarm, language };
+      const saved = buildNotificationAutomation(printer, settings);
+      expect(parseNotificationAutomation(printer, saved).settings).toEqual(settings);
+      const name = 'A1 $& {project}';
+      expect(buildTestNotification({ ...printer, name }, settings).data.message).toContain(name);
+    }
+  });
+
+  it('generates German completion and test messages for standard and speech reminders', () => {
+    const german: NotificationSettings = { ...alarm, language: 'de', style: 'android_tts' };
+    const config = buildNotificationAutomation(printer, german);
+    expect(JSON.stringify(config.actions)).toContain('ist mit dem Druck fertig.');
+    expect(parseNotificationAutomation(printer, config).settings).toEqual(german);
+    const test = buildTestNotification(printer, { ...standard, language: 'de' });
+    expect(test.data.title).toBe('Test der Druck-Erinnerung');
+    expect(test.data.message).toContain(`Test-Erinnerung von ${printer.name}`);
   });
 
   it('generates and round-trips Danish completion and test notifications', () => {

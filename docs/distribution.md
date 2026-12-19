@@ -2,7 +2,7 @@
 
 ## Public milestone
 
-[v0.1.1](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.1.1) builds on the initial [v0.1.0](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.1.0) public milestone, published for early use and feedback. Releases include the single JavaScript module, complete dashboard YAML and SHA256 checksums. Remaining hardware/model/installation checks are tracked in [current status](current-status.md) and [follow-ups](stage-follow-ups.md).
+[v0.2.0](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.2.0) adds read-only Creality monitoring, empty-cache handling and 60 locales. Releases include the single JavaScript module, complete dashboard YAML and SHA256 checksums. Remaining hardware/model/installation checks are tracked in [current status](current-status.md) and [follow-ups](stage-follow-ups.md).
 
 ## HACS availability
 
@@ -20,7 +20,7 @@ Readiness at this milestone:
 
 Official references: [general requirements](https://www.hacs.xyz/docs/publish/start/), [dashboard plugin structure](https://www.hacs.xyz/docs/publish/plugin/), [default inclusion](https://www.hacs.xyz/docs/publish/include/), [custom repositories](https://www.hacs.xyz/docs/faq/custom_repositories/). My-link parameters are defined in the official [redirect manifest](https://github.com/home-assistant/my.home-assistant.io/blob/main/redirect.json).
 
-## Promotion
+## Historical v0.1.0 promotion drafts
 
 Start with a post in the [Home Assistant Community](https://community.home-assistant.io/) sharing/projects area, then a Bambu community post aimed at people already using HA. Lead with screenshots, multi-printer layouts, the dependency on ha-bambulab, a direct release link and the custom-repository installation link. Ask early users to report HA/integration versions, printer model, browser and reproducible steps through GitHub issues.
 

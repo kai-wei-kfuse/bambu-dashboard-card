@@ -7,6 +7,20 @@ import { fixtureHass, fixtureRegistry, options, project } from './fixtures';
 function printer(hass: HomeAssistant, id = 'printer-one') { return discoverPrinters(fixtureRegistry(), hass, { type: 'custom:bambu-dashboard-card' }).find((candidate) => candidate.id === id)!; }
 
 describe('HA controls', () => {
+  it('rejects empty cached content before reading, subscribing or transferring, including a stale positive listing', async () => {
+    const fetchWithAuth = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+    const subscribeEvents = vi.fn();
+    const hass = fixtureHass({ fetchWithAuth, callApi: vi.fn(), connection: { subscribeEvents } });
+    const client = new BambuClient(hass);
+    const empty = { ...project, size: 0 };
+    await expect(client.fileBytes(empty)).rejects.toThrow('empty');
+    await expect(client.ensureFile(printer(hass, 'printer-two'), empty)).rejects.toThrow('empty');
+    expect(fetchWithAuth).not.toHaveBeenCalled();
+    expect(subscribeEvents).not.toHaveBeenCalled();
+    expect(hass.callApi).not.toHaveBeenCalled();
+    await expect(client.fileBytes(project)).rejects.toThrow('empty');
+    expect(fetchWithAuth).toHaveBeenCalledOnce();
+  });
   it('targets the exact printer entity and respects its actual speed options', async () => {
     const callService = vi.fn().mockResolvedValue(undefined);
     const hass = fixtureHass({ callService });

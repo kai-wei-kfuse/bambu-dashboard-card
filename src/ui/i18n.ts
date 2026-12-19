@@ -1,301 +1,147 @@
-import { da } from './i18n-da';
+import packaf from './locales/af.json';
+import packar from './locales/ar.json';
+import packbg from './locales/bg.json';
+import packbn from './locales/bn.json';
+import packbs from './locales/bs.json';
+import packca from './locales/ca.json';
+import packcs from './locales/cs.json';
+import packcy from './locales/cy.json';
+import packda from './locales/da.json';
+import packde from './locales/de.json';
+import packel from './locales/el.json';
+import packen from './locales/en.json';
+import packeo from './locales/eo.json';
+import packes from './locales/es.json';
+import packet from './locales/et.json';
+import packeu from './locales/eu.json';
+import packfa from './locales/fa.json';
+import packfi from './locales/fi.json';
+import packfr from './locales/fr.json';
+import packfy from './locales/fy.json';
+import packga from './locales/ga.json';
+import packgl from './locales/gl.json';
+import packhe from './locales/he.json';
+import packhi from './locales/hi.json';
+import packhr from './locales/hr.json';
+import packhu from './locales/hu.json';
+import packhy from './locales/hy.json';
+import packid from './locales/id.json';
+import packis from './locales/is.json';
+import packit from './locales/it.json';
+import packja from './locales/ja.json';
+import packka from './locales/ka.json';
+import packko from './locales/ko.json';
+import packlb from './locales/lb.json';
+import packlt from './locales/lt.json';
+import packlv from './locales/lv.json';
+import packmk from './locales/mk.json';
+import packml from './locales/ml.json';
+import packms from './locales/ms.json';
+import packnb from './locales/nb.json';
+import packnl from './locales/nl.json';
+import packpl from './locales/pl.json';
+import packpt from './locales/pt.json';
+import packro from './locales/ro.json';
+import packru from './locales/ru.json';
+import packsk from './locales/sk.json';
+import packsl from './locales/sl.json';
+import packsq from './locales/sq.json';
+import packsr from './locales/sr.json';
+import packsrLatn from './locales/sr-Latn.json';
+import packsv from './locales/sv.json';
+import packta from './locales/ta.json';
+import packte from './locales/te.json';
+import packth from './locales/th.json';
+import packtr from './locales/tr.json';
+import packuk from './locales/uk.json';
+import packur from './locales/ur.json';
+import packvi from './locales/vi.json';
+import packzh from './locales/zh.json';
+import packzhHant from './locales/zh-Hant.json';
 
-export type Language = 'en' | 'zh' | 'da';
+export type Message = keyof typeof packen;
+export const catalogs = {
+  'af': { name: 'Afrikaans', messages: packaf },
+  'ar': { name: 'العربية', messages: packar, rtl: true },
+  'bg': { name: 'Български', messages: packbg },
+  'bn': { name: 'বাংলা', messages: packbn },
+  'bs': { name: 'Bosanski', messages: packbs },
+  'ca': { name: 'Català', messages: packca },
+  'cs': { name: 'Čeština', messages: packcs },
+  'cy': { name: 'Cymraeg', messages: packcy },
+  'da': { name: 'Dansk', messages: packda },
+  'de': { name: 'Deutsch', messages: packde },
+  'el': { name: 'Ελληνικά', messages: packel },
+  'en': { name: 'English', messages: packen },
+  'eo': { name: 'Esperanto', messages: packeo },
+  'es': { name: 'Español', messages: packes },
+  'et': { name: 'Eesti', messages: packet },
+  'eu': { name: 'Euskara', messages: packeu },
+  'fa': { name: 'فارسی', messages: packfa, rtl: true },
+  'fi': { name: 'Suomi', messages: packfi },
+  'fr': { name: 'Français', messages: packfr },
+  'fy': { name: 'Frysk', messages: packfy },
+  'ga': { name: 'Gaeilge', messages: packga },
+  'gl': { name: 'Galego', messages: packgl },
+  'he': { name: 'עברית', messages: packhe, rtl: true },
+  'hi': { name: 'हिन्दी', messages: packhi },
+  'hr': { name: 'Hrvatski', messages: packhr },
+  'hu': { name: 'Magyar', messages: packhu },
+  'hy': { name: 'Հայերեն', messages: packhy },
+  'id': { name: 'Bahasa Indonesia', messages: packid },
+  'is': { name: 'Íslenska', messages: packis },
+  'it': { name: 'Italiano', messages: packit },
+  'ja': { name: '日本語', messages: packja },
+  'ka': { name: 'ქართული', messages: packka },
+  'ko': { name: '한국어', messages: packko },
+  'lb': { name: 'Lëtzebuergesch', messages: packlb },
+  'lt': { name: 'Lietuvių', messages: packlt },
+  'lv': { name: 'Latviešu', messages: packlv },
+  'mk': { name: 'Македонски', messages: packmk },
+  'ml': { name: 'മലയാളം', messages: packml },
+  'ms': { name: 'Bahasa Melayu', messages: packms },
+  'nb': { name: 'Norsk Bokmål', messages: packnb },
+  'nl': { name: 'Nederlands', messages: packnl },
+  'pl': { name: 'Polski', messages: packpl },
+  'pt': { name: 'Português', messages: packpt },
+  'ro': { name: 'Română', messages: packro },
+  'ru': { name: 'Русский', messages: packru },
+  'sk': { name: 'Slovenčina', messages: packsk },
+  'sl': { name: 'Slovenščina', messages: packsl },
+  'sq': { name: 'Shqip', messages: packsq },
+  'sr': { name: 'Српски', messages: packsr },
+  'sr-Latn': { name: 'Srpski', messages: packsrLatn },
+  'sv': { name: 'Svenska', messages: packsv },
+  'ta': { name: 'தமிழ்', messages: packta },
+  'te': { name: 'తెలుగు', messages: packte },
+  'th': { name: 'ภาษาไทย', messages: packth },
+  'tr': { name: 'Türkçe', messages: packtr },
+  'uk': { name: 'Українська', messages: packuk },
+  'ur': { name: 'اُردُو', messages: packur, rtl: true },
+  'vi': { name: 'Tiếng Việt', messages: packvi },
+  'zh': { name: '简体中文', messages: packzh },
+  'zh-Hant': { name: '繁體中文', messages: packzhHant },
+} satisfies Record<string, { name: string; messages: Record<Message, string>; rtl?: boolean }>;
 
-const messages = {
-  workspace: ['Your print workspace', '打印工作台'],
-  subtitle: ['Every printer. Every detail. One workspace.', '每台打印机，每个细节，一个工作台。'],
-  allPrinters: ['All printers', '全部打印机'],
-  fleetPrinting: ['Active jobs', '任务中'],
-  fleetAttention: ['Faults', '异常'],
-  fleetFilter: ['Filter printers by status', '按状态筛选打印机'],
-  fleetNoMatches: ['No printers match this status', '当前没有符合此状态的打印机'],
-  openAlerts: ['Open alert center', '查看告警中心'],
-  printers: ['Printers', '打印机'],
-  printing: ['Printing', '打印中'],
-  ready: ['Ready', '就绪'],
-  offline: ['Offline', '离线'],
-  overview: ['Overview', '总览'],
-  ams: ['Filament & AMS', '耗材与 AMS'],
-  files: ['Recent files', '最近文件'],
-  parameters: ['All parameters', '全部参数'],
-  liveParameters: ['Live parameters', '实时参数'],
-  alerts: ['Alert center', '告警中心'],
-  alertsActive: ['Fault reported', '收到故障上报'],
-  alertsClear: ['No reported faults', '未发现上报故障'],
-  alertsUnknown: ['Status not confirmed', '状态尚未确认'],
-  alertsOffline: ['Printer offline', '打印机离线'],
-  alertsOfflineHelp: ['Offline: diagnostics below are the last reported state, not a current health confirmation.', '打印机离线，以下为最后上报状态，无法确认当前设备状况。'],
-  alertsScopeHelp: ['Based on HA print status, HMS and print-error reports.', '依据 HA 打印状态、HMS 与打印错误上报，不代表全面硬件检测。'],
-  printStatusFailed: ['The reported print status is Failed. Check the printer for details.', '当前上报的打印状态为失败，请检查打印机上的具体原因。'],
-  hmsErrors: ['HMS diagnostics', 'HMS 诊断'],
-  printError: ['Print errors', '打印错误'],
-  reportedFault: ['Fault reported', '上报异常'],
-  noReportedFault: ['No fault reported', '未上报告警'],
-  faultCleared: ['Fault cleared', '告警已解除'],
-  diagnosticInvalid: ['Unrecognized diagnostic state', '无法识别的诊断状态'],
-  diagnosticDetailsInvalid: ['Diagnostic details could not be parsed', '诊断明细解析失败'],
-  diagnosticDetailsMissing: ['The sensor reports a fault but has no detailed description.', '传感器上报异常，暂未提供详细说明。'],
-  diagnosticLinkInvalid: ['Official help link unavailable', '官方帮助链接不可用'],
-  officialTroubleshooting: ['Official troubleshooting', '官方排查说明'],
-  deviceHealth: ['Device & connection', '设备与连接'],
-  deviceOnline: ['Connection', '在线状态'],
-  online: ['Online', '在线'],
-  wifiSignal: ['Wi-Fi signal', 'Wi-Fi 信号'],
-  connectionMode: ['Connection mode', '连接模式'],
-  connectionLocal: ['Local LAN', '本地局域网'],
-  connectionCloud: ['Bambu Cloud', '拓竹云'],
-  sdCard: ['SD card', 'SD 卡'],
-  sdNormal: ['Normal', '正常'],
-  sdMissing: ['Missing', '未插入'],
-  sdAbnormal: ['Abnormal', '异常'],
-  nozzleType: ['Nozzle material', '喷嘴材质'],
-  nozzleDiameter: ['Nozzle diameter', '喷嘴直径'],
-  hardenedSteel: ['Hardened steel', '硬化钢'],
-  stainlessSteel: ['Stainless steel', '不锈钢'],
-  firmwareStatus: ['Firmware update', '固件更新'],
-  firmwareAvailable: ['Update available', '有可用更新'],
-  firmwareNoUpdate: ['No update reported', '未上报更新'],
-  estimatedUsage: ['Estimated usage', '累计使用（估算）'],
-  usageEstimateHelp: ['Usage hours are estimated by the integration and may need calibration.', '累计时长由集成估算，可能需要校准，不代表部件寿命。'],
-  temperatureHistory: ['Temperature trend', '温度趋势'],
-  recentEvents: ['Recent events', '近期事件'],
-  targetNozzle: ['Nozzle target', '喷嘴目标'],
-  targetBed: ['Bed target', '热床目标'],
-  heatbreakFan: ['Hotend fan', '热端风扇'],
-  temperatureChartLabel: ['Recorded nozzle and bed temperature trends', '喷嘴与热床的历史温度曲线'],
-  temperatureHistoryHelp: ['Recorded values, normalized to °C. Unknown or missing-unit readings leave gaps.', '历史温度统一为 °C，未知值或单位缺失处保留断线。'],
-  noTemperatureHistory: ['No valid temperature history in this period', '该时段暂无有效温度记录'],
-  noRecentEvents: ['No recorded state changes in this period', '该时段暂无状态变化记录'],
-  noRecordedValue: ['No valid record', '无有效记录'],
-  historyUnsupported: ['No supported history entities', '未提供可查询的历史实体'],
-  historyMissingEntities: ['Unavailable series', '未提供或禁用的曲线项目'],
-  historyRecorderHelp: ['History depends on HA History/Recorder and whether these entities are recorded.', '历史数据取决于 HA History / Recorder 是否启用并记录这些实体。'],
-  refreshHistory: ['Refresh history', '刷新历史'],
-  historyHour: ['Past hour', '最近 1 小时'],
-  historySixHours: ['Past 6 hours', '最近 6 小时'],
-  historyRange: ['Temperature history range', '温度历史范围'],
-  chartToggle: ['Toggle series', '切换曲线'],
-  chartAllHidden: ['All curves are hidden. Select a legend to show one.', '所有曲线已隐藏，点击图例重新显示。'],
-  chartSampleAt: ['Recorded at', '记录于'],
-  chartInspectHelp: ['Point or touch to inspect recorded states. Arrow keys move by a minute; Home/End select the range edges.', '鼠标或触摸查看历史读数；方向键移动一分钟，Home/End 跳转起止时间。'],
-  historyDay: ['Past 24 hours', '最近 24 小时'],
-  historyAsOf: ['As of', '数据截至'],
-  historyRefreshing: ['Refreshing…', '正在刷新…'],
-  historyReadError: ['Could not read HA history', 'HA 历史读取失败'],
-  historyRetainedData: ['Showing the last successful result from', '以下保留上次成功结果，时间为'],
-  recentEventsHelp: ['HA-recorded state changes; not a complete print archive', 'HA 记录的状态变化，并非完整打印履历'],
-  eventStarted: ['Print started', '开始打印'],
-  eventResumed: ['Print resumed', '恢复打印'],
-  eventFinished: ['Print completed', '打印已完成'],
-  stageLeveling: ['Bed leveling', '自动调平'],
-  stageBedHeating: ['Heating bed', '预热热床'],
-  stageNozzleHeating: ['Heating nozzle', '加热喷嘴'],
-  stageChangingFilament: ['Changing filament', '换料'],
-  stageLoading: ['Loading filament', '加载耗材'],
-  stageUnloading: ['Unloading filament', '卸载耗材'],
-  stageHoming: ['Homing', '工具头归位'],
-  stageCleaning: ['Cleaning nozzle', '清理喷嘴'],
-  stageFlowCalibration: ['Flow calibration', '流量校准'],
-  stageRunout: ['Paused: filament runout', '耗材耗尽暂停'],
-  stageNozzleCooling: ['Cooling nozzle', '冷却喷嘴'],
-  detailLayout: ['Detail layout', '详情布局'],
-  layoutEdit: ['Edit layout', '编辑布局'],
-  layoutEditing: ['Editing layout', '正在编辑布局'],
-  layoutAccount: ['Saved per printer in your HA account', '每台打印机独立保存到你的 HA 账号'],
-  layoutSave: ['Save layout', '保存布局'],
-  layoutReset: ['Restore default', '恢复默认'],
-  layoutSaved: ['Layout saved', '布局已保存'],
-  layoutUnsaved: ['Layout changes not saved', '布局修改尚未保存'],
-  layoutError: ['Could not load or save layout', '布局读取或保存失败'],
-  layoutDrag: ['Drag', '拖动'],
-  layoutEarlier: ['Move earlier', '前移'],
-  layoutLater: ['Move later', '后移'],
-  layoutVisible: ['Visible', '显示'],
-  layoutCollapsed: ['Start collapsed', '默认折叠'],
-  layoutWidth: ['Card width', '卡片宽度'],
-  layoutNormal: ['Normal', '普通卡'],
-  layoutWide: ['Wide', '宽卡'],
-  layoutExpand: ['Expand', '展开'],
-  layoutCollapse: ['Collapse', '收起'],
-  layoutHiddenHelp: ['Hidden after saving. Turn Visible on to restore.', '保存后隐藏，勾选“显示”即可恢复。'],
-  layoutCollapsedHelp: ['Starts collapsed; expand it when needed.', '默认折叠，使用时可临时展开。'],
-  layoutAllHidden: ['All cards are hidden. Edit layout to show them again.', '所有信息块已隐藏，可进入编辑布局恢复显示。'],
-  layoutDragHelp: ['Drag the full card by its title bar; other cards make room as you move. Use the arrows to reorder, or Escape to cancel a drag. Device controls are inactive while editing. Save to keep the new order.', '拖动标题条移动整张卡片，其他卡片会实时让位；也可用箭头排序，按 Esc 撤回本次拖动。编辑期间设备控制暂停操作，保存后记住布局。'],
-  discover: ['Discovering your printers…', '正在发现打印机…'],
-  noPrinters: ['No printers found. Set up ha-bambulab or ha_creality_ws, or check the selected devices.', '未发现打印机。请先接入 ha-bambulab 或 ha_creality_ws，或检查设备筛选。'],
-  readOnly: ['Monitoring only', '只读监控'],
-  stopped: ['Stopped', '已停止'],
-  processing: ['Processing', '处理中'],
-  selfTesting: ['Self-test', '自检中'],
-  errorCode: ['Error code', '故障码'],
-  crealityAlerts: ['Based on the printer’s reported status.', '依据打印机上报的当前状态。'],
-  fileUnknown: ['Filename not reported', '未上报文件名'],
-  registryError: ['Device discovery failed', '设备发现失败'],
-  refresh: ['Refresh', '刷新'],
-  retry: ['Retry', '重试'],
-  idle: ['Idle', '空闲'],
-  running: ['Printing', '打印中'],
-  prepare: ['Preparing', '准备中'],
-  pause: ['Paused', '已暂停'],
-  finish: ['Completed', '已完成'],
-  failed: ['Failed', '失败'],
-  unknown: ['Unknown', '未知'],
-  unavailable: ['Unavailable', '不可用'],
-  disabled: ['Disabled', '已禁用'],
-  notLoaded: ['Not loaded', '未载入'],
-  task: ['Current project', '当前项目'],
-  noTask: ['No active print', '暂无打印任务'],
-  projectPreview: ['Print preview', '打印件预览'],
-  noProjectPreview: ['No print preview available', '暂无打印件缩略图'],
-  progress: ['Progress', '打印进度'],
-  remaining: ['Remaining', '剩余时间'],
-  estimatedFinish: ['Estimated finish', '预估完成时间'],
-  estimatePaused: ['Recalculate after resuming', '恢复打印后重新估算'],
-  estimatePending: ['Estimating…', '估算中…'],
-  haName: ['HA name', 'HA 名称'],
-  hourUnit: ['h', '小时'],
-  minuteUnit: ['min', '分钟'],
-  layers: ['Layers', '层数'],
-  nozzle: ['Nozzle', '喷嘴'],
-  bed: ['Bed', '热床'],
-  fan: ['Part fan', '冷却风扇'],
-  stage: ['Stage', '当前阶段'],
-  weight: ['Filament weight', '耗材重量'],
-  length: ['Filament length', '耗材长度'],
-  start: ['Start a print', '开始打印'],
-  pauseAction: ['Pause', '暂停'],
-  resumeAction: ['Resume', '恢复'],
-  stopAction: ['Stop print', '停止打印'],
-  controls: ['Print controls', '打印控制'],
-  speed: ['Print speed', '打印速度'],
-  speedHelp: ['Speed options are available while printing.', '打印进行中才可选择速度档位。'],
-  light: ['Printer light', '打印机灯光'],
-  on: ['On', '开启'],
-  off: ['Off', '关闭'],
-  lightHelp: ['The integration exposes an on/off light. Verify its effect on your hardware.', '插件提供灯光开关，实际灯效需按硬件确认。'],
-  unsupported: ['Not provided by this device', '此设备未提供'],
-  camera: ['Camera', '摄像头'],
-  externalCamera: ['External camera', '外接摄像头'],
-  builtinCamera: ['Built-in camera', '自带摄像头'],
-  cameraChange: ['Change camera', '更换摄像头'],
-  cameraSource: ['Camera source', '摄像头来源'],
-  cameraSave: ['Save camera', '保存摄像头'],
-  cameraPickerHelp: ['Choose a camera already connected to Home Assistant for this printer. The overview and detail use the same source.', '为这台打印机选择已接入 Home Assistant 的摄像头，首页和详情使用同一来源。'],
-  cameraAccountHelp: ['Saved per printer in your HA account; other clients restore it when opening or refreshing this view.', '每台打印机独立保存到你的 HA 账号，其他设备打开或刷新后恢复。'],
-  cameraNone: ['No external HA cameras found', '未发现可选的外接摄像头'],
-  cameraSetupHelp: ['Connect the camera through an HA integration first. It will appear here when its camera entity is available. Built-in printer cameras are listed separately.', '请先通过 HA 集成接入摄像头，出现摄像头实体后即可在这里选择。打印机自带摄像头不计入外接列表。'],
-  cameraSetupLink: ['Open HA integrations', '打开 HA 集成设置'],
-  cameraMissing: ['Selected camera is missing or inaccessible', '所选摄像头已移除或当前账号不可访问'],
-  cameraBuiltinMissing: ['This printer has no camera available', '此打印机尚无可用的自带摄像头'],
-  cameraSelectionMissing: ['This camera is no longer selectable. Choose a current HA camera or the built-in source.', '该摄像头已不在可选列表中，请重新选择或使用自带摄像头。'],
-  cameraLoadError: ['Could not load camera preference', '摄像头设置读取失败'],
-  snapshot: ['Image camera', '图像摄像头'],
-  live: ['Live stream', '视频流'],
-  cameraHelp: ['Camera transport is provided by Home Assistant.', '使用 Home Assistant 提供的摄像头连接。'],
-  loading: ['Loading…', '加载中…'],
-  external: ['External spool', '外挂料盘'],
-  active: ['In use', '使用中'],
-  empty: ['Empty', '空槽'],
-  humidity: ['Humidity', '湿度'],
-  temperature: ['Temperature', '温度'],
-  remainingUnknown: ['Remaining unknown', '余量未知'],
-  noAms: ['No AMS or external spool device registered.', '未注册 AMS 或外置料盘设备。'],
-  cachedFiles: ['Cached projects', '缓存项目文件'],
-  cacheHelp: ['Files retained by ha-bambulab, sorted by cache modification time. This is not a complete print history.', '这是 ha-bambulab 保留的项目文件，按缓存修改时间排序，并非完整打印历史。'],
-  noFiles: ['No cached projects are available.', '暂无缓存项目文件。'],
-  download: ['Download', '下载'],
-  printAgain: ['Print project', '打印项目'],
-  source: ['Source printer', '来源打印机'],
-  cachedAt: ['Cached at', '缓存时间'],
-  size: ['Size', '大小'],
-  search: ['Search parameters, entities or values…', '搜索参数、实体或数值…'],
-  entity: ['Entity', '实体'],
-  value: ['Value', '数值'],
-  details: ['Details', '详情'],
-  attributes: ['Attributes', '附加属性'],
-  noParameters: ['No matching parameters.', '没有匹配的参数。'],
-  updated: ['Updated', '更新时间'],
-  cancel: ['Cancel', '取消'],
-  close: ['Close', '关闭'],
-  target: ['Target printer', '目标打印机'],
-  plate: ['Plate', '打印盘'],
-  sdPath: ['Sliced 3MF path on SD card', 'SD 卡中的已切片 3MF 路径'],
-  knownPath: ['Known SD-card project', '已知 SD 卡项目'],
-  chooseFile: ['Choose a cached project', '选择缓存项目'],
-  manualConfirm: ['I verified this SD-card project was sliced for this printer and nozzle.', '我已确认该 SD 卡项目适用于这台打印机和喷嘴。'],
-  bedLevel: ['Bed leveling', '打印前调平'],
-  timelapse: ['Timelapse', '延时摄影'],
-  flowCali: ['Flow calibration', '流量校准'],
-  vibrationCali: ['Vibration calibration', '振动校准'],
-  useAms: ['Use AMS', '使用 AMS'],
-  mapping: ['Filament → AMS slot mapping (zero-based)', '项目耗材 → AMS 槽位映射（从 0 开始）'],
-  mappingHelp: ['Enter one slot per project filament, comma-separated; use -1 only when supported by the project.', '为项目中的各耗材填写槽位编号，以逗号分隔；仅在项目支持时使用 -1。'],
-  confirmStart: ['Confirm & start', '确认并开始'],
-  startHelp: ['Verify the target, clear bed, plate and filament before starting.', '开始前确认目标打印机、空闲台面、打印盘和耗材。'],
-  stopHelp: ['This stops the active print on the named printer. It cannot be resumed as a paused print.', '此操作会停止指定打印机的当前任务，不能像暂停任务那样恢复。'],
-  checking: ['Inspecting sliced project…', '正在检查切片项目…'],
-  transferring: ['Checking / transferring project…', '正在检查或传输项目…'],
-  submitted: ['Command submitted. Waiting for the printer state to confirm.', '命令已提交，等待打印机状态回报确认。'],
-  confirmed: ['Printer state confirmed.', '打印机状态已确认。'],
-  dismiss: ['Dismiss notice', '关闭提示'],
-  commandFailed: ['Operation failed', '操作失败'],
-  selectedDevices: ['Show selected printers only', '仅显示所选打印机'],
-  title: ['Title', '标题'],
-  language: ['Language', '语言'],
-  automatic: ['Automatic', '自动'],
-  experimental: ['Development preview', '开发预览'],
-  completionNotifications: ['Print completion reminders', '打印完成提醒'],
-  notifyHelp: ['Choose a phone and save an HA automation for this printer. Reminders continue when this dashboard is closed.', '为这台打印机选择手机并保存 HA 自动化。关闭面板后，提醒仍会生效。'],
-  notifyEnable: ['Remind me when this printer finishes', '这台打印机完成后提醒我'],
-  notifyRecipient: ['Receiving phone / destination', '接收手机 / 通知目标'],
-  notifyMobileApp: ['HA phone app', 'HA 手机 App'],
-  notifyEntity: ['Notification entity', '通知实体'],
-  chooseRecipient: ['Choose a destination', '请选择接收目标'],
-  notifyStyle: ['Reminder style', '提醒方式'],
-  notifyAlarm: ['Alarm-style sound (Android)', '闹钟式响铃（安卓）'],
-  notifySpeech: ['Alarm speech (Android)', '闹钟语音播报（安卓）'],
-  notifySpeechHelp: ['Reads the reminder using Android alarm audio and the current alarm volume. Requires a working text-to-speech engine. Ordinary notification sound settings and volume stay unchanged.', '通过安卓闹钟音频流朗读提醒，使用当前闹钟音量。手机需有可用的语音引擎；普通通知的声音设置和音量保持不变。'],
-  notifyStandard: ['Standard notification', '普通通知'],
-  notifyAlarmHelp: ['Uses Android alarm volume. Enable HA notifications and the alarm_stream channel on your phone; allow Do Not Disturb bypass if needed. This does not create a Clock alarm or promise continuous ringing.', '使用安卓闹钟音量。请在手机开启 HA 通知及 alarm_stream 通道，需要时允许绕过勿扰。此方式不创建系统时钟闹钟，也不保证持续循环响铃。'],
-  notifyReliability: ['HA and the printer must stay connected. Completions while HA is stopped or the printer is disconnected are not replayed. Phone delivery depends on the app permissions and connection.', 'HA 与打印机需保持连接。HA 停机或打印机断连期间完成的任务不会补发。手机是否响铃还取决于 App 权限与连接。'],
-  notifyAdmin: ['An HA administrator must configure reminders. Existing automations continue running for other viewers.', '需要 HA 管理员配置提醒。其他用户查看面板时，已保存的自动化仍会运行。'],
-  notifyNoTargets: ['No notification destinations were found. Connect the HA Companion App or configure a notify entity first.', '未发现通知目标，请先连接 HA 手机 App 或配置通知实体。'],
-  notifyNoAlarmTarget: ['Alarm-style alerts need a specific notify.mobile_app_* action from the Android HA Companion App. No such action is currently registered.', '闹钟式响铃需要安卓 HA 手机 App 注册的 notify.mobile_app_* 动作，目前未发现此类动作。'],
-  notifyTargetUnavailable: ['The selected destination is unavailable. Choose an available phone before enabling.', '所选目标不可用，请选择可用的手机后再启用。'],
-  saveNotification: ['Save reminder', '保存提醒设置'],
-  saving: ['Saving…', '保存中…'],
-  notifyNotLoaded: ['Settings not loaded', '尚未读取设置'],
-  notifyNotConfigured: ['No reminder configured', '尚未配置提醒'],
-  notifyPending: ['Saved; HA runtime loading is not yet confirmed', '设置已保存，尚未确认 HA 已加载'],
-  notifyActive: ['Saved and enabled in HA', '已保存，HA 后台已启用'],
-  notifyInactive: ['Saved and disabled in HA', '已保存，HA 后台已关闭'],
-  notifyStateMismatch: ['Runtime switch differs from saved startup setting; save again to reapply', '后台开关与保存的启动设置不同，重新保存可同步'],
-  notifyRuntimeUnavailable: ['Automation runtime unavailable', '后台自动化不可用'],
-  notifyUnsaved: ['Unsaved changes', '有未保存的修改'],
-  notifyError: ['Could not load or save reminders', '提醒设置读取或保存失败'],
-  notifyRuntimeError: ['Could not verify loaded automation', '无法核验后台自动化'],
-  notifyViewAutomation: ['View HA automation', '查看 HA 自动化'],
-  notifySettings: ['Settings & test', '设置与测试'],
-  notifyTest: ['Test phone reminder', '测试手机提醒'],
-  notifyTestSending: ['Sending test…', '正在发送测试…'],
-  notifyTestHelp: ['Sends one reminder to the currently selected phone and style. No need to enable or save first.', '点击会按当前选择的手机和提醒方式发送一次提醒，无需先启用或保存。'],
-  notifyTestSubmitted: ['HA accepted the test request. Check whether your phone received it and sounded.', 'HA 已接受测试请求，请确认手机是否收到并响铃。'],
-  notifyTestError: ['Test reminder failed', '测试提醒发送失败'],
-  printFarm: ['Your print farm', '你的打印农场'],
-  defaultView: ['Opening view', '默认打开视图'],
-  defaultViewAuto: ['Automatic (detail when 1 printer)', '自动（单台直达详情）'],
-} satisfies Record<string, [string, string]>;
+export type Language = keyof typeof catalogs;
+export const languages = Object.keys(catalogs) as Language[];
+const tags = new Map(languages.map((lang) => [lang.toLowerCase(), lang]));
 
-export type Message = keyof typeof messages;
-export function text(language: Language, key: Message): string {
-  if (language === 'da') return da[key];
-  return messages[key][language === 'zh' ? 1 : 0];
+export function direction(lang: Language): 'rtl' | 'ltr' {
+  return 'rtl' in catalogs[lang] ? 'rtl' : 'ltr';
 }
 
-/** Map a Home Assistant language code to a supported card language. */
+export function text(language: Language, key: Message): string {
+  return catalogs[language].messages[key];
+}
+
+/** Match HA's language tags while keeping existing YAML codes (notably zh) valid. */
 export function languageFor(code?: string): Language {
-  if (code?.startsWith('zh')) return 'zh';
-  if (code === 'da' || code?.startsWith('da-')) return 'da';
-  return 'en';
+  const tag = code?.trim().toLowerCase().replaceAll('_', '-') ?? '';
+  const [base, variant] = tag.split('-');
+  if (base === 'zh' && ['hant', 'tw', 'hk', 'mo'].includes(variant)) return 'zh-Hant';
+  if (base === 'sr' && variant === 'latn') return 'sr-Latn';
+  if (base === 'nn' || base === 'no') return 'nb';
+  if (base === 'gsw') return 'de';
+  return tags.get(tag) ?? tags.get(base) ?? 'en';
 }

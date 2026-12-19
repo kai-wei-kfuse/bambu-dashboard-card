@@ -5,8 +5,8 @@ body:
     id: versions
     attributes:
       label: Versions / 版本
-      description: Dashboard Card, Home Assistant and ha-bambulab versions
-      placeholder: Card 0.1.0, HA ..., ha-bambulab ...
+      description: Dashboard Card, Home Assistant and printer integration versions
+      placeholder: Card 0.2.0, HA ..., ha-bambulab or ha_creality_ws ...
     validations:
       required: true
   - type: input

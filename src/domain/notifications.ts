@@ -1,7 +1,7 @@
 import { findEntity, isBambu } from './printers';
 import type { Printer } from './printers';
 import type { HassEntity, RegistrySnapshot } from '../ha/types';
-import type { Language } from '../ui/i18n';
+import { languages, text, type Language } from '../ui/i18n';
 
 export type NotifyDestination = { kind: 'entity' | 'service'; id: string };
 export type NotificationStyle = 'standard' | 'android_alarm' | 'android_tts';
@@ -64,16 +64,15 @@ function notificationAction(settings: Pick<NotificationSettings, 'target' | 'sty
   return target.kind === 'entity' ? { action: 'notify.send_message', target: { entity_id: target.id }, data } : { action: target.id, data };
 }
 
-/** Completion titles also identify the saved language when an automation is read back. */
-const COMPLETED_TITLE: Record<Language, string> = { en: '3D print completed', zh: '3D 打印已完成', da: '3D-print færdigt' };
+// Replace only catalog placeholders, never interpret printer names or reparse HA templates.
+function reminderText(template: string, printer: string, project = ''): string {
+  return template.replace(/\{(printer|project)\}/g, (_, key) => key === 'printer' ? printer : project);
+}
 
 export function buildTestNotification(printer: Printer, settings: Omit<NotificationSettings, 'enabled'>): NotificationAction {
   return notificationAction(settings, {
-    title: settings.language === 'zh' ? '打印提醒测试' : settings.language === 'da' ? 'Test af printpåmindelse' : 'Print reminder test',
-    // Direct service calls do not render Jinja; test text must already be plain text.
-    message: settings.language === 'zh' ? `${printer.name}：这是一条测试提醒，请确认手机是否响铃。`
-      : settings.language === 'da' ? `Testpåmindelse fra ${printer.name}. Tjek om din telefon giver lyd.`
-      : `Test reminder for ${printer.name}. Please check whether your phone sounds.`,
+    title: text(settings.language, 'testTitle'),
+    message: reminderText(text(settings.language, 'testMessage'), printer.name),
   });
 }
 
@@ -87,10 +86,8 @@ export function buildNotificationAutomation(printer: Printer, settings: Notifica
   const name = `{{ device_attr('${id}', 'name_by_user') or device_attr('${id}', 'name') or 'Bambu Lab' }}`;
   const project = task ? `{{ states('${sensorId(task.entry.entity_id)}') }}` : '';
   const action = notificationAction(settings, {
-    title: COMPLETED_TITLE[settings.language],
-    message: settings.language === 'zh' ? `${name} 已完成打印。${project}`
-      : settings.language === 'da' ? `${name} er færdig med at printe. ${project}`
-      : `${name} finished printing. ${project}`,
+    title: text(settings.language, 'completedTitle'),
+    message: reminderText(text(settings.language, 'completedMessage'), name, project),
   });
   return {
     id: automationId(id), alias: `Bambu Dashboard · Print complete · ${printer.name}`,
@@ -128,7 +125,7 @@ export function parseNotificationAutomation(printer: Printer, value: unknown): S
   const data = action && isRecord(action.data) ? action.data : undefined;
   const style: NotificationStyle = data?.message === 'TTS' && isRecord(data.data) && data.data.media_stream === 'alarm_stream'
     ? 'android_tts' : data?.data !== undefined ? 'android_alarm' : 'standard';
-  const language = (Object.keys(COMPLETED_TITLE) as Language[]).find((code) => COMPLETED_TITLE[code] === title);
+  const language = languages.find((code) => text(code, 'completedTitle') === title);
   if (typeof value.initial_state !== 'boolean' || !language || typeof value.alias !== 'string') {
     throw new Error('The managed notification automation was customized or has an unsupported version. Duplicate it before editing.');
   }

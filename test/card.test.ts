@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BambuDashboardCard } from '../src/card';
 import type { BambuDashboardEditor } from '../src/editor';
 import type { CardConfig } from '../src/ha/types';
-import { da } from '../src/ui/i18n-da';
 import { languageFor } from '../src/ui/i18n';
 import type { BambuFileImage } from '../src/ui/media';
 import { fixtureHass, fixtureRegistry, project, slicedProject } from './fixtures';
@@ -127,6 +126,38 @@ describe('complete dashboard', () => {
     await card.updateComplete;
     const expectedCount = fixtureRegistry().entities.filter((entry) => entry.device_id === 'printer-one' || entry.device_id === 'ams-one').length;
     expect(card.shadowRoot!.querySelectorAll('.parameter-table tbody tr')).toHaveLength(expectedCount);
+  });
+
+  it('flags a zero-byte file without losing the 55 other projects, then restores actions on refresh', async () => {
+    const files = Array.from({ length: 55 }, (_, i) => ({
+      ...project, filename: `model-${i}.3mf`, path: `SYNTHETIC_ONE/prints/cache/model-${i}.3mf`,
+    }));
+    const empty = { ...project, filename: 'empty.3mf', size: 0, size_human: 'stale', thumbnail_path: 'SYNTHETIC_ONE/prints/empty.png' };
+    const callApi = vi.fn().mockResolvedValueOnce({ files: [files[0], empty, ...files.slice(1)] })
+      .mockResolvedValueOnce({ files: [{ ...empty, size: 123, thumbnail_path: null }] });
+    const fetchWithAuth = vi.fn().mockResolvedValue(new Response(slicedProject() as BodyInit));
+    const card = new BambuDashboardCard();
+    card.hass = fixtureHass({ language: 'de-AT', callApi, fetchWithAuth });
+    document.body.append(card);
+    const root = card.shadowRoot!;
+    await vi.waitFor(() => expect(root.querySelectorAll('.printer-card')).toHaveLength(2));
+    [...root.querySelectorAll<HTMLButtonElement>('.tabs button')].find((b) => b.textContent!.includes('Letzte Dateien'))!.click();
+    await vi.waitFor(() => expect(root.querySelectorAll('.file-row')).toHaveLength(56));
+    const row = root.querySelectorAll('.file-row')[1];
+    expect(row.textContent).toContain('empty.3mf');
+    expect(row.textContent).toContain('Leere Datei (0 B)');
+    expect(row.textContent).not.toContain('stale');
+    expect(row.querySelectorAll('button:disabled')).toHaveLength(2);
+    const enabled = () => [...root.querySelectorAll<HTMLButtonElement>('.file-actions button')].filter((button) => !button.disabled);
+    expect(enabled()).toHaveLength(110);
+    row.querySelectorAll<HTMLButtonElement>('button').forEach((button) => button.click());
+    expect(fetchWithAuth).not.toHaveBeenCalled();
+    expect(root.querySelector('.dialog')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.section-heading button')!.click();
+    await vi.waitFor(() => expect(root.querySelectorAll('.file-row')).toHaveLength(1));
+    expect(enabled()).toHaveLength(2);
+    root.querySelector<HTMLButtonElement>('.file-actions .button')!.click();
+    await vi.waitFor(() => expect(root.querySelector('.dialog select[aria-label="Zieldrucker"]')).not.toBeNull());
   });
 
   it('keeps a cached-project API failure visible in the file workspace', async () => {
@@ -264,8 +295,7 @@ describe('complete dashboard', () => {
     expect(languageFor('da')).toBe('da');
     expect(languageFor('da-DK')).toBe('da');
     expect(languageFor('zh-Hans')).toBe('zh');
-    expect(languageFor('fr')).toBe('en');
-    expect(Object.values(da).every((value) => typeof value === 'string' && value.trim().length > 0)).toBe(true);
+    expect(languageFor('fr')).toBe('fr');
 
     const card = new BambuDashboardCard();
     card.hass = fixtureHass({ language: 'da-DK' });

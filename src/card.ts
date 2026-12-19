@@ -11,9 +11,9 @@ import type { AmsUnit, EntityBinding, Printer } from './domain/printers';
 import { estimateCompletion, estimatePending, remainingDuration } from './domain/timing';
 import { fleetCounts, fleetState, matchesFleetFilter } from './domain/fleet';
 import type { FleetFilter } from './domain/fleet';
-import { inspectProject, projectCompatibility, validatePrintOptions } from './domain/projects';
+import { hasProjectContent, inspectProject, projectCompatibility, validatePrintOptions } from './domain/projects';
 import type { CachedProject, PrintOptions, ProjectMetadata } from './domain/projects';
-import { languageFor, text } from './ui/i18n';
+import { direction, languageFor, text } from './ui/i18n';
 import type { Language, Message } from './ui/i18n';
 import { icon } from './ui/icons';
 import { syncSelectValues } from './ui/select-values';
@@ -125,7 +125,7 @@ export class BambuDashboardCard extends LitElement {
   }
 
   private get language(): Language {
-    if (this._config.language && this._config.language !== 'auto') return this._config.language;
+    if (this._config.language && this._config.language !== 'auto') return languageFor(this._config.language);
     return languageFor(this._hass?.language);
   }
   private t(key: Message): string { return text(this.language, key); }
@@ -275,7 +275,7 @@ export class BambuDashboardCard extends LitElement {
   }
   private async download(file: CachedProject): Promise<void> {
     try {
-      const bytes = await this.client.fileBytes(file.path);
+      const bytes = await this.client.fileBytes(file);
       if (this.downloadUrl) URL.revokeObjectURL(this.downloadUrl);
       this.downloadUrl = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/octet-stream' }));
       const anchor = document.createElement('a');
@@ -293,7 +293,7 @@ export class BambuDashboardCard extends LitElement {
     };
     if (!file) return;
     try {
-      const metadata = inspectProject(await this.client.fileBytes(file.path));
+      const metadata = inspectProject(await this.client.fileBytes(file));
       if (generation !== this.dialogGeneration || this._dialog?.kind !== 'start') return;
       this._dialog = { ...this._dialog, metadata, loading: false, options: { ...this._dialog.options, plate: metadata.plates[0].id } };
     } catch (error) {
@@ -336,8 +336,8 @@ export class BambuDashboardCard extends LitElement {
     const active = printers.find((printer) => printer.id === this._selected);
     const counts = fleetCounts(printers);
     const providers = [...new Set((active ? [active] : printers).map((p) => isBambu(p) ? 'ha-bambulab' : 'Creality'))];
-    return html`<div class="shell">
-      <header class="topbar"><div class="brand"><span class="brand-mark">${icon('printer')}</span><div><div class="brand-title">${this._config.title || 'Bambu Dashboard'}</div><div class="brand-subtitle">HOME ASSISTANT · PRINT WORKSPACE</div></div></div>
+    return html`<div lang=${this.language} dir=${direction(this.language)}><div class="shell">
+      <header class="topbar"><div class="brand"><span class="brand-mark">${icon('printer')}</span><div><div class="brand-title">${this._config.title || 'Bambu Dashboard'}</div><div class="brand-subtitle">HOME ASSISTANT · ${this.t('printWorkspace')}</div></div></div>
       <div class="top-actions"><span class="connection"><span class="dot ${this._catalogState.error ? 'failed' : 'ready'}"></span>${providers.join(' · ') || 'Home Assistant'}</span><button class="icon-button" aria-label=${this.t('refresh')} @click=${() => this._hass && void catalogFor(this._hass).refresh()}>${icon('refresh')}</button></div></header>
       <div class="workspace">${this.renderSidebar(printers)}<main class="main">
         <div class="mobile-picker"><select aria-label=${this.t('printers')} data-value=${this._selected || ''} @change=${(event: Event) => this.selectPrinter((event.target as HTMLSelectElement).value || null)}><option value="">${this.t('allPrinters')}</option>${printers.map((printer) => html`<option value=${printer.id}>${printer.name}</option>`)}</select></div>
@@ -345,15 +345,15 @@ export class BambuDashboardCard extends LitElement {
         <div class="stats"><span class="stat"><b>${printers.length}</b>${this.t('printers')}</span><span class="stat"><b>${counts.printing}</b>${this.t('fleetPrinting')}</span><button class="stat ${counts.attention ? 'stat-alert' : ''}" @click=${() => { this.selectPrinter(null); this._tab = 'overview'; this._fleetFilter = 'attention'; }}><b>${counts.attention}</b>${this.t('fleetAttention')}</button><button class="stat" @click=${() => { this.selectPrinter(null); this._tab = 'overview'; this._fleetFilter = 'offline'; }}><b>${counts.offline}</b>${this.t('offline')}</button></div></div>
         ${this.renderBanners()}
         ${this._catalogState.error ? html`<div class="banner error">${icon('alert')}<div>${this.t('registryError')}: ${this._catalogState.error.message}</div></div>` : nothing}
-        <nav class="tabs" aria-label="Workspace">${this.availableTabs(printers).map((tab) => html`<button class=${this._tab === tab ? 'active' : ''} @click=${() => this.setTab(tab)}>${icon(TAB_ICONS[tab])}${this.t(tab)}</button>`)}</nav>
+        <nav class="tabs" aria-label=${this.t('printWorkspace')}>${this.availableTabs(printers).map((tab) => html`<button class=${this._tab === tab ? 'active' : ''} @click=${() => this.setTab(tab)}>${icon(TAB_ICONS[tab])}${this.t(tab)}</button>`)}</nav>
         ${this._catalogState.loading && !this._catalogState.snapshot ? this.renderEmpty('refresh', this.t('discover')) : !printers.length ? this.renderEmpty('printer', this.t('noPrinters')) : this.renderContent(active)}
-      </main></div></div>${this.renderDialog()}`;
+      </main></div></div>${this.renderDialog()}</div>`;
   }
 
   private renderSidebar(printers: Printer[]) {
-    return html`<aside class="sidebar"><div class="sidebar-label">WORKSPACE</div><button class=${!this._selected ? 'selected' : ''} @click=${() => this.selectPrinter(null)}>${icon('grid')}${this.t('allPrinters')}</button><div class="sidebar-rule"></div><div class="sidebar-label">${this.t('printers')}</div>
+    return html`<aside class="sidebar"><div class="sidebar-label">${this.t('printWorkspace')}</div><button class=${!this._selected ? 'selected' : ''} @click=${() => this.selectPrinter(null)}>${icon('grid')}${this.t('allPrinters')}</button><div class="sidebar-rule"></div><div class="sidebar-label">${this.t('printers')}</div>
       ${repeat(printers, (printer) => printer.id, (printer) => html`<button class="printer-link ${this._selected === printer.id ? 'selected' : ''}" title=${`${printer.name} · ${printer.haName}`} @click=${() => this.selectPrinter(printer.id)}>${icon('printer')}<span class="name">${printer.name}<small class="model">${printer.haName === printer.name ? printer.model : printer.haName}</small></span><span class="dot ${printer.status}"></span></button>`)}
-      <div class="sidebar-foot">Bambu Dashboard Card<br>v${CARD_VERSION} · Community project</div></aside>`;
+      <div class="sidebar-foot">Bambu Dashboard Card<br>v${CARD_VERSION} · ${this.t('communityProject')}</div></aside>`;
   }
   private renderBanners() {
     return html`${this._error ? html`<div class="banner error" role="alert">${icon('alert')}<div class="copy">${this._error}</div><button class="icon-button" aria-label=${this.t('close')} @click=${() => { this._error = ''; }}>${icon('close')}</button></div>` : nothing}
@@ -430,10 +430,10 @@ export class BambuDashboardCard extends LitElement {
   private renderAmsUnit(printer: Printer, unit: AmsUnit, showName: boolean) {
     const humidity = findEntity(unit.entities, 'humidity');
     const temperature = findEntity(unit.entities, 'ams_temp');
-    return html`<section class="panel ams-section"><div class="panel-head"><h2>${icon('spool')} ${showName ? `${printer.name} · ` : ''}${unit.external ? this.t('external') : unit.device.name_by_user || unit.device.model}</h2><span class="description">${unit.slots.length} ${unit.external ? '' : 'slots'}</span></div><div class="ams-grid">${unit.slots.map(({ index, entity }) => {
+    return html`<section class="panel ams-section"><div class="panel-head"><h2>${icon('spool')} ${showName ? `${printer.name} · ` : ''}${unit.external ? this.t('external') : unit.device.name_by_user || unit.device.model}</h2><span class="description">${unit.slots.length} ${unit.external ? '' : this.t('slots')}</span></div><div class="ams-grid">${unit.slots.map(({ index, entity }) => {
       const attributes = entity.state?.attributes || {};
       const remain = filamentRemaining(entity);
-      return html`<div class="spool ${attributes.active === true ? 'active' : ''}" style=${`--filament:${filamentColor(attributes.color) || 'var(--bd-raised)'}`}><div class="spool-index">${unit.external ? this.t('external') : `SLOT ${String(index).padStart(2, '0')}`}</div>${attributes.active === true ? html`<span class="active-label">● ${this.t('active')}</span>` : nothing}<div class="spool-visual"></div><h3>${attributes.empty === true ? this.t('empty') : this.value(entity)}</h3><div class="material">${typeof attributes.type === 'string' ? attributes.type : '—'} ${filamentColor(attributes.color) || ''}</div><div class="remain">${remain === null ? this.t('remainingUnknown') : `${remain}%`}</div></div>`;
+      return html`<div class="spool ${attributes.active === true ? 'active' : ''}" style=${`--filament:${filamentColor(attributes.color) || 'var(--bd-raised)'}`}><div class="spool-index">${unit.external ? this.t('external') : `${this.t('slot')} ${String(index).padStart(2, '0')}`}</div>${attributes.active === true ? html`<span class="active-label">● ${this.t('active')}</span>` : nothing}<div class="spool-visual"></div><h3>${attributes.empty === true ? this.t('empty') : this.value(entity)}</h3><div class="material">${typeof attributes.type === 'string' ? attributes.type : '—'} ${filamentColor(attributes.color) || ''}</div><div class="remain">${remain === null ? this.t('remainingUnknown') : `${remain}%`}</div></div>`;
     })}</div>${humidity || temperature ? html`<div class="ams-extra">${humidity ? html`<span>${this.t('humidity')}: ${this.value(humidity)}</span>` : nothing}${temperature ? html`<span>${this.t('temperature')}: ${this.value(temperature)}</span>` : nothing}</div>` : nothing}</section>`;
   }
 
@@ -444,7 +444,20 @@ export class BambuDashboardCard extends LitElement {
       ${this._filesLoading ? this.renderEmpty('refresh', this.t('loading')) : files?.length ? html`<section class="panel file-list">${files.map((file) => {
         const owner = this.printers.find((candidate) => candidate.id === (this._selected || file.printer_device_id));
         const printer = owner && canStart(owner) ? owner : this.printers.find((candidate) => canStart(candidate) && !this._pending.has(candidate.id));
-        return html`<div class="file-row"><div class="file-preview">${file.thumbnail_path ? html`<bambu-dashboard-file-image .hass=${this._hass} .path=${file.thumbnail_path}></bambu-dashboard-file-image>` : icon('folder')}</div><div><div class="file-title">${file.filename}</div><div class="file-meta"><span>${file.printer_name}</span><span>${file.size_human || `${file.size.toLocaleString()} B`}</span><span>${this.date(file.modified)}</span></div></div><div class="file-actions"><button class="icon-button" aria-label=${this.t('download')} @click=${() => void this.download(file)}>${icon('download')}</button><button class="button small" ?disabled=${!printer || !canStart(printer) || this._pending.has(printer.id)} @click=${() => printer && void this.openStart(printer, file)}>${icon('play')}${this.t('printAgain')}</button></div></div>`;
+        const available = hasProjectContent(file.size);
+        return html`<div class="file-row">
+          <div class="file-preview">${available && file.thumbnail_path ? html`<bambu-dashboard-file-image .hass=${this._hass} .path=${file.thumbnail_path}></bambu-dashboard-file-image>` : icon('folder')}</div>
+          <div><div class="file-title">${file.filename}</div>
+            <div class="file-meta"><span>${file.printer_name}</span>
+              ${available ? html`<span>${file.size_human || `${file.size.toLocaleString(this.language)} B`}</span>` : html`<span class="diagnostic-warning">${this.t('emptyCacheFile')}</span>`}
+              <span>${this.date(file.modified)}</span>
+            </div>
+          </div>
+          <div class="file-actions">
+            <button class="icon-button" aria-label=${this.t('download')} ?disabled=${!available} @click=${() => void this.download(file)}>${icon('download')}</button>
+            <button class="button small" ?disabled=${!available || !printer || !canStart(printer) || this._pending.has(printer.id)} @click=${() => printer && void this.openStart(printer, file)}>${icon('play')}${this.t('printAgain')}</button>
+          </div>
+        </div>`;
       })}</section>` : !this._filesError ? this.renderEmpty('folder', this.t('noFiles')) : nothing}`;
   }
   private date(value?: string): string {
@@ -457,7 +470,7 @@ export class BambuDashboardCard extends LitElement {
     const query = this._search.toLocaleLowerCase();
     const rows = this.currentPrinters.flatMap((printer) => printer.allEntities.map((entity) => ({ printer, entity })))
       .filter(({ printer, entity }) => `${printer.name} ${printer.haName} ${entityName(entity)} ${entity.entry.entity_id} ${entity.state?.state || ''}`.toLocaleLowerCase().includes(query));
-    return html`<div class="section-heading"><div><h2>${this.t('parameters')}</h2><p class="description">${rows.length} entities</p></div></div><label class="search-box">${icon('search')}<input aria-label=${this.t('search')} placeholder=${this.t('search')} .value=${this._search} @input=${(event: Event) => { this._search = (event.target as HTMLInputElement).value; }}/></label>
+    return html`<div class="section-heading"><div><h2>${this.t('parameters')}</h2><p class="description">${rows.length} ${this.t('entities')}</p></div></div><label class="search-box">${icon('search')}<input aria-label=${this.t('search')} placeholder=${this.t('search')} .value=${this._search} @input=${(event: Event) => { this._search = (event.target as HTMLInputElement).value; }}/></label>
       ${rows.length ? html`<section class="panel" style="overflow-x:auto"><table class="parameter-table"><thead><tr><th>${this.t('entity')}</th><th>${this.t('value')}</th><th>${this.t('details')}</th></tr></thead><tbody>${repeat(rows, ({ entity }) => entity.entry.entity_id, ({ printer, entity }) => html`<tr><td><div class="entity-name">${entityName(entity)}</div><div class="entity-id">${printer.name} · ${domainOf(entity.entry.entity_id)}</div></td><td><span class="entity-value">${this.value(entity)}</span></td><td><details><summary>${this.t('attributes')}</summary><div class="entity-id">${entity.entry.entity_id}</div><dl class="attribute-grid"><dt>${this.t('updated')}</dt><dd>${this.date(entity.state?.last_updated)}</dd>${Object.entries(parameterAttributes(entity)).map(([key, value]) => html`<dt>${key}</dt><dd>${typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value)}</dd>`)}</dl>${isBambu(printer) ? html`<button class="button small" @click=${() => this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: entity.entry.entity_id }, bubbles: true, composed: true }))}>${this.t('details')}</button>` : nothing}</details></td></tr>`)}</tbody></table></section>` : this.renderEmpty('search', this.t('noParameters'))}`;
   }
 
@@ -465,7 +478,7 @@ export class BambuDashboardCard extends LitElement {
     const dialog = this._dialog;
     if (!dialog) return nothing;
     const printer = this.printers.filter(isBambu).find((candidate) => candidate.id === dialog.printerId);
-    if (!printer) return html`<div class="overlay"><section class="dialog" role="dialog" aria-modal="true"><div class="dialog-body">The target printer was removed.</div><div class="dialog-footer"><button class="button" @click=${() => this.closeDialog()}>${this.t('close')}</button></div></section></div>`;
+    if (!printer) return html`<div class="overlay"><section class="dialog" role="dialog" aria-modal="true"><div class="dialog-body">${this.t('targetRemoved')}</div><div class="dialog-footer"><button class="button" @click=${() => this.closeDialog()}>${this.t('close')}</button></div></section></div>`;
     const busy = this._pending.has(printer.id);
     const incompatible = dialog.kind === 'start' && dialog.metadata ? projectCompatibility(dialog.metadata, printer.model, numeric(findEntity(printer.entities, 'nozzle_diameter'))).length > 0 : false;
     return html`<div class="overlay" @keydown=${(event: KeyboardEvent) => { if (event.key === 'Escape' && !busy) this.closeDialog(); }}><section class="dialog" role="dialog" aria-modal="true" aria-label=${this.t(dialog.kind === 'stop' ? 'stopAction' : 'start')}><div class="panel-head"><h2>${this.t(dialog.kind === 'stop' ? 'stopAction' : 'start')}</h2><button class="icon-button" ?disabled=${busy} aria-label=${this.t('close')} @click=${() => this.closeDialog()}>${icon('close')}</button></div><div class="dialog-body"><div class="dialog-target"><div><span>${this.t('target')}</span><b>${printer.name}</b></div><div><span>${printer.model}</span><b>${this.sensor(printer, 'nozzle_diameter')}</b></div></div>
