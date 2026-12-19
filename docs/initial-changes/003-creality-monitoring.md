@@ -28,11 +28,10 @@ provider. Phone navigation and Creality controls are outside this change.
 
 Support mixed discovery and individually selected devices, job status, ETA,
 temperatures, layers, previews, cameras, alerts and recorded history. Validate
-these against upstream 0.9.10 and synthetic mixed fleets. Mega firmware and
-the actual HA installation still need a live read-only check.
+these against upstream 0.9.10, synthetic mixed fleets and live HA telemetry.
 
 ## Follow-up Tasks
 
 - [x] Update the initial structure, Stage 2, ADR and development order.
 - [x] Record validation and installation steps in current status and guides.
-- [ ] Verify live telemetry on the user's Mega.
+- [x] Verify live telemetry on the user's Mega.

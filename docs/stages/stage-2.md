@@ -1,8 +1,8 @@
 # Stage 2 — completion notifications and release validation
 
-Version: 1.17
+Version: 1.18
 
-## Current Plan (v1.17)
+## Current Plan (v1.18)
 
 The prior Stage 2 release-validation-only scope in development order v1.0 is superseded by the user-requested notification scope in [change proposal 002](../initial-changes/002-completion-notifications.md) and [ADR 002](../adr/002-native-completion-notifications.md). Existing release checks remain required.
 
@@ -28,7 +28,8 @@ The prior Stage 2 release-validation-only scope in development order v1.0 is sup
 - [ ] Check broader model compatibility, accessibility and clean HACS installation.
 - [x] Prepare the user-authorized v0.1.0 public milestone (v1.16), with built release assets, checksums and accurate HACS installation/discovery documentation. Publication is recorded by the GitHub Release. This does not close the remaining hardware/model/clean-install acceptance items.
 - [x] Add read-only ha_creality_ws monitoring and verify mixed-fleet isolation (v1.17, [ADR 010](../adr/010-creality-monitoring.md)).
-- [ ] Check Ender-3 V3 Mega telemetry and media on the user's HA installation.
+- [x] Verify Mega telemetry, temperature history and mixed-device discovery on HA (v1.18).
+- [ ] Verify live camera playback and preview images on the Mega.
 - [ ] Publish a stable release after the remaining validation.
 
 ## Revision History
@@ -53,3 +54,4 @@ The prior Stage 2 release-validation-only scope in development order v1.0 is sup
 | 1.15 | 2026-10-23 | Extend the approved workspace usability scope per ADR 009: overview diagnostics, card presentation and interactive history. Supersede ADR 005's v1-only schema and ADR 008's fixed temperature window; retain their other invariants. All 145 tests, types/build and real HA interaction/persistence/desktop/narrow checks pass. |
 | 1.16 | 2026-10-23 | User requested a stage milestone for everyday use. Prepare v0.1.0 distribution and publication while retaining uncompleted stable-release validation. This is a release/checklist clarification; architecture and implemented scope are unchanged. |
 | 1.17 | 2026-12-19 | Extend Stage 2 with read-only Creality monitoring per proposal 003 and ADR 010. Preserve existing Bambu commands and release checks. |
+| 1.18 | 2026-12-19 | Record successful HA telemetry and mixed-fleet verification separately from pending media checks. |

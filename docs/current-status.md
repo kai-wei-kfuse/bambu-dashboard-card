@@ -20,6 +20,15 @@ state. Verified with 35 targeted tests, type checking, a production build
 and a live frame mapped into a synthetic HA registry. This checks the printer
 and frontend independently of HA installation and camera playback.
 
+Stage 2 v1.18: HACS installed ha_creality_ws 0.9.10 on HA 2026.10.2 without
+a restart. The integration loaded the Mega, and HA returned changing
+temperatures and remaining time, layer counts and four recorded temperature
+series. The deployed module matched the local build by SHA256. The existing
+auto-discovery dashboard now references that module. In happy-dom, the build
+rendered three tiles using live HA registry and selected state data, and
+opened a read-only Mega detail with ETA and temperatures. No printer command
+was sent. Browser display and camera playback were not verified by this check.
+
 ## Initial implementation
 
 Implemented: complete multi-printer dashboard, device/entity discovery, complete parameter search, camera rendering, AMS and external spools, current-project cover, light/speed/print service integration, cached files and 3MF preflight, explicit command confirmation, and the visual editor.
