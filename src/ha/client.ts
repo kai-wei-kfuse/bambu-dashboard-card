@@ -1,6 +1,6 @@
 import { asError } from './catalog';
 import type { EntityBinding, Printer } from '../domain/printers';
-import { canStart, isAvailable } from '../domain/printers';
+import { canStart, isAvailable, isBambu } from '../domain/printers';
 import { cacheLocation, fileApiPath, remoteProjectPath, validateFileList, validatePrintOptions } from '../domain/projects';
 import type { CachedProject, PrintOptions } from '../domain/projects';
 import type { HomeAssistant } from './types';
@@ -51,7 +51,9 @@ export class BambuClient {
   }
 
   private assertOwner(printer: Printer, entity: EntityBinding): void {
-    if (entity.entry.device_id !== printer.id) throw new Error('Control entity does not belong to the target printer.');
+    if (!isBambu(printer) || entity.entry.platform !== printer.platform || entity.entry.device_id !== printer.id) {
+      throw new Error('Control entity does not belong to the target Bambu printer.');
+    }
   }
 
   async ensureFile(printer: Printer, file: CachedProject, onProgress?: (progress: UploadProgress) => void): Promise<string> {

@@ -10,6 +10,7 @@ import type { HomeAssistant } from '../ha/types';
 import { text } from './i18n';
 import type { Language, Message } from './i18n';
 import { icon } from './icons';
+import { statusValue } from './entity-value';
 
 // Temperature ranges are user-selectable; events retain their approved 24h window.
 const HOUR_MS = 3_600_000;
@@ -165,8 +166,10 @@ export class BambuPrinterHistory extends LitElement {
     }
     if (event.state === 'running' && event.previous === 'pause') return this.t('eventResumed');
     if (event.state === 'running' && ['prepare', 'idle', 'finish'].includes(event.previous || '')) return this.t('eventStarted');
-    const labels: Record<string, Message> = { running: 'running', printing: 'running', prepare: 'prepare', pause: 'pause', paused_user: 'pause', finish: 'eventFinished', failed: 'failed', idle: 'idle', offline: 'offline', unavailable: 'unavailable', unknown: 'unknown' };
-    return labels[event.state] ? this.t(labels[event.state]) : event.state;
+    if (event.state === 'finish') return this.t('eventFinished');
+    if (event.state === 'printing') return this.t('running');
+    if (event.state === 'paused_user') return this.t('pause');
+    return statusValue(this.language, event.state);
   }
 
   private events() {

@@ -289,7 +289,7 @@ var ve = (e, t) => {
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? Ce : r[1] === "?" ? we : r[1] === "@" ? Te : Se
+						ctor: r[1] === "." ? we : r[1] === "?" ? Te : r[1] === "@" ? Ee : Ce
 					}), i.removeAttribute(e);
 				} else e.startsWith(C) && (c.push({
 					type: 6,
@@ -327,12 +327,12 @@ var ve = (e, t) => {
 		return n.innerHTML = e, n;
 	}
 };
-function F(e, t, n = e, r) {
+function be(e, t, n = e, r) {
 	if (t === M) return t;
 	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = E(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = F(e, i._$AS(e, t.values), i, r)), t;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = be(e, i._$AS(e, t.values), i, r)), t;
 }
-var be = class {
+var xe = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -349,7 +349,7 @@ var be = class {
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new xe(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Ee(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new Se(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new De(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
 			a !== s?.index && (i = P.nextNode(), a++);
 		}
@@ -359,7 +359,7 @@ var be = class {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, xe = class e {
+}, Se = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
@@ -377,7 +377,7 @@ var be = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = F(this, e, t), E(e) ? e === N || e == null || e === "" ? (this._$AH !== N && this._$AR(), this._$AH = N) : e !== this._$AH && e !== M && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ce(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = be(this, e, t), E(e) ? e === N || e == null || e === "" ? (this._$AH !== N && this._$AR(), this._$AH = N) : e !== this._$AH && e !== M && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ce(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -392,7 +392,7 @@ var be = class {
 		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = ye.createElement(_e(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new be(r, this), n = e.u(this.options);
+			let e = new xe(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
@@ -415,7 +415,7 @@ var be = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, Se = class {
+}, Ce = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -427,43 +427,43 @@ var be = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = F(this, e, t, 0), a = !E(e) || e !== this._$AH && e !== M, a && (this._$AH = e);
+		if (i === void 0) e = be(this, e, t, 0), a = !E(e) || e !== this._$AH && e !== M, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = F(this, r[n + o], t, o), s === M && (s = this._$AH[o]), a ||= !E(s) || s !== this._$AH[o], s === N ? e = N : e !== N && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = be(this, r[n + o], t, o), s === M && (s = this._$AH[o]), a ||= !E(s) || s !== this._$AH[o], s === N ? e = N : e !== N && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
 		e === N ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, Ce = class extends Se {
+}, we = class extends Ce {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === N ? void 0 : e;
 	}
-}, we = class extends Se {
+}, Te = class extends Ce {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== N);
 	}
-}, Te = class extends Se {
+}, Ee = class extends Ce {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = F(this, e, t, 0) ?? N) === M) return;
+		if ((e = be(this, e, t, 0) ?? N) === M) return;
 		let n = this._$AH, r = e === N && n !== N || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== N && (n === N || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, Ee = class {
+}, De = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,33 +471,33 @@ var be = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		F(this, e);
+		be(this, e);
 	}
-}, De = {
+}, Oe = {
 	M: ae,
 	P: C,
 	A: oe,
 	C: 1,
 	L: ve,
-	R: be,
+	R: xe,
 	D: ce,
-	V: F,
-	I: xe,
-	H: Se,
-	N: we,
-	U: Te,
-	B: Ce,
-	F: Ee
-}, Oe = ie.litHtmlPolyfillSupport;
-Oe?.(ye, xe), (ie.litHtmlVersions ??= []).push("3.3.3");
-var ke = (e, t, n) => {
+	V: be,
+	I: Se,
+	H: Ce,
+	N: Te,
+	U: Ee,
+	B: we,
+	F: De
+}, ke = ie.litHtmlPolyfillSupport;
+ke?.(ye, Se), (ie.litHtmlVersions ??= []).push("3.3.3");
+var Ae = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new xe(t.insertBefore(T(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new Se(t.insertBefore(T(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Ae = globalThis, I = class extends y {
+}, je = globalThis, F = class extends y {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -507,7 +507,7 @@ var ke = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ke(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Ae(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -519,21 +519,21 @@ var ke = (e, t, n) => {
 		return M;
 	}
 };
-I._$litElement$ = !0, I.finalized = !0, Ae.litElementHydrateSupport?.({ LitElement: I });
-var je = Ae.litElementPolyfillSupport;
-je?.({ LitElement: I }), (Ae.litElementVersions ??= []).push("4.2.2");
+F._$litElement$ = !0, F.finalized = !0, je.litElementHydrateSupport?.({ LitElement: F });
+var Me = je.litElementPolyfillSupport;
+Me?.({ LitElement: F }), (je.litElementVersions ??= []).push("4.2.2");
 // node_modules/lit-html/directive.js
-var Me = {
+var Ne = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
 	PROPERTY: 3,
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, Ne = (e) => (...t) => ({
+}, Pe = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), Pe = class {
+}), Fe = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -547,9 +547,9 @@ var Me = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: Fe } = De, Ie = (e) => e, Le = () => document.createComment(""), Re = (e, t, n) => {
+}, { I: Ie } = Oe, Le = (e) => e, Re = () => document.createComment(""), ze = (e, t, n) => {
 	let r = e._$AA.parentNode, i = t === void 0 ? e._$AB : t._$AA;
-	if (n === void 0) n = new Fe(r.insertBefore(Le(), i), r.insertBefore(Le(), i), e, e.options);
+	if (n === void 0) n = new Ie(r.insertBefore(Re(), i), r.insertBefore(Re(), i), e, e.options);
 	else {
 		let t = n._$AB.nextSibling, a = n._$AM, o = a !== e;
 		if (o) {
@@ -559,21 +559,21 @@ var Me = {
 		if (t !== i || o) {
 			let e = n._$AA;
 			for (; e !== t;) {
-				let t = Ie(e).nextSibling;
-				Ie(r).insertBefore(e, i), e = t;
+				let t = Le(e).nextSibling;
+				Le(r).insertBefore(e, i), e = t;
 			}
 		}
 	}
 	return n;
-}, L = (e, t, n = e) => (e._$AI(t, n), e), ze = {}, Be = (e, t = ze) => e._$AH = t, Ve = (e) => e._$AH, He = (e) => {
+}, Be = (e, t, n = e) => (e._$AI(t, n), e), Ve = {}, He = (e, t = Ve) => e._$AH = t, Ue = (e) => e._$AH, We = (e) => {
 	e._$AR(), e._$AA.remove();
-}, Ue = (e, t, n) => {
+}, Ge = (e, t, n) => {
 	let r = /* @__PURE__ */ new Map();
 	for (let i = t; i <= n; i++) r.set(e[i], i);
 	return r;
-}, We = Ne(class extends Pe {
+}, Ke = Pe(class extends Fe {
 	constructor(e) {
-		if (super(e), e.type !== Me.CHILD) throw Error("repeat() can only be used in text expressions");
+		if (super(e), e.type !== Ne.CHILD) throw Error("repeat() can only be used in text expressions");
 	}
 	dt(e, t, n) {
 		let r;
@@ -589,36 +589,36 @@ var Me = {
 		return this.dt(e, t, n).values;
 	}
 	update(e, [t, n, r]) {
-		let i = Ve(e), { values: a, keys: o } = this.dt(t, n, r);
+		let i = Ue(e), { values: a, keys: o } = this.dt(t, n, r);
 		if (!Array.isArray(i)) return this.ut = o, a;
 		let s = this.ut ??= [], c = [], l, u, d = 0, f = i.length - 1, p = 0, m = a.length - 1;
 		for (; d <= f && p <= m;) if (i[d] === null) d++;
 		else if (i[f] === null) f--;
-		else if (s[d] === o[p]) c[p] = L(i[d], a[p]), d++, p++;
-		else if (s[f] === o[m]) c[m] = L(i[f], a[m]), f--, m--;
-		else if (s[d] === o[m]) c[m] = L(i[d], a[m]), Re(e, c[m + 1], i[d]), d++, m--;
-		else if (s[f] === o[p]) c[p] = L(i[f], a[p]), Re(e, i[d], i[f]), f--, p++;
-		else if (l === void 0 && (l = Ue(o, p, m), u = Ue(s, d, f)), l.has(s[d])) {
+		else if (s[d] === o[p]) c[p] = Be(i[d], a[p]), d++, p++;
+		else if (s[f] === o[m]) c[m] = Be(i[f], a[m]), f--, m--;
+		else if (s[d] === o[m]) c[m] = Be(i[d], a[m]), ze(e, c[m + 1], i[d]), d++, m--;
+		else if (s[f] === o[p]) c[p] = Be(i[f], a[p]), ze(e, i[d], i[f]), f--, p++;
+		else if (l === void 0 && (l = Ge(o, p, m), u = Ge(s, d, f)), l.has(s[d])) {
 			if (l.has(s[f])) {
 				let t = u.get(o[p]), n = t === void 0 ? null : i[t];
 				if (n === null) {
-					let t = Re(e, i[d]);
-					L(t, a[p]), c[p] = t;
-				} else c[p] = L(n, a[p]), Re(e, i[d], n), i[t] = null;
+					let t = ze(e, i[d]);
+					Be(t, a[p]), c[p] = t;
+				} else c[p] = Be(n, a[p]), ze(e, i[d], n), i[t] = null;
 				p++;
-			} else He(i[f]), f--;
-		} else He(i[d]), d++;
+			} else We(i[f]), f--;
+		} else We(i[d]), d++;
 		for (; p <= m;) {
-			let t = Re(e, c[m + 1]);
-			L(t, a[p]), c[p++] = t;
+			let t = ze(e, c[m + 1]);
+			Be(t, a[p]), c[p++] = t;
 		}
 		for (; d <= f;) {
 			let e = i[d++];
-			e !== null && He(e);
+			e !== null && We(e);
 		}
-		return this.ut = o, Be(e, c), M;
+		return this.ut = o, He(e, c), M;
 	}
-}), Ge = "0.1.1", Ke = class {
+}), qe = "0.1.1", Je = class {
 	constructor(e) {
 		this.listeners = /* @__PURE__ */ new Set(), this.subscriptions = [], this.generation = 0, this.requestSequence = 0, this.state = { loading: !0 }, this.hass = e;
 	}
@@ -650,7 +650,7 @@ var Me = {
 			e === this.generation && this.emit({
 				...this.state,
 				loading: !1,
-				error: R(t)
+				error: I(t)
 			});
 		}
 	}
@@ -675,62 +675,88 @@ var Me = {
 			e === this.generation && t === this.requestSequence && this.emit({
 				...this.state,
 				loading: !1,
-				error: R(n)
+				error: I(n)
 			});
 		}
 	}
-}, qe = /* @__PURE__ */ new WeakMap();
-function Je(e) {
-	let t = qe.get(e.connection);
-	return t || (t = new Ke(e), qe.set(e.connection, t)), t.updateHass(e), t;
+}, Ye = /* @__PURE__ */ new WeakMap();
+function Xe(e) {
+	let t = Ye.get(e.connection);
+	return t || (t = new Je(e), Ye.set(e.connection, t)), t.updateHass(e), t;
 }
-function R(e) {
+function I(e) {
 	return e instanceof Error ? e : typeof e == "object" && e && "message" in e ? Error(String(e.message)) : Error(String(e));
 }
+// src/domain/creality.ts
+var Ze = /* @__PURE__ */ new Map([
+	["nozzle_temp", ["nozzle_temperature", "sensor"]],
+	["bed_temp", ["bed_temperature", "sensor"]],
+	["target_nozzle_temp", ["nozzle_target", "number"]],
+	["target_bed_temp", ["bed_target", "number"]],
+	["remaining_time", ["print_left_time", "sensor"]],
+	["speed_profile", ["feedrate_pct", "sensor"]],
+	["print_length", ["used_material_length", "sensor"]]
+]), Qe = /* @__PURE__ */ new Map([
+	["printing", "running"],
+	["paused", "pause"],
+	["completed", "finish"],
+	["off", "offline"]
+]);
+function $e(e) {
+	return Qe.get(e) ?? e;
+}
 // src/domain/printers.ts
-function Ye(e) {
+function et(e) {
+	return e === "bambu_lab" || e === "ha_creality_ws";
+}
+function tt(e) {
 	return e.split(".")[0];
 }
-function Xe(e, t) {
+function nt(e, t) {
 	if (e.translation_key === t) return !0;
+	if (e.platform === "ha_creality_ws") return !1;
 	let n = e.unique_id?.toLowerCase();
 	return t === "printing_speed" ? n?.endsWith("_speed") === !0 : n?.endsWith(`_${t.toLowerCase()}`) === !0;
 }
-function z(e, t, n = "sensor", r = {}) {
-	return e.find(({ entry: e }) => (r.includeDisabled || !e.disabled_by) && Ye(e.entity_id) === n && Xe(e, t));
+function L(e, t, n = "sensor", r = {}) {
+	return e.find(({ entry: e }) => (r.includeDisabled || !e.disabled_by) && tt(e.entity_id) === n && nt(e, t));
 }
-function Ze(e) {
+function rt(e, t, n = "sensor", r = !1) {
+	let i = e.platform === "ha_creality_ws" ? Ze.get(t) : void 0;
+	return L(e.entities, i?.[0] ?? t, i?.[1] ?? n, { includeDisabled: r });
+}
+function it(e) {
 	return e ? e.entry.disabled_by ? "disabled" : e.state ? e.state.state === "unavailable" || e.state.state === "unknown" ? e.state.state : "ready" : "notLoaded" : "unsupported";
 }
-function B(e) {
+function R(e) {
 	return !(!e?.state || e.entry.disabled_by || e.state.state === "unavailable");
 }
-function V(e) {
+function z(e) {
 	let t = e?.state?.state;
 	return t === void 0 || t === "unknown" || t === "unavailable" ? null : t;
 }
-function Qe(e) {
-	let t = V(e);
+function B(e) {
+	let t = z(e);
 	if (t === null || t.trim() === "") return null;
 	let n = Number(t);
 	return Number.isFinite(n) ? n : null;
 }
-function $e(e) {
-	let t = z(e.entities, "speed_profile");
-	if (!t || V(t) === null) return null;
-	let n = t.state.attributes.modifier;
+function at(e) {
+	let t = rt(e, "speed_profile");
+	if (!t || z(t) === null) return null;
+	let n = e.platform === "ha_creality_ws" ? B(t) : t.state.attributes.modifier;
 	return typeof n == "number" && Number.isFinite(n) && n >= 0 ? n : null;
 }
-function et(e) {
+function ot(e) {
 	return e.entry.name || e.entry.original_name || String(e.state?.attributes.friendly_name || e.entry.translation_key || e.entry.entity_id);
 }
-function tt(e) {
+function st(e) {
 	let t = e.entry.unique_id?.match(/_tray_(\d+)$/i);
 	if (t) return Number(t[1]);
 	let n = e.state?.attributes.slot;
 	return typeof n == "number" && Number.isInteger(n) ? n + 1 : void 0;
 }
-function nt(e, t) {
+function ct(e, t) {
 	let n = [e], r = /* @__PURE__ */ new Set([e]), i = [];
 	for (; n.length;) {
 		let e = n.shift();
@@ -738,25 +764,53 @@ function nt(e, t) {
 	}
 	return i;
 }
-function rt(e, t, n) {
-	let r = /* @__PURE__ */ new Map();
-	for (let n of e.entities) {
-		if (n.platform !== "bambu_lab" || !n.device_id) continue;
-		let e = r.get(n.device_id) || [];
-		e.push({
-			entry: n,
-			state: t.states[n.entity_id]
-		}), r.set(n.device_id, e);
+function lt(e, t) {
+	let n = {
+		bambu_lab: /* @__PURE__ */ new Map(),
+		ha_creality_ws: /* @__PURE__ */ new Map()
+	};
+	for (let r of e.entities) {
+		if (!et(r.platform) || !r.device_id) continue;
+		let e = n[r.platform], i = e.get(r.device_id) || [];
+		i.push({
+			entry: r,
+			state: t.states[r.entity_id]
+		}), e.set(r.device_id, i);
 	}
-	let i = n.devices || [];
-	return e.devices.filter((e) => !e.disabled_by && z(r.get(e.id) || [], "print_status")).filter((e) => n.discovery !== "selected" || i.includes(e.id)).map((t) => {
-		let n = r.get(t.id) || [], i = nt(t.id, e.devices), a = i.filter((e) => /ams|external spool/i.test(e.model || "")).map((e) => {
-			let t = r.get(e.id) || [], n = /external spool/i.test(e.model || ""), i = t.filter(({ entry: e }) => Ye(e.entity_id) === "sensor").map((e) => ({
+	return n;
+}
+function ut(e, t, n) {
+	let r = e.model === "F027" ? "Ender-3 V3 Mega" : e.model, i = e.name_by_user || e.name || r || "Creality", a = n.state?.attributes.file;
+	return {
+		id: e.id,
+		platform: "ha_creality_ws",
+		device: e,
+		name: i,
+		haName: i,
+		model: r || "Unknown",
+		entities: t,
+		allEntities: t,
+		ams: [],
+		status: $e(n.state?.state ?? "unknown"),
+		task: typeof a == "string" && z(n) !== null ? a.trim() : void 0,
+		progress: B(L(t, "print_progress")),
+		camera: L(t, "printer_camera", "camera", { includeDisabled: !0 }),
+		cover: L(t, "current_print_preview", "image")
+	};
+}
+function dt(e, t, n) {
+	let { bambu_lab: r, ha_creality_ws: i } = lt(e, t), a = n.devices || [];
+	return e.devices.filter((e) => !e.disabled_by && (n.discovery !== "selected" || a.includes(e.id))).map((t) => {
+		let n = r.get(t.id) || [], a = L(n, "print_status"), o = i.get(t.id) || [], s = L(o, "print_status");
+		if (s) return ut(t, o, s);
+		if (!a) return;
+		let c = ct(t.id, e.devices), l = c.filter((e) => /ams|external spool/i.test(e.model || "")).map((e) => {
+			let t = r.get(e.id) || [], n = /external spool/i.test(e.model || ""), i = t.filter(({ entry: e }) => tt(e.entity_id) === "sensor").map((e) => ({
 				entity: e,
-				index: tt(e)
+				index: st(e)
 			})).filter((e) => e.index !== void 0).sort((e, t) => e.index - t.index);
 			if (n) {
-				let e = t.find(({ entry: e }) => Ye(e.entity_id) === "sensor");
+				let e = t.find(({ entry: e }) => tt(e.entity_id) === "sensor");
 				e && i.push({
 					index: 1,
 					entity: e
@@ -768,62 +822,76 @@ function rt(e, t, n) {
 				slots: i,
 				external: n
 			};
-		}), o = V(z(n, "print_status"))?.toLowerCase() || z(n, "print_status")?.state?.state || "unknown", s = t.name_by_user || t.name || t.model || "Bambu Lab";
+		}), u = t.name_by_user || t.name || t.model || "Bambu Lab";
 		return {
+			platform: "bambu_lab",
 			id: t.id,
 			device: t,
-			name: V(z(n, "printer_name"))?.trim() || s,
-			haName: s,
+			name: z(L(n, "printer_name"))?.trim() || u,
+			haName: u,
 			model: t.model || "Unknown",
 			serial: t.identifiers?.find(([e]) => e === "bambu_lab")?.[1] || t.serial_number || void 0,
 			entities: n,
-			allEntities: [...n, ...i.flatMap((e) => r.get(e.id) || [])],
-			ams: a,
-			status: o,
-			stage: z(n, "stage"),
-			progress: Qe(z(n, "print_progress")),
-			camera: z(n, "camera", "camera"),
-			light: z(n, "chamber_light", "light") || z(n, "camera_light", "light"),
-			speed: z(n, "printing_speed", "select"),
-			cover: z(n, "cover_image", "image"),
-			pause: z(n, "pause", "button"),
-			resume: z(n, "resume", "button"),
-			stop: z(n, "stop", "button")
+			allEntities: [...n, ...c.flatMap((e) => r.get(e.id) || [])],
+			ams: l,
+			status: a.state?.state.toLowerCase() || "unknown",
+			task: z(L(n, "subtask_name")) ?? void 0,
+			stage: L(n, "stage"),
+			progress: B(L(n, "print_progress")),
+			camera: L(n, "camera", "camera"),
+			light: L(n, "chamber_light", "light") || L(n, "camera_light", "light"),
+			speed: L(n, "printing_speed", "select"),
+			cover: L(n, "cover_image", "image"),
+			pause: L(n, "pause", "button"),
+			resume: L(n, "resume", "button"),
+			stop: L(n, "stop", "button")
 		};
-	}).sort((e, t) => {
-		if (i.length) {
-			let n = i.indexOf(e.id), r = i.indexOf(t.id);
+	}).filter((e) => e !== void 0).sort((e, t) => {
+		if (a.length) {
+			let n = a.indexOf(e.id), r = a.indexOf(t.id);
 			if (n !== r) return (n < 0 ? Infinity : n) - (r < 0 ? Infinity : r);
 		}
 		return e.name.localeCompare(t.name);
 	});
 }
-function H(e) {
-	return [
+function V(e) {
+	return H(e) && [
 		"idle",
 		"finish",
 		"finished",
 		"failed"
 	].includes(e.status);
 }
-function it(e) {
-	return Object.fromEntries(Object.entries(e.state?.attributes || {}).filter(([e]) => !at(e)).map(([e, t]) => [e, ot(t)]));
+function H(e) {
+	return e.platform === "bambu_lab";
 }
-function at(e) {
+function ft(e) {
+	return H(e) ? z(e.cover) : !R(e.cover) || ![
+		"running",
+		"processing",
+		"pause",
+		"finish",
+		"error"
+	].includes(e.status) ? null : z(e.cover) ?? e.task ?? null;
+}
+function pt(e) {
+	return Object.fromEntries(Object.entries(e.state?.attributes || {}).filter(([e]) => !mt(e)).map(([e, t]) => [e, ht(t)]));
+}
+function mt(e) {
 	return /token|password|secret|credential|authorization|api_key/i.test(e);
 }
-function ot(e) {
-	return Array.isArray(e) ? e.map(ot) : typeof e == "object" && e ? Object.fromEntries(Object.entries(e).filter(([e]) => !at(e)).map(([e, t]) => [e, ot(t)])) : typeof e == "string" && /^(https?:\/\/|\/)/i.test(e) ? e.replace(/([?&](?:[^=&]*(?:token|password|secret|credential|authorization|api_key)[^=&]*)=)[^&#]*/gi, "$1[redacted]") : e;
+function ht(e) {
+	return Array.isArray(e) ? e.map(ht) : typeof e == "object" && e ? Object.fromEntries(Object.entries(e).filter(([e]) => !mt(e)).map(([e, t]) => [e, ht(t)])) : typeof e == "string" && /^(https?:\/\/|\/)/i.test(e) ? e.replace(/([?&](?:[^=&]*(?:token|password|secret|credential|authorization|api_key)[^=&]*)=)[^&#]*/gi, "$1[redacted]") : e;
 }
-function st(e) {
+function gt(e) {
 	return typeof e == "string" && /^#[\da-f]{6}([\da-f]{2})?$/i.test(e) ? e : void 0;
 }
-function ct(e) {
+function _t(e) {
 	let t = e.state?.attributes;
 	return !t?.remain_enabled || typeof t.remain != "number" ? null : t.remain >= 0 && t.remain <= 100 ? t.remain : null;
 }
 // node_modules/fflate/esm/browser.js
-var U = Uint8Array, lt = Uint16Array, ut = Int32Array, dt = new U([
+var U = Uint8Array, vt = Uint16Array, yt = Int32Array, bt = new U([
 	0,
 	0,
 	0,
@@ -856,7 +924,7 @@ var U = Uint8Array, lt = Uint16Array, ut = Int32Array, dt = new U([
 	0,
 	0,
 	0
-]), ft = new U([
+]), xt = new U([
 	0,
 	0,
 	0,
@@ -889,7 +957,7 @@ var U = Uint8Array, lt = Uint16Array, ut = Int32Array, dt = new U([
 	13,
 	0,
 	0
-]), pt = new U([
+]), St = new U([
 	16,
 	17,
 	18,
@@ -909,51 +977,51 @@ var U = Uint8Array, lt = Uint16Array, ut = Int32Array, dt = new U([
 	14,
 	1,
 	15
-]), mt = function(e, t) {
-	for (var n = new lt(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
-	for (var i = new ut(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
+]), Ct = function(e, t) {
+	for (var n = new vt(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
+	for (var i = new yt(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
 	return {
 		b: n,
 		r: i
 	};
-}, ht = mt(dt, 2), gt = ht.b, _t = ht.r;
-gt[28] = 258, _t[258] = 28;
-var vt = mt(ft, 0), yt = vt.b;
-vt.r;
-for (var bt = new lt(32768), W = 0; W < 32768; ++W) {
+}, wt = Ct(bt, 2), Tt = wt.b, Et = wt.r;
+Tt[28] = 258, Et[258] = 28;
+var Dt = Ct(xt, 0), Ot = Dt.b;
+Dt.r;
+for (var kt = new vt(32768), W = 0; W < 32768; ++W) {
 	var G = (W & 43690) >> 1 | (W & 21845) << 1;
-	G = (G & 52428) >> 2 | (G & 13107) << 2, G = (G & 61680) >> 4 | (G & 3855) << 4, bt[W] = ((G & 65280) >> 8 | (G & 255) << 8) >> 1;
+	G = (G & 52428) >> 2 | (G & 13107) << 2, G = (G & 61680) >> 4 | (G & 3855) << 4, kt[W] = ((G & 65280) >> 8 | (G & 255) << 8) >> 1;
 }
-for (var xt = (function(e, t, n) {
-	for (var r = e.length, i = 0, a = new lt(t); i < r; ++i) e[i] && ++a[e[i] - 1];
-	var o = new lt(t);
+for (var At = (function(e, t, n) {
+	for (var r = e.length, i = 0, a = new vt(t); i < r; ++i) e[i] && ++a[e[i] - 1];
+	var o = new vt(t);
 	for (i = 1; i < t; ++i) o[i] = o[i - 1] + a[i - 1] << 1;
 	var s;
 	if (n) {
-		s = new lt(1 << t);
+		s = new vt(1 << t);
 		var c = 15 - t;
-		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[bt[d] >> c] = l;
-	} else for (s = new lt(r), i = 0; i < r; ++i) e[i] && (s[i] = bt[o[e[i] - 1]++] >> 15 - e[i]);
+		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[kt[d] >> c] = l;
+	} else for (s = new vt(r), i = 0; i < r; ++i) e[i] && (s[i] = kt[o[e[i] - 1]++] >> 15 - e[i]);
 	return s;
-}), St = new U(288), W = 0; W < 144; ++W) St[W] = 8;
-for (var W = 144; W < 256; ++W) St[W] = 9;
-for (var W = 256; W < 280; ++W) St[W] = 7;
-for (var W = 280; W < 288; ++W) St[W] = 8;
-for (var Ct = new U(32), W = 0; W < 32; ++W) Ct[W] = 5;
-var wt = /*#__PURE__*/ xt(St, 9, 1), Tt = /*#__PURE__*/ xt(Ct, 5, 1), Et = function(e) {
+}), jt = new U(288), W = 0; W < 144; ++W) jt[W] = 8;
+for (var W = 144; W < 256; ++W) jt[W] = 9;
+for (var W = 256; W < 280; ++W) jt[W] = 7;
+for (var W = 280; W < 288; ++W) jt[W] = 8;
+for (var Mt = new U(32), W = 0; W < 32; ++W) Mt[W] = 5;
+var Nt = /*#__PURE__*/ At(jt, 9, 1), Pt = /*#__PURE__*/ At(Mt, 5, 1), Ft = function(e) {
 	for (var t = e[0], n = 1; n < e.length; ++n) e[n] > t && (t = e[n]);
 	return t;
 }, K = function(e, t, n) {
 	var r = t / 8 | 0;
 	return (e[r] | e[r + 1] << 8) >> (t & 7) & n;
-}, Dt = function(e, t) {
+}, It = function(e, t) {
 	var n = t / 8 | 0;
 	return (e[n] | e[n + 1] << 8 | e[n + 2] << 16) >> (t & 7);
-}, Ot = function(e) {
+}, Lt = function(e) {
 	return (e + 7) / 8 | 0;
-}, kt = function(e, t, n) {
+}, Rt = function(e, t, n) {
 	return (t == null || t < 0) && (t = 0), (n == null || n > e.length) && (n = e.length), new U(e.subarray(t, n));
-}, At = [
+}, zt = [
 	"unexpected EOF",
 	"invalid block type",
 	"invalid length/literal",
@@ -969,10 +1037,10 @@ var wt = /*#__PURE__*/ xt(St, 9, 1), Tt = /*#__PURE__*/ xt(Ct, 5, 1), Et = funct
 	"stream finishing",
 	"invalid zip data"
 ], q = function(e, t, n) {
-	var r = Error(t || At[e]);
+	var r = Error(t || zt[e]);
 	if (r.code = e, Error.captureStackTrace && Error.captureStackTrace(r, q), !n) throw r;
 	return r;
-}, jt = function(e, t, n, r) {
+}, Bt = function(e, t, n, r) {
 	var i = e.length, a = r ? r.length : 0;
 	if (!i || t.f && !t.l) return n || new U(0);
 	var o = !n, s = o || t.i != 2, c = t.i;
@@ -989,7 +1057,7 @@ var wt = /*#__PURE__*/ xt(St, 9, 1), Tt = /*#__PURE__*/ xt(Ct, 5, 1), Et = funct
 			u = K(e, d, 1);
 			var ee = K(e, d + 1, 3);
 			if (d += 3, !ee) {
-				var v = Ot(d) + 4, te = e[v - 4] | e[v - 3] << 8, ne = v + te;
+				var v = Lt(d) + 4, te = e[v - 4] | e[v - 3] << 8, ne = v + te;
 				if (ne > i) {
 					c && q(0);
 					break;
@@ -997,13 +1065,13 @@ var wt = /*#__PURE__*/ xt(St, 9, 1), Tt = /*#__PURE__*/ xt(Ct, 5, 1), Et = funct
 				s && l(f + te), n.set(e.subarray(v, ne), f), t.b = f += te, t.p = d = ne * 8, t.f = u;
 				continue;
 			}
-			if (ee == 1) p = wt, m = Tt, h = 9, g = 5;
+			if (ee == 1) p = Nt, m = Pt, h = 9, g = 5;
 			else if (ee == 2) {
 				var re = K(e, d, 31) + 257, y = K(e, d + 10, 15) + 4, ie = re + K(e, d + 5, 31) + 1;
 				d += 14;
-				for (var b = new U(ie), x = new U(19), S = 0; S < y; ++S) x[pt[S]] = K(e, d + S * 3, 7);
+				for (var b = new U(ie), x = new U(19), S = 0; S < y; ++S) x[St[S]] = K(e, d + S * 3, 7);
 				d += y * 3;
-				for (var ae = Et(x), C = (1 << ae) - 1, oe = xt(x, ae, 1), S = 0; S < ie;) {
+				for (var ae = Ft(x), C = (1 << ae) - 1, oe = At(x, ae, 1), S = 0; S < ie;) {
 					var se = oe[K(e, d, C)];
 					d += se & 15;
 					var v = se >> 4;
@@ -1014,7 +1082,7 @@ var wt = /*#__PURE__*/ xt(St, 9, 1), Tt = /*#__PURE__*/ xt(Ct, 5, 1), Et = funct
 					}
 				}
 				var E = b.subarray(0, re), D = b.subarray(re);
-				h = Et(E), g = Et(D), p = xt(E, h, 1), m = xt(D, g, 1);
+				h = Ft(E), g = Ft(D), p = At(E, h, 1), m = At(D, g, 1);
 			} else q(1);
 			if (d > _) {
 				c && q(0);
@@ -1023,7 +1091,7 @@ var wt = /*#__PURE__*/ xt(St, 9, 1), Tt = /*#__PURE__*/ xt(Ct, 5, 1), Et = funct
 		}
 		s && l(f + 131072);
 		for (var ce = (1 << h) - 1, le = (1 << g) - 1, O = d;; O = d) {
-			var w = p[Dt(e, d) & ce], k = w >> 4;
+			var w = p[It(e, d) & ce], k = w >> 4;
 			if (d += w & 15, d > _) {
 				c && q(0);
 				break;
@@ -1035,15 +1103,15 @@ var wt = /*#__PURE__*/ xt(St, 9, 1), Tt = /*#__PURE__*/ xt(Ct, 5, 1), Et = funct
 			} else {
 				var ue = k - 254;
 				if (k > 264) {
-					var S = k - 257, A = dt[S];
-					ue = K(e, d, (1 << A) - 1) + gt[S], d += A;
+					var S = k - 257, A = bt[S];
+					ue = K(e, d, (1 << A) - 1) + Tt[S], d += A;
 				}
-				var de = m[Dt(e, d) & le], fe = de >> 4;
+				var de = m[It(e, d) & le], fe = de >> 4;
 				de || q(3), d += de & 15;
-				var D = yt[fe];
+				var D = Ot[fe];
 				if (fe > 3) {
-					var A = ft[fe];
-					D += Dt(e, d) & (1 << A) - 1, d += A;
+					var A = xt[fe];
+					D += It(e, d) & (1 << A) - 1, d += A;
 				}
 				if (d > _) {
 					c && q(0);
@@ -1060,44 +1128,44 @@ var wt = /*#__PURE__*/ xt(St, 9, 1), Tt = /*#__PURE__*/ xt(Ct, 5, 1), Et = funct
 		}
 		t.l = p, t.p = O, t.b = f, t.f = u, p && (u = 1, t.m = h, t.d = m, t.n = g);
 	} while (!u);
-	return f != n.length && o ? kt(n, 0, f) : n.subarray(0, f);
-}, Mt = /*#__PURE__*/ new U(0), J = function(e, t) {
+	return f != n.length && o ? Rt(n, 0, f) : n.subarray(0, f);
+}, Vt = /*#__PURE__*/ new U(0), J = function(e, t) {
 	return e[t] | e[t + 1] << 8;
 }, Y = function(e, t) {
 	return (e[t] | e[t + 1] << 8 | e[t + 2] << 16 | e[t + 3] << 24) >>> 0;
-}, Nt = function(e, t) {
+}, Ht = function(e, t) {
 	return Y(e, t) + Y(e, t + 4) * 4294967296;
 };
-function Pt(e, t) {
-	return jt(e, { i: 2 }, t && t.out, t && t.dictionary);
+function Ut(e, t) {
+	return Bt(e, { i: 2 }, t && t.out, t && t.dictionary);
 }
-var Ft = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
+var Wt = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
 try {
-	Ft.decode(Mt, { stream: !0 });
+	Wt.decode(Vt, { stream: !0 });
 } catch {}
-var It = function(e) {
+var Gt = function(e) {
 	for (var t = "", n = 0;;) {
 		var r = e[n++], i = (r > 127) + (r > 223) + (r > 239);
 		if (n + i > e.length) return {
 			s: t,
-			r: kt(e, n - 1)
+			r: Rt(e, n - 1)
 		};
 		i ? i == 3 ? (r = ((r & 15) << 18 | (e[n++] & 63) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) - 65536, t += String.fromCharCode(55296 | r >> 10, 56320 | r & 1023)) : i & 1 ? t += String.fromCharCode((r & 31) << 6 | e[n++] & 63) : t += String.fromCharCode((r & 15) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) : t += String.fromCharCode(r);
 	}
 };
-function Lt(e, t) {
+function Kt(e, t) {
 	if (t) {
 		for (var n = "", r = 0; r < e.length; r += 16384) n += String.fromCharCode.apply(null, e.subarray(r, r + 16384));
 		return n;
 	}
-	if (Ft) return Ft.decode(e);
-	var i = It(e), a = i.s, n = i.r;
+	if (Wt) return Wt.decode(e);
+	var i = Gt(e), a = i.s, n = i.r;
 	return n.length && q(8), a;
 }
-var Rt = function(e, t) {
+var qt = function(e, t) {
 	return t + 30 + J(e, t + 26) + J(e, t + 28);
-}, zt = function(e, t, n) {
-	var r = J(e, t + 28), i = J(e, t + 30), a = Lt(e.subarray(t + 46, t + 46 + r), !(J(e, t + 8) & 2048)), o = t + 46 + r, s = Bt(e, o, i, n, Y(e, t + 20), Y(e, t + 24), Y(e, t + 42)), c = s[0], l = s[1], u = s[2];
+}, Jt = function(e, t, n) {
+	var r = J(e, t + 28), i = J(e, t + 30), a = Kt(e.subarray(t + 46, t + 46 + r), !(J(e, t + 8) & 2048)), o = t + 46 + r, s = Yt(e, o, i, n, Y(e, t + 20), Y(e, t + 24), Y(e, t + 42)), c = s[0], l = s[1], u = s[2];
 	return [
 		J(e, t + 10),
 		c,
@@ -1106,13 +1174,13 @@ var Rt = function(e, t) {
 		o + i + J(e, t + 32),
 		u
 	];
-}, Bt = function(e, t, n, r, i, a, o) {
+}, Yt = function(e, t, n, r, i, a, o) {
 	var s = i == 4294967295, c = a == 4294967295, l = o == 4294967295, u = t + n, d = s + c + l;
 	if (r && d) {
 		for (; t + 4 < u; t += 4 + J(e, t + 2)) if (J(e, t) == 1) return [
-			s ? Nt(e, t + 4 + 8 * c) : i,
-			c ? Nt(e, t + 4) : a,
-			l ? Nt(e, t + 4 + 8 * (c + s)) : o,
+			s ? Ht(e, t + 4 + 8 * c) : i,
+			c ? Ht(e, t + 4) : a,
+			l ? Ht(e, t + 4 + 8 * (c + s)) : o,
 			1
 		];
 		r < 2 && q(13);
@@ -1124,7 +1192,7 @@ var Rt = function(e, t) {
 		0
 	];
 };
-function Vt(e, t) {
+function Xt(e, t) {
 	for (var n = {}, r = e.length - 22; Y(e, r) != 101010256; --r) (!r || e.length - r > 65558) && q(13);
 	var i = J(e, r + 8);
 	if (!i) return {};
@@ -1134,18 +1202,18 @@ function Vt(e, t) {
 		o = Y(e, s) == 101075792, o && (i = Y(e, s + 32), a = Y(e, s + 48));
 	}
 	for (var c = t && t.filter, l = 0; l < i; ++l) {
-		var u = zt(e, a, o), d = u[0], f = u[1], p = u[2], m = u[3], h = u[4], g = u[5], _ = Rt(e, g);
+		var u = Jt(e, a, o), d = u[0], f = u[1], p = u[2], m = u[3], h = u[4], g = u[5], _ = qt(e, g);
 		a = h, (!c || c({
 			name: m,
 			size: f,
 			originalSize: p,
 			compression: d
-		})) && (d ? d == 8 ? n[m] = Pt(e.subarray(_, _ + f), { out: new U(p) }) : q(14, "unknown compression type " + d) : n[m] = kt(e, _, _ + f));
+		})) && (d ? d == 8 ? n[m] = Ut(e.subarray(_, _ + f), { out: new U(p) }) : q(14, "unknown compression type " + d) : n[m] = Rt(e, _, _ + f));
 	}
 	return n;
 }
 // src/domain/projects.ts
-function Ht(e) {
+function Zt(e) {
 	let t = e.split("/");
 	if (t.length < 3 || t[1] !== "prints" || t.some((e) => !e || e === "." || e === ".." || /[\\\0]/.test(e))) throw Error("Invalid cached project path.");
 	return {
@@ -1154,12 +1222,12 @@ function Ht(e) {
 		remote: t.slice(2).join("/")
 	};
 }
-function Ut(e) {
+function Qt(e) {
 	let t = e.split("/");
 	if (t.length < 2 || t.some((e) => !e || e === "." || e === ".." || /[\\\0]/.test(e))) throw Error("Invalid cached file path.");
 	return `/api/bambu_lab/file_cache/${t.map(encodeURIComponent).join("/")}`;
 }
-function Wt(e) {
+function $t(e) {
 	if (typeof e != "object" || !e || !("files" in e) || !Array.isArray(e.files)) throw Error("The cached-project API returned an invalid response.");
 	return e.files.map((e) => {
 		if (typeof e != "object" || !e) throw Error("Invalid cached-project entry.");
@@ -1174,23 +1242,23 @@ function Wt(e) {
 			"printer_model"
 		]) if (typeof t[e] != "string") throw Error(`Cached project is missing ${e}.`);
 		if (typeof t.size != "number" || !Number.isSafeInteger(t.size) || t.size <= 0) throw Error("Invalid cached-project size.");
-		return Ht(t.path), t;
+		return Zt(t.path), t;
 	});
 }
-function Gt(e) {
+function en(e) {
 	let t = new DOMParser().parseFromString(e, "application/xml");
 	if (t.querySelector("parsererror")) throw Error("The 3MF contains invalid metadata XML.");
 	return t;
 }
-function Kt(e, t) {
+function tn(e, t) {
 	let n = Array.from(e.querySelectorAll("metadata")).find((e) => e.getAttribute("key") === t);
 	return n?.getAttribute("value") || n?.textContent || null;
 }
-function qt(e) {
+function nn(e) {
 	return (Array.isArray(e) ? e : typeof e == "string" ? e.split(/[;,]/) : []).map(Number).filter((e) => Number.isFinite(e) && e > 0);
 }
-function Jt(e) {
-	let t = /* @__PURE__ */ new Set(), n = Vt(e, { filter: (e) => {
+function rn(e) {
+	let t = /* @__PURE__ */ new Set(), n = Xt(e, { filter: (e) => {
 		let n = e.name.match(/^Metadata\/plate_(\d+)\.gcode$/i);
 		return n && t.add(Number(n[1])), [
 			"Metadata/project_settings.config",
@@ -1199,17 +1267,17 @@ function Jt(e) {
 		].includes(e.name);
 	} });
 	if (!t.size) throw Error("This is not a sliced 3MF project: no printable G-code plates were found.");
-	let r = n["Metadata/project_settings.config"] ? JSON.parse(Lt(n["Metadata/project_settings.config"])) : void 0, i = n["Metadata/model_settings.config"] ? Gt(Lt(n["Metadata/model_settings.config"])) : void 0, a = n["Metadata/slice_info.config"] ? Gt(Lt(n["Metadata/slice_info.config"])) : void 0, o = typeof r?.printer_model == "string" ? r.printer_model : null, s = qt(r?.nozzle_diameter);
-	if (!s.length && a) for (let e of a.querySelectorAll("nozzle")) s.push(...qt(e.getAttribute("nozzle_diameter")));
+	let r = n["Metadata/project_settings.config"] ? JSON.parse(Kt(n["Metadata/project_settings.config"])) : void 0, i = n["Metadata/model_settings.config"] ? en(Kt(n["Metadata/model_settings.config"])) : void 0, a = n["Metadata/slice_info.config"] ? en(Kt(n["Metadata/slice_info.config"])) : void 0, o = typeof r?.printer_model == "string" ? r.printer_model : null, s = nn(r?.nozzle_diameter);
+	if (!s.length && a) for (let e of a.querySelectorAll("nozzle")) s.push(...nn(e.getAttribute("nozzle_diameter")));
 	let c = [...t].sort((e, t) => e - t).map((e) => {
-		let t = Array.from(i?.querySelectorAll("plate") || []).find((t) => Number(Kt(t, "plater_id")) === e), n = Array.from(a?.querySelectorAll("plate") || []).find((t) => Number(Kt(t, "index") || t.getAttribute("id")) === e), r = Array.from(n?.querySelectorAll("filament") || []).map((e) => ({
+		let t = Array.from(i?.querySelectorAll("plate") || []).find((t) => Number(tn(t, "plater_id")) === e), n = Array.from(a?.querySelectorAll("plate") || []).find((t) => Number(tn(t, "index") || t.getAttribute("id")) === e), r = Array.from(n?.querySelectorAll("filament") || []).map((e) => ({
 			id: Number(e.getAttribute("id")),
 			type: e.getAttribute("type") || "",
 			color: e.getAttribute("color") || ""
 		}));
 		return {
 			id: e,
-			name: t && Kt(t, "plater_name") || `Plate ${e}`,
+			name: t && tn(t, "plater_name") || `Plate ${e}`,
 			filaments: r
 		};
 	});
@@ -1219,24 +1287,24 @@ function Jt(e) {
 		plates: c
 	};
 }
-function Yt(e) {
+function an(e) {
 	let t = e.toLowerCase().replace(/bambu\s*lab/g, "").replace(/[^a-z0-9]/g, "");
 	return {
 		x1carbon: "x1c",
 		x1carboncombo: "x1c"
 	}[t] || t;
 }
-function Xt(e, t, n) {
+function on(e, t, n) {
 	let r = [];
-	return e.model ? Yt(e.model) !== Yt(t) && r.push(`Project model ${e.model} does not match target ${t}.`) : r.push("Project printer model is missing. Re-slice the project with printer metadata."), e.nozzles.length ? n === null ? r.push("Target printer nozzle diameter is unknown.") : e.nozzles.some((e) => e !== n) && r.push(`Project nozzle ${e.nozzles.join("/")} mm does not match target ${n} mm.`) : r.push("Project nozzle diameter is missing."), r;
+	return e.model ? an(e.model) !== an(t) && r.push(`Project model ${e.model} does not match target ${t}.`) : r.push("Project printer model is missing. Re-slice the project with printer metadata."), e.nozzles.length ? n === null ? r.push("Target printer nozzle diameter is unknown.") : e.nozzles.some((e) => e !== n) && r.push(`Project nozzle ${e.nozzles.join("/")} mm does not match target ${n} mm.`) : r.push("Project nozzle diameter is missing."), r;
 }
-function Zt(e, t) {
+function sn(e, t) {
 	if (!Number.isInteger(e.plate) || e.plate < 1 || e.plate > 100) throw Error("Plate must be an integer from 1 to 100.");
 	if (t && !t.some((t) => t.id === e.plate)) throw Error("The selected plate has no sliced G-code.");
 	if (e.useAms && !/^-?\d+(,-?\d+)*$/.test(e.amsMapping)) throw Error("Choose the AMS mapping for every project filament.");
 	if (e.useAms && e.amsMapping.split(",").some((e) => !Number.isSafeInteger(Number(e)) || Number(e) < -1)) throw Error("AMS mapping accepts non-negative slot IDs or the -1 sentinel.");
 }
-function Qt(e, t) {
+function cn(e, t) {
 	if (t.status === "use_legacy_path") {
 		if (!t.detail) throw Error("The integration did not return the legacy project path.");
 		let e = t.detail.replace(/^\//, "");
@@ -1244,40 +1312,40 @@ function Qt(e, t) {
 		return e;
 	}
 	if (t.status !== "present" && t.status !== "uploaded") throw Error(t.detail || `Unexpected file-check result: ${t.status}`);
-	return Ht(e.path).remote;
+	return Zt(e.path).remote;
 }
 // src/ha/client.ts
-var $t = class {
+var ln = class {
 	constructor(e) {
 		this.hass = e;
 	}
 	async files() {
 		try {
-			return Wt(await this.hass.callApi("GET", "bambu_lab/print_history"));
+			return $t(await this.hass.callApi("GET", "bambu_lab/print_history"));
 		} catch (e) {
-			let t = R(e).message;
+			let t = I(e).message;
 			throw Error(`Cannot load cached projects. This requires the ha-bambulab cached-file API. ${t}`);
 		}
 	}
 	async fileBytes(e) {
 		if (typeof this.hass.fetchWithAuth != "function") throw Error("This HA frontend does not expose authenticated file requests.");
-		let t = await this.hass.fetchWithAuth(Ut(e));
+		let t = await this.hass.fetchWithAuth(Qt(e));
 		if (!t.ok) throw Error(`Cached file request failed: HTTP ${t.status}.`);
 		return new Uint8Array(await t.arrayBuffer());
 	}
 	async press(e, t) {
 		let n = t === "pause" ? e.status === "running" : t === "resume" ? e.status === "pause" : ["running", "pause"].includes(e.status), r = e[t];
-		if (!n || !B(r)) throw Error(`${t} is not available in the printer's current state.`);
+		if (!n || !R(r)) throw Error(`${t} is not available in the printer's current state.`);
 		this.assertOwner(e, r), await this.hass.callService("button", "press", { entity_id: r.entry.entity_id });
 	}
 	async light(e) {
 		let t = e.light;
-		if (!B(t) || !["on", "off"].includes(t.state.state)) throw Error("Light state is unavailable.");
+		if (!R(t) || !["on", "off"].includes(t.state.state)) throw Error("Light state is unavailable.");
 		this.assertOwner(e, t), await this.hass.callService("light", t.state.state === "on" ? "turn_off" : "turn_on", { entity_id: t.entry.entity_id });
 	}
 	async speed(e, t) {
 		let n = e.speed;
-		if (e.status !== "running" || !B(n)) throw Error("Speed control is available while printing.");
+		if (e.status !== "running" || !R(n)) throw Error("Speed control is available while printing.");
 		let r = n.state.attributes.options;
 		if (!Array.isArray(r) || !r.includes(t)) throw Error("This speed is not offered by the printer.");
 		this.assertOwner(e, n), await this.hass.callService("select", "select_option", {
@@ -1286,12 +1354,12 @@ var $t = class {
 		});
 	}
 	assertOwner(e, t) {
-		if (t.entry.device_id !== e.id) throw Error("Control entity does not belong to the target printer.");
+		if (!H(e) || t.entry.platform !== e.platform || t.entry.device_id !== e.id) throw Error("Control entity does not belong to the target Bambu printer.");
 	}
 	async ensureFile(e, t, n) {
 		if (!e.serial) throw Error("The target printer serial is missing from the device registry.");
-		if (!H(e)) throw Error("The target printer is not idle.");
-		if (Ht(t.path), !Number.isSafeInteger(t.size) || t.size <= 0) throw Error("Invalid cached-project size.");
+		if (!V(e)) throw Error("The target printer is not idle.");
+		if (Zt(t.path), !Number.isSafeInteger(t.size) || t.size <= 0) throw Error("Invalid cached-project size.");
 		let r = e.serial, i = await this.hass.connection.subscribeEvents((e) => {
 			let t = e.data;
 			t.serial === r && typeof t.bytes_sent == "number" && typeof t.total == "number" && n?.({
@@ -1300,7 +1368,7 @@ var $t = class {
 			});
 		}, "bambu_upload_progress");
 		try {
-			return Qt(t, await this.hass.callApi("POST", "bambu_lab/ensure_cache_file", {
+			return cn(t, await this.hass.callApi("POST", "bambu_lab/ensure_cache_file", {
 				serial: r,
 				cache_path: t.path,
 				expected_size: t.size
@@ -1310,10 +1378,10 @@ var $t = class {
 		}
 	}
 	async start(e, t, n) {
-		if (!H(e)) throw Error("The target printer is not idle.");
+		if (!V(e)) throw Error("The target printer is not idle.");
 		if (!t || t.startsWith("/") || t.split("/").some((e) => e === ".." || e === "." || !e) || /[\\\0]/.test(t)) throw Error("Enter a relative path to a sliced 3MF project on the printer SD card.");
 		if (!t.toLowerCase().endsWith(".3mf")) throw Error("Printing requires a sliced .3mf project.");
-		Zt(n), await this.hass.callService("bambu_lab", "print_project_file", {
+		sn(n), await this.hass.callService("bambu_lab", "print_project_file", {
 			device_id: e.id,
 			filepath: t,
 			plate: n.plate,
@@ -1326,32 +1394,35 @@ var $t = class {
 			ams_mapping: n.useAms ? n.amsMapping : "0"
 		});
 	}
-}, en = {
+}, un = {
 	h: 36e5,
 	min: 6e4,
 	s: 1e3
 };
-function tn(e) {
-	let t = z(e.entities, "remaining_time"), n = Qe(t), r = t?.state?.attributes.unit_of_measurement;
-	if (n === null || n < 0 || typeof r != "string" || !Object.hasOwn(en, r)) return null;
-	let i = n * en[r];
+function dn(e) {
+	let t = rt(e, "remaining_time"), n = B(t), r = t?.state?.attributes.unit_of_measurement;
+	if (n === null || n < 0 || typeof r != "string" || !Object.hasOwn(un, r)) return null;
+	let i = n * un[r];
 	return Number.isFinite(i) ? i : null;
 }
-function nn(e, t) {
+function fn(e, t) {
+	return e.platform === "ha_creality_ws" && e.status === "running" && e.progress === 0 && t === 0;
+}
+function pn(e, t) {
 	if (!["running", "prepare"].includes(e.status)) return null;
-	let n = tn(e);
-	if (n === null) return null;
+	let n = dn(e);
+	if (n === null || fn(e, n)) return null;
 	let r = t + n;
 	return Number.isNaN(new Date(r).getTime()) ? null : r;
 }
 // src/domain/diagnostics.ts
-function rn(e, t, n = "sensor") {
-	return z(e.entities, t, n, { includeDisabled: !0 });
+function mn(e, t, n = "sensor") {
+	return rt(e, t, n, !0);
 }
-function an(e) {
-	return Ze(e) === "ready" ? e.state.state === "on" || e.state.state !== "off" && null : null;
+function hn(e) {
+	return it(e) === "ready" ? e.state.state === "on" || e.state.state !== "off" && null : null;
 }
-function on(e) {
+function gn(e) {
 	if (typeof e != "string") return;
 	let t;
 	try {
@@ -1361,32 +1432,32 @@ function on(e) {
 	}
 	return t.origin === "https://wiki.bambulab.com" && !t.username && !t.password ? t.href : void 0;
 }
-function sn(e) {
+function _n(e) {
 	if (e != null) {
 		if (typeof e != "string") throw Error("Invalid diagnostic text field.");
 		return e || void 0;
 	}
 }
-function cn(e) {
+function vn(e) {
 	let t = e.Count;
 	if (!Number.isSafeInteger(t) || t < 0) throw Error("Invalid HMS count.");
 	let n = Object.keys(e).map((e) => /^(\d+)-Error$/.exec(e)?.[1]).filter((e) => e !== void 0).sort((e, t) => Number(e) - Number(t));
 	if (n.length !== t) throw Error("HMS count does not match the details.");
 	return n.map((t) => {
-		let n = sn(e[`${t}-Error`]);
+		let n = _n(e[`${t}-Error`]);
 		if (!n) throw Error("HMS description is missing.");
-		let r = e[`${t}-Wiki`], i = on(r);
+		let r = e[`${t}-Wiki`], i = gn(r);
 		return {
-			code: sn(e[`${t}-Code`]),
+			code: _n(e[`${t}-Code`]),
 			description: n,
-			severity: sn(e[`${t}-Severity`]),
+			severity: _n(e[`${t}-Severity`]),
 			wiki: i,
 			linkRejected: r != null && !i
 		};
 	});
 }
-function ln(e, t) {
-	let n = rn(e, t, "binary_sensor"), r = Ze(n), i = an(n), a = {
+function yn(e, t) {
+	let n = mn(e, t, "binary_sensor"), r = it(n), i = hn(n), a = {
 		kind: t,
 		entity: n,
 		availability: r,
@@ -1396,9 +1467,9 @@ function ln(e, t) {
 	};
 	if (i !== !0) return a;
 	try {
-		if (t === "hms_errors") a.alerts = cn(n.state.attributes);
+		if (t === "hms_errors") a.alerts = vn(n.state.attributes);
 		else {
-			let e = n.state.attributes, t = sn(e.code), r = sn(e.error);
+			let e = n.state.attributes, t = _n(e.code), r = _n(e.error);
 			(t || r) && (a.alerts = [{
 				code: t,
 				description: r,
@@ -1411,8 +1482,25 @@ function ln(e, t) {
 	}
 	return a;
 }
-function un(e) {
-	let t = [ln(e, "hms_errors"), ln(e, "print_error")], n = an(rn(e, "online", "binary_sensor"));
+function bn(e) {
+	if (e.platform === "ha_creality_ws") {
+		let t = ["offline", "unavailable"].includes(e.status), n = [
+			"running",
+			"pause",
+			"finish",
+			"processing",
+			"idle",
+			"stopped",
+			"self-testing"
+		].includes(e.status), r = mn(e, "print_status")?.state?.attributes.error_code, i = e.status === "error";
+		return {
+			groups: [],
+			online: t ? !1 : n || i ? !0 : null,
+			status: t ? "offline" : i ? "alert" : n ? "clear" : "unknown",
+			errorCode: i && (typeof r == "number" || typeof r == "string") ? String(r) : void 0
+		};
+	}
+	let t = [yn(e, "hms_errors"), yn(e, "print_error")], n = hn(mn(e, "online", "binary_sensor"));
 	return {
 		groups: t,
 		online: n,
@@ -1420,8 +1508,8 @@ function un(e) {
 	};
 }
 // src/domain/fleet.ts
-function dn(e) {
-	let t = un(e), n = t.status === "offline", r = t.status === "alert";
+function xn(e) {
+	let t = bn(e), n = t.status === "offline", r = t.status === "alert";
 	return {
 		diagnostic: t,
 		offline: n,
@@ -1429,17 +1517,22 @@ function dn(e) {
 		printing: !n && [
 			"prepare",
 			"running",
-			"pause"
+			"pause",
+			"processing"
 		].includes(e.status),
-		idle: !n && !r && ["idle", "finish"].includes(e.status)
+		idle: !n && !r && [
+			"idle",
+			"finish",
+			"stopped"
+		].includes(e.status)
 	};
 }
-function fn(e, t) {
-	return t === "all" || dn(e)[t];
+function Sn(e, t) {
+	return t === "all" || xn(e)[t];
 }
-function pn(e) {
+function Cn(e) {
 	return e.reduce((e, t) => {
-		let n = dn(t);
+		let n = xn(t);
 		e.all++;
 		for (let t of [
 			"printing",
@@ -1457,7 +1550,7 @@ function pn(e) {
 	});
 }
 // src/ui/i18n-da.ts
-var mn = {
+var wn = {
 	workspace: "Dit printværksted",
 	subtitle: "Alle printere. Alle detaljer. Ét værksted.",
 	allPrinters: "Alle printere",
@@ -1578,7 +1671,14 @@ var mn = {
 	layoutAllHidden: "Alle kort er skjult. Redigér layoutet for at vise dem igen.",
 	layoutDragHelp: "Træk hele kortet i titellinjen; de andre kort rykker til side undervejs. Brug pilene til at ændre rækkefølgen, eller Escape for at annullere en trækning. Enhedsbetjening er slået fra under redigering. Gem for at beholde den nye rækkefølge.",
 	discover: "Finder dine printere…",
-	noPrinters: "Ingen Bambu-printere fundet. Tilføj dem via ha-bambulab, eller tjek de valgte enheder.",
+	noPrinters: "Ingen printere fundet. Tilføj dem via ha-bambulab eller ha_creality_ws, eller tjek de valgte enheder.",
+	readOnly: "Kun overvågning",
+	stopped: "Stoppet",
+	processing: "Behandler",
+	selfTesting: "Selvtest",
+	errorCode: "Fejlkode",
+	crealityAlerts: "Baseret på printerens rapporterede status.",
+	fileUnknown: "Filnavn ikke rapporteret",
 	registryError: "Enhedssøgning mislykkedes",
 	refresh: "Opdatér",
 	retry: "Prøv igen",
@@ -1600,6 +1700,7 @@ var mn = {
 	remaining: "Tilbage",
 	estimatedFinish: "Forventet færdig",
 	estimatePaused: "Genberegnes når printet genoptages",
+	estimatePending: "Beregner…",
 	haName: "HA-navn",
 	hourUnit: "t",
 	minuteUnit: "min",
@@ -1732,7 +1833,7 @@ var mn = {
 	printFarm: "Din printfarm",
 	defaultView: "Startvisning",
 	defaultViewAuto: "Automatisk (detaljer ved 1 printer)"
-}, hn = {
+}, Tn = {
 	workspace: ["Your print workspace", "打印工作台"],
 	subtitle: ["Every printer. Every detail. One workspace.", "每台打印机，每个细节，一个工作台。"],
 	allPrinters: ["All printers", "全部打印机"],
@@ -1853,7 +1954,14 @@ var mn = {
 	layoutAllHidden: ["All cards are hidden. Edit layout to show them again.", "所有信息块已隐藏，可进入编辑布局恢复显示。"],
 	layoutDragHelp: ["Drag the full card by its title bar; other cards make room as you move. Use the arrows to reorder, or Escape to cancel a drag. Device controls are inactive while editing. Save to keep the new order.", "拖动标题条移动整张卡片，其他卡片会实时让位；也可用箭头排序，按 Esc 撤回本次拖动。编辑期间设备控制暂停操作，保存后记住布局。"],
 	discover: ["Discovering your printers…", "正在发现打印机…"],
-	noPrinters: ["No Bambu printers found. Add them through ha-bambulab, or check the selected devices.", "尚未发现拓竹打印机，请先通过 ha-bambulab 接入，或检查设备筛选。"],
+	noPrinters: ["No printers found. Set up ha-bambulab or ha_creality_ws, or check the selected devices.", "未发现打印机。请先接入 ha-bambulab 或 ha_creality_ws，或检查设备筛选。"],
+	readOnly: ["Monitoring only", "只读监控"],
+	stopped: ["Stopped", "已停止"],
+	processing: ["Processing", "处理中"],
+	selfTesting: ["Self-test", "自检中"],
+	errorCode: ["Error code", "故障码"],
+	crealityAlerts: ["Based on the printer’s reported status.", "依据打印机上报的当前状态。"],
+	fileUnknown: ["Filename not reported", "未上报文件名"],
 	registryError: ["Device discovery failed", "设备发现失败"],
 	refresh: ["Refresh", "刷新"],
 	retry: ["Retry", "重试"],
@@ -1875,6 +1983,7 @@ var mn = {
 	remaining: ["Remaining", "剩余时间"],
 	estimatedFinish: ["Estimated finish", "预估完成时间"],
 	estimatePaused: ["Recalculate after resuming", "恢复打印后重新估算"],
+	estimatePending: ["Estimating…", "估算中…"],
 	haName: ["HA name", "HA 名称"],
 	hourUnit: ["h", "小时"],
 	minuteUnit: ["min", "分钟"],
@@ -2009,13 +2118,13 @@ var mn = {
 	defaultViewAuto: ["Automatic (detail when 1 printer)", "自动（单台直达详情）"]
 };
 function X(e, t) {
-	return e === "da" ? mn[t] : hn[t][+(e === "zh")];
+	return e === "da" ? wn[t] : Tn[t][+(e === "zh")];
 }
-function gn(e) {
+function En(e) {
 	return e?.startsWith("zh") ? "zh" : e === "da" || e?.startsWith("da-") ? "da" : "en";
 }
 // src/ui/icons.ts
-var _n = {
+var Dn = {
 	printer: "M5 20V4h14v16M3 20h18M7 7h10M12 7v5m-2 0h4m-6 5h8M6 4V2h12v2",
 	grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
 	arrow: "m9 5 7 7-7 7",
@@ -2042,23 +2151,41 @@ var _n = {
 	connection: "M3 8a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0m-9 4a5 5 0 0 1 6 0m-3 4h.01"
 };
 function Z(e) {
-	return he`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${_n[e] || _n.printer}></path></svg>`;
+	return he`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${Dn[e] || Dn.printer}></path></svg>`;
 }
 // src/ui/select-values.ts
-function vn(e) {
+function On(e) {
 	for (let t of e.querySelectorAll("select[data-value]")) {
 		let e = t.dataset.value;
 		t.value !== e && (t.value = e);
 	}
 }
 // src/ui/entity-value.ts
-function yn(e, t) {
-	let n = Ze(t);
+function kn(e, t) {
+	let n = it(t);
 	if (n !== "ready") return X(e, n);
 	let r = t.state.attributes.unit_of_measurement;
 	return `${t.state.state}${r ? ` ${String(r)}` : ""}`;
 }
-var bn = {
+var An = {
+	running: "running",
+	prepare: "prepare",
+	pause: "pause",
+	finish: "finish",
+	failed: "failed",
+	idle: "idle",
+	offline: "offline",
+	unavailable: "unavailable",
+	unknown: "unknown",
+	error: "reportedFault",
+	processing: "processing",
+	"self-testing": "selfTesting",
+	stopped: "stopped"
+};
+function jn(e, t) {
+	return Object.hasOwn(An, t) ? X(e, An[t]) : t;
+}
+var Mn = {
 	idle: "idle",
 	offline: "offline",
 	printing: "running",
@@ -2076,13 +2203,13 @@ var bn = {
 	paused_filament_runout: "stageRunout",
 	cooling_nozzle: "stageNozzleCooling"
 };
-function xn(e, t) {
-	if (Ze(t) !== "ready") return yn(e, t);
+function Nn(e, t) {
+	if (it(t) !== "ready") return kn(e, t);
 	let n = t.state.state;
-	return bn[n] ? X(e, bn[n]) : n;
+	return Mn[n] ? X(e, Mn[n]) : n;
 }
 // src/ui/styles.css?inline
-var Sn = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd-accent-soft:color-mix(in srgb, var(--bd-accent) 12%, transparent);--bd-bg:var(--primary-background-color,#101716);--bd-panel:var(--card-background-color,#19211f);--bd-raised:var(--secondary-background-color,#202a27);--bd-text:var(--primary-text-color,#e8eeec);--bd-muted:var(--secondary-text-color,#93a49d);--bd-line:color-mix(in srgb, var(--bd-text) 7%, transparent);--bd-surface:color-mix(in srgb, var(--bd-panel) 86%, transparent);--bd-inset:color-mix(in srgb, var(--bd-panel) 62%, var(--bd-raised));--bd-card-radius:22px;--bd-shadow:0 8px 28px #183c3010, 0 1px 3px #183c3006, inset 0 1px 0 #ffffff24;--bd-danger:var(--error-color,#db6e67);font-family:var(--paper-font-body1_-_font-family,Inter, ui-sans-serif, system-ui, sans-serif);font-size:14px;line-height:1.5;display:block}*{box-sizing:border-box}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--bd-accent);outline-offset:3px}button,input,select{-webkit-tap-highlight-color:transparent}a{color:var(--bd-accent)}.shell{background:radial-gradient(ellipse at 0% 0%, #b8dcea40, transparent 55%), radial-gradient(ellipse at 100% 100%, #ffd8b838, transparent 55%), radial-gradient(ellipse at 70% 0%, #c3ead529, transparent 45%), var(--bd-bg);border:1px solid var(--bd-line);border-radius:28px;min-height:460px;overflow:hidden}.topbar{background:color-mix(in srgb, var(--bd-panel) 58%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd-line);justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:17px 28px;display:flex}.brand{align-items:center;gap:12px;display:flex}.brand-mark{background:linear-gradient(145deg, var(--bd-accent), color-mix(in srgb, var(--bd-accent) 80%, #07562b));color:#062b14;border-radius:13px;place-items:center;width:37px;height:37px;display:grid;box-shadow:0 5px 14px #00ae4224}.brand-title{letter-spacing:-.4px;font-size:16px;font-weight:750}.brand-subtitle,.eyebrow{color:var(--bd-muted);letter-spacing:1.6px;text-transform:uppercase;font-size:10px;font-weight:650}.top-actions{align-items:center;gap:12px;display:flex}.connection{color:var(--bd-muted);align-items:center;gap:7px;font-size:11px;display:flex}.dot{background:var(--bd-muted);border-radius:50%;flex-shrink:0;width:7px;height:7px}.dot.running,.dot.ready,.dot.finish{background:var(--bd-accent)}.dot.pause,.dot.prepare{background:#d8ac5b}.dot.failed{background:var(--bd-danger)}.workspace{grid-template-columns:216px minmax(0,1fr);display:grid}.sidebar{border-right:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 34%, transparent);padding:25px 13px}.sidebar-label{color:var(--bd-muted);letter-spacing:1.6px;text-transform:uppercase;margin:5px 12px 12px;font-size:10px;font-weight:700}.sidebar button{text-align:left;background:0 0;border:1px solid #0000;border-radius:15px;align-items:center;gap:10px;width:100%;padding:11px 12px;display:flex}.sidebar button:hover{background:var(--bd-line)}.sidebar button.selected{background:color-mix(in srgb, var(--bd-accent) 12%, var(--bd-surface));border-color:color-mix(in srgb, var(--bd-accent) 12%, transparent);color:var(--bd-accent);box-shadow:0 3px 10px #183c3005}.sidebar .icon{flex-shrink:0;width:18px;height:18px}.sidebar .printer-link{margin-top:5px}.sidebar .printer-link .dot{margin-left:auto}.sidebar .name{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.sidebar .model{color:var(--bd-muted);font-size:11px;display:block}.sidebar-rule{background:var(--bd-line);height:1px;margin:20px 10px}.sidebar-foot{color:var(--bd-muted);margin:28px 12px 0;font-size:11px}.main{min-width:0;padding:29px 30px 35px}.page-heading{justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px;display:flex}h1{letter-spacing:-1.1px;overflow-wrap:anywhere;margin:7px 0 8px;font-size:28px;font-weight:720;line-height:1.2}h2{letter-spacing:-.3px;margin:0;font-size:16px}h3{margin:0;font-size:13px}p{margin:0}.muted{color:var(--bd-muted)}.description{color:var(--bd-muted);font-size:12px}.ha-name{overflow-wrap:anywhere;margin-bottom:5px}.stats{flex-wrap:wrap;gap:8px;margin-top:4px;display:flex}.stat{border:1px solid var(--bd-line);background:var(--bd-surface);color:var(--bd-muted);white-space:nowrap;border-radius:14px;padding:8px 13px;font-size:11px;box-shadow:0 3px 12px #183c3005}.stat b{color:var(--bd-text);margin-right:4px;font-size:15px}.stat.stat-alert,.stat.stat-alert b{color:var(--bd-danger)}.fleet-filters{flex-wrap:wrap;gap:8px;margin:0 0 18px;display:flex}.fleet-filters b{background:var(--bd-line);border-radius:6px;min-width:18px;padding:0 4px}.button.selected{color:var(--bd-accent);border-color:var(--bd-accent);background:var(--bd-accent-soft)}.tile-diagnostics{border:1px solid var(--bd-line);background:var(--bd-line);width:calc(100% - 40px);color:var(--bd-muted);text-align:left;border-radius:10px;align-items:center;gap:7px;margin:12px 20px 0;padding:7px 9px;font-size:10px;display:flex}.tile-diagnostics .icon{width:14px;height:14px}.tile-diagnostics .icon:last-child{margin-left:auto}.tile-diagnostics.clear{background:var(--bd-accent-soft);color:var(--bd-accent)}.tile-diagnostics.fault{color:var(--bd-danger);background:color-mix(in srgb, var(--bd-danger) 9%, transparent)}.tabs{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 48%, transparent);border-radius:16px;gap:4px;width:-moz-fit-content;width:fit-content;max-width:100%;margin-bottom:22px;padding:5px;display:flex;overflow-x:auto}.tabs button{color:var(--bd-muted);white-space:nowrap;background:0 0;border:0;border-radius:11px;align-items:center;gap:7px;padding:9px 12px;font-size:12px;display:flex}.tabs button.active{background:var(--bd-accent-soft);color:var(--bd-accent)}.icon{vertical-align:middle;flex-shrink:0;width:19px;height:19px;display:inline-block}.icon-button{background:var(--bd-surface);border:1px solid var(--bd-line);border-radius:50%;place-items:center;width:35px;height:35px;display:inline-grid;box-shadow:0 3px 10px #183c3008}.icon-button:hover{background:var(--bd-line)}.button{border:1px solid var(--bd-line);background:var(--bd-inset);border-radius:12px;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:12px;font-weight:600;display:inline-flex;box-shadow:0 2px 6px #183c3005}.button.primary{background:linear-gradient(145deg, var(--bd-accent), color-mix(in srgb, var(--bd-accent) 86%, #087a32));color:#052b12;border-color:#0000;box-shadow:0 4px 12px #00ae421c}.button.danger{color:var(--bd-danger);background:color-mix(in srgb, var(--bd-danger) 8%, transparent);border-color:color-mix(in srgb, var(--bd-danger) 28%, transparent)}.button.small{padding:7px 10px;font-size:11px}.panel{background:var(--bd-surface);border:1px solid var(--bd-line);border-radius:var(--bd-card-radius);box-shadow:var(--bd-shadow);overflow:hidden}.panel-head{background:linear-gradient(110deg, color-mix(in srgb, var(--bd-panel) 36%, transparent), transparent);border-bottom:1px solid var(--bd-line);justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;display:flex}.panel-body{padding:20px}.printer-grid{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px;display:grid}.printer-card{transition:border-color .15s,box-shadow .15s}.printer-card:hover{border-color:color-mix(in srgb, var(--bd-accent) 24%, var(--bd-line));box-shadow:0 12px 32px #183c3016,inset 0 1px #ffffff24}.printer-card .card-heading{text-align:left;background:0 0;border:0;align-items:center;gap:10px;width:100%;padding:18px 20px 0;display:flex}.machine-badge{border:1px solid var(--bd-line);background:var(--bd-inset);width:36px;height:36px;color:var(--bd-muted);border-radius:12px;place-items:center;display:grid}.card-heading .heading-copy{flex:1;min-width:0}.card-heading .heading-copy b{text-overflow:ellipsis;white-space:nowrap;font-size:14px;display:block;overflow:hidden}.card-heading small{color:var(--bd-muted);font-size:10px}.status{border:1px solid var(--bd-line);white-space:nowrap;border-radius:999px;align-items:center;gap:6px;padding:5px 9px;font-size:10px;display:inline-flex}.status.running,.status.finish{color:var(--bd-accent);background:var(--bd-accent-soft);border-color:#0000}.status.pause,.status.prepare{color:#d8ac5b}.status.failed{color:var(--bd-danger)}.tile-media{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;padding:14px 14px 10px;display:grid}.preview{background:radial-gradient(ellipse at center, var(--bd-accent-soft), transparent 72%);border-radius:16px;place-items:center;height:208px;display:grid;position:relative;overflow:hidden}.preview bambu-dashboard-camera{width:100%;position:absolute;inset:0}bambu-printer-camera{min-width:0;display:block}.camera-source-tile .camera-source-entry{z-index:1;background:var(--bd-panel);padding:5px 8px;font-size:10px;position:absolute;top:9px;right:9px;box-shadow:0 3px 12px #0002}.camera-source-entry .icon{width:14px;height:14px}.camera-source-message{text-align:center;min-height:180px;color:var(--bd-muted);overflow-wrap:anywhere;align-content:center;justify-items:center;gap:8px;padding:48px 14px 28px;font-size:12px;display:grid}.camera-source-message.error{color:var(--bd-danger)}.camera-source-caption{color:var(--bd-muted);border-top:1px solid var(--bd-line);overflow-wrap:anywhere;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 14px;font-size:10px;display:flex}.camera-source-caption b{color:var(--bd-accent)}.camera-source-caption small{margin-left:auto}.project-preview{border:1px solid var(--bd-line);background:linear-gradient(145deg, color-mix(in srgb, var(--bd-accent) 4%, var(--bd-panel)), color-mix(in srgb, #b8dcea 12%, var(--bd-panel)));border-radius:16px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;height:208px;display:grid;position:relative;overflow:hidden}.project-preview bambu-dashboard-file-image{padding:8px 8px 32px}.project-preview bambu-dashboard-file-image[empty]{grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;padding:0;display:grid}.preview-empty{width:100%;min-width:0;color:var(--bd-muted);text-align:center;overflow-wrap:anywhere;justify-items:center;gap:10px;padding:12px 12px 32px;font-size:11px;display:grid}.preview-empty span{max-width:100%}.printer-art{width:90%;max-width:320px;height:100%;color:var(--bd-muted)}.preview-caption{text-overflow:ellipsis;white-space:nowrap;background:var(--bd-surface);border:1px solid var(--bd-line);max-width:calc(100% - 20px);color:var(--bd-muted);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:4px 8px;font-size:9px;position:absolute;bottom:9px;left:10px;overflow:hidden}.tile-content{padding:4px 20px 20px}.task-line{align-items:center;gap:9px;margin-bottom:15px;display:flex}.task-line .icon{color:var(--bd-muted);width:15px;height:15px}.task-line span{text-overflow:ellipsis;white-space:nowrap;font-size:12px;overflow:hidden}.progress-label{color:var(--bd-muted);justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:11px;display:flex}.progress-label strong{color:var(--bd-accent);font-size:13px}.progress-track{background:var(--bd-line);border-radius:4px;height:5px;overflow:hidden}.progress-fill{height:100%;width:var(--progress,0%);background:var(--bd-accent);border-radius:inherit;transition:width .3s}.tile-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr));gap:10px;margin:18px 0 14px;display:grid}.tile-metrics span{color:var(--bd-muted);font-size:10px;display:block}.tile-metrics strong{margin-top:3px;font-size:13px;font-weight:600;display:block}.tile-footer{border-top:1px solid var(--bd-line);justify-content:space-between;align-items:flex-end;gap:12px;padding-top:14px;display:flex}.tile-footer>.button{flex-shrink:0}.filament-groups{flex-wrap:wrap;flex:1;gap:8px;min-width:0;display:flex}.filament-group{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 54%, transparent);border-radius:14px;flex-direction:column;gap:8px;max-width:100%;padding:9px 11px;display:flex}.filament-source{color:var(--bd-muted);overflow-wrap:anywhere;align-items:center;gap:5px;font-size:10px;font-weight:600;display:inline-flex}.filament-source .icon{width:13px;height:13px}.filament-dots{align-items:center;gap:5px;display:flex}.filament-dot{border:2px solid var(--bd-line);background:var(--filament,transparent);border-radius:50%;width:15px;height:15px;box-shadow:0 1px 3px #183c3012}.filament-dot.active{outline:1px solid var(--bd-accent);outline-offset:2px}.detail-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));grid-auto-rows:1px;grid-auto-flow:dense;align-items:start;gap:14px;display:grid}.detail-grid>*{align-self:start;min-width:0;margin:0}bambu-detail-layout{display:block;container:detail-layout/inline-size}@container detail-layout (width>=654px){.layout-wide{grid-column:span 2}}.layout-revealed{border-radius:var(--bd-card-radius);outline:2px solid var(--bd-accent);outline-offset:3px}.layout-options{flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 7px 10px;font-size:10px;display:flex}.layout-options label{align-items:center;gap:5px;display:inline-flex}.layout-options select{border-radius:8px;width:auto;margin-left:auto;padding:5px 7px;font-size:10px}.layout-summary{background:var(--bd-surface);color:var(--bd-muted);border-radius:12px;padding:15px;font-size:11px}.layout-fold-toggle{border:1px solid var(--bd-line);background:var(--bd-surface);width:100%;box-shadow:var(--bd-shadow);text-align:left;border-radius:16px;justify-content:space-between;align-items:center;gap:8px;padding:14px;font-size:12px;display:flex}.layout-fold-toggle span{color:var(--bd-accent);white-space:nowrap;font-size:10px}.layout-toolbar{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;display:flex}.layout-caption{gap:3px;min-width:0;font-size:12px;font-weight:600;display:grid}.layout-caption small{color:var(--bd-muted);font-size:10px;font-weight:400}.layout-actions{flex-wrap:wrap;gap:8px;display:flex}.layout-help{color:var(--bd-muted);margin:0 0 14px;font-size:12px}.layout-item{position:relative}.layout-card-content{min-width:0}.layout-card-content>bambu-completion-notifications{margin:0}.layout-editing .layout-card{border:1px dashed color-mix(in srgb, var(--bd-accent) 40%, transparent);border-radius:calc(var(--bd-card-radius) + 6px);background:var(--bd-accent-soft);padding:6px}.layout-handlebar{align-items:center;gap:4px;margin:0 0 6px;display:flex}.layout-grip{min-width:0;color:var(--bd-text);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:left;background:0 0;border:0;flex:1;align-items:center;gap:7px;padding:7px;font-size:12px;display:flex}.layout-grip span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.layout-step{background:var(--bd-surface);border:0;border-radius:9px;flex-shrink:0;width:30px;height:30px}.layout-editing .layout-card-content{pointer-events:none}.layout-item[data-layout-dragging]{border-radius:calc(var(--bd-card-radius) + 6px);outline:2px dashed var(--bd-accent);outline-offset:-2px;background:var(--bd-accent-soft)}.layout-card:popover-open{pointer-events:none;max-width:none;max-height:none;color:var(--bd-text);background:var(--bd-panel);margin:0;position:fixed;inset:auto;overflow:visible;box-shadow:0 18px 48px #183c3038}.layout-card:popover-open .layout-grip{cursor:grabbing}.detail-grid .panel-head{padding:12px 14px}.detail-grid .panel-head h2{align-items:center;gap:7px;font-size:13px;display:flex}.detail-grid .panel-body{padding:14px}bambu-printer-diagnostics,bambu-printer-history{min-width:0;display:block}.job-stage{background:var(--bd-accent-soft);border-radius:10px;justify-content:space-between;gap:10px;margin-bottom:12px;padding:8px 10px;font-size:11px;display:flex}.job-stage span{color:var(--bd-muted)}.job-stage b{color:var(--bd-accent);overflow-wrap:anywhere}.panel-note{color:var(--bd-muted);border-top:1px solid var(--bd-line);overflow-wrap:anywhere;margin:0;padding:10px 14px;font-size:10px}.diagnostic-state{background:var(--bd-line);color:var(--bd-muted);border-radius:999px;padding:4px 8px;font-size:10px}.diagnostic-state.clear{color:var(--bd-accent);background:var(--bd-accent-soft)}.diagnostic-state.alert,.diagnostic-warning{color:var(--bd-danger)}.diagnostic-body{padding:2px 14px;font-size:12px}.diagnostic-group{padding:12px 0}.diagnostic-group+.diagnostic-group{border-top:1px solid var(--bd-line)}.diagnostic-group-title{flex-wrap:wrap;justify-content:space-between;gap:8px;display:flex}.printer-alert{background:color-mix(in srgb, var(--bd-danger) 6%, var(--bd-panel));border:1px solid color-mix(in srgb, var(--bd-danger) 20%, transparent);overflow-wrap:anywhere;border-radius:12px;margin-top:10px;padding:10px}.printer-alert p{margin:7px 0}.printer-alert a,.printer-alert small{font-size:11px}.alert-severity{color:var(--bd-muted);margin-left:8px;font-size:10px}.device-readings{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:14px;display:grid}.device-readings div{min-width:0}.device-readings dt{color:var(--bd-muted);font-size:10px}.device-readings dd{overflow-wrap:anywhere;margin:4px 0 0;font-size:12px;font-weight:600}.history-meta{color:var(--bd-muted);padding:9px 14px 0;font-size:10px}.history-empty{text-align:center;min-height:140px;color:var(--bd-muted);place-content:center;gap:10px;padding:22px 14px;font-size:12px;display:grid}.history-empty small{font-size:10px}.history-error{color:var(--bd-danger);overflow-wrap:anywhere;gap:7px;padding:12px 14px;font-size:11px;display:grid}.history-error .button{justify-self:start}.temperature-chart{padding:5px 10px 0}.temperature-chart svg{width:100%;height:174px;display:block}.chart-axis{fill:var(--bd-muted);font-family:inherit;font-size:9px}.chart-grid{stroke:var(--bd-line);stroke-width:1px}.chart-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;padding:4px 14px 14px;display:grid}.chart-legend button{text-align:left;background:0 0;border:1px solid #0000;border-radius:8px;grid-template-columns:14px minmax(0,1fr);align-items:center;gap:2px 6px;padding:4px;font-size:10px;display:grid}.chart-legend button:hover{background:var(--bd-line)}.chart-legend .series-hidden{opacity:.5}.chart-legend .series-hidden>span:nth-child(2){text-decoration:line-through}.history-ranges{flex-wrap:wrap;gap:6px;padding:10px 14px 0;display:flex}.temperature-chart svg{touch-action:pan-y}.temperature-chart svg:focus-visible{outline:2px solid var(--bd-accent);border-radius:8px}.chart-cursor{stroke:var(--bd-muted);stroke-width:1px;stroke-dasharray:3 2}.temperature-plot{position:relative}.chart-inspection{z-index:1;pointer-events:none;border:1px solid var(--bd-line);background:var(--bd-panel);width:min(320px,100% - 24px);box-shadow:var(--bd-shadow);border-radius:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:10px 12px;font-size:10px;display:grid;position:absolute;top:10px;right:12px}.chart-inspection>b{grid-column:1/-1}.chart-inspection>div{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;display:grid}.chart-inspection small{color:var(--bd-muted);grid-column:1/-1}.chart-legend b{overflow-wrap:anywhere;grid-column:2;font-size:11px}.legend-swatch{border-top:2px solid var(--series-color);height:0}.legend-swatch.target{border-top-style:dashed}.printer-event-list{max-height:320px;margin:0;padding:14px;list-style:none;overflow-y:auto}.printer-event-list li{gap:11px;padding:0 0 17px;font-size:11px;display:flex;position:relative}.printer-event-list li:not(:last-child):after{content:\"\";background:var(--bd-line);width:1px;position:absolute;top:9px;bottom:0;left:3px}.event-dot{z-index:1;background:var(--bd-accent);border-radius:50%;flex-shrink:0;width:7px;height:7px;margin-top:4px;position:relative}.printer-event-list .fault .event-dot{background:var(--bd-danger)}.printer-event-list b,.printer-event-list time{overflow-wrap:anywhere;display:block}.printer-event-list time{color:var(--bd-muted);margin-top:4px;font-size:10px}.camera-large{background:radial-gradient(ellipse at center, var(--bd-accent-soft), transparent);position:relative}.camera-large bambu-dashboard-camera{width:100%;height:auto;min-height:120px}.camera-large>.printer-art{max-width:320px;height:200px;margin:auto;display:block}.detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;display:grid}.detail-metrics .metric{background:color-mix(in srgb, var(--bd-panel) 52%, transparent);border-radius:14px;margin:3px;padding:12px 10px}.detail-metrics .metric strong{font-size:20px}.detail-grid .control-divider{margin:12px 0}.detail-grid .control-row{margin:8px 0}.detail-grid .field{margin:10px 0}.detail-grid .ams-grid{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;padding:12px}.detail-grid .spool{padding:12px 10px}.detail-grid .spool-visual{width:52px;height:52px;margin:10px auto}.detail-grid .spool-visual:after{inset:12px}.detail-grid .ams-extra{padding:0 12px 12px}.layout-card-content>.ams-section{margin:0}.metric{padding:16px 18px}.metric .metric-top{color:var(--bd-muted);align-items:center;gap:7px;font-size:11px;display:flex}.metric strong{letter-spacing:-.6px;margin-top:7px;font-size:22px;font-weight:650;display:block}.metric small{color:var(--bd-muted);font-size:11px}.job-name{overflow-wrap:anywhere;margin:8px 0 18px;font-size:19px;font-weight:650;line-height:1.4}.job-top{justify-items:center;gap:12px;margin:0 0 14px;display:grid}.job-cover{aspect-ratio:1;border:1px solid var(--bd-line);background:linear-gradient(145deg, var(--bd-panel), color-mix(in srgb, #b8dcea 10%, var(--bd-panel)));border-radius:18px;flex-shrink:0;width:256px;max-width:100%;height:auto;overflow:hidden}.job-cover[empty]{display:none}.current-job .job-name{width:100%;margin:0;font-size:17px}.current-job .job-summary{margin:12px 0 0}.current-job .job-summary b{overflow-wrap:anywhere}.job-summary{grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;display:grid}.job-summary span{color:var(--bd-muted);font-size:11px;display:block}.job-summary b{margin-top:4px;font-size:15px;display:block}.completion-estimate{gap:4px;margin-top:10px;display:grid}.completion-estimate time{font-size:12px;font-weight:600}.completion-estimate small{color:var(--bd-muted);font-size:11px}.control-row{gap:8px;margin:12px 0;display:flex}.control-row .button{flex:1}.control-divider{background:var(--bd-line);height:1px;margin:19px 0}.field{flex-direction:column;gap:7px;margin:12px 0;font-size:12px;display:flex}.field label,.field>span{color:var(--bd-muted);font-size:11px}input,select{border:1px solid var(--bd-line);background:var(--bd-inset);width:100%;min-width:0;color:var(--bd-text);border-radius:12px;padding:10px 12px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--bd-accent)}.check{align-items:flex-start;gap:9px;margin:12px 0;font-size:12px;display:flex}.check input{flex-shrink:0;margin-top:2px}.light-control{justify-content:space-between;align-items:center;gap:12px;font-size:12px;display:flex}.light-control .button.on{color:var(--bd-accent);border-color:var(--bd-accent)}.helper{color:var(--bd-muted);margin-top:8px;font-size:11px;line-height:1.6}.ams-section{margin-top:18px}.ams-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;padding:20px;display:grid}.spool{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 64%, var(--bd-raised));border-radius:16px;min-width:0;padding:16px 13px 13px;position:relative;box-shadow:inset 0 1px #ffffff20}.spool.active{border-color:color-mix(in srgb, var(--bd-accent) 65%, transparent);background:var(--bd-accent-soft)}.spool-index{color:var(--bd-muted);font-size:10px}.spool-visual{background:repeating-radial-gradient(circle at center, transparent 0 3px, #0002 4px 5px),var(--filament,var(--bd-raised));border:5px solid color-mix(in srgb, var(--filament,var(--bd-muted)) 65%, var(--bd-line));border-radius:50%;width:64px;height:64px;margin:15px auto;position:relative;box-shadow:inset 0 0 0 1px #fff3}.spool-visual:after{content:\"\";background:var(--bd-bg);border:2px solid var(--bd-line);border-radius:50%;position:absolute;inset:18px}.spool h3{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.spool .material{color:var(--bd-muted);margin-top:4px;font-size:10px}.spool .remain{color:var(--bd-muted);margin-top:11px;font-size:11px}.spool .active-label{color:var(--bd-accent);font-size:9px;position:absolute;top:12px;right:9px}.ams-extra{color:var(--bd-muted);flex-wrap:wrap;gap:15px;padding:0 20px 17px;font-size:11px;display:flex}.file-list{margin-top:18px}.file-row{grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:17px;padding:18px 20px;display:grid}.file-row+.file-row{border-top:1px solid var(--bd-line)}.file-preview{border:1px solid var(--bd-line);background:var(--bd-inset);width:64px;height:64px;color:var(--bd-muted);border-radius:16px;place-items:center;display:grid;overflow:hidden}.file-title{overflow-wrap:anywhere;font-size:13px;font-weight:600}.file-meta{color:var(--bd-muted);flex-wrap:wrap;gap:12px;margin-top:5px;font-size:10px;display:flex}.file-actions{gap:8px;display:flex}.section-heading{justify-content:space-between;align-items:flex-start;gap:20px;display:flex}.section-heading .description{max-width:700px;margin-top:6px}.search-box{border:1px solid var(--bd-line);background:var(--bd-surface);color:var(--bd-muted);border-radius:16px;align-items:center;gap:10px;margin:18px 0 13px;padding-left:12px;display:flex;box-shadow:0 3px 12px #183c3005}.search-box input{background:0 0;border:0}.parameter-table{border-collapse:collapse;width:100%;font-size:12px}.parameter-table th{text-align:left;color:var(--bd-muted);border-bottom:1px solid var(--bd-line);padding:13px 18px;font-size:10px;font-weight:500}.parameter-table td{vertical-align:top;border-bottom:1px solid var(--bd-line);padding:12px 18px}.parameter-table tr:last-child td{border-bottom:0}.entity-name{font-size:12px;font-weight:550}.entity-id{color:var(--bd-muted);overflow-wrap:anywhere;margin-top:4px;font-size:9px}.entity-value{word-break:break-word;font-weight:650}.parameter-table summary{cursor:pointer;color:var(--bd-muted);font-size:10px}.attribute-grid{grid-template-columns:minmax(80px,auto) minmax(0,1fr);gap:7px 12px;padding:12px 0 0;font-size:10px;display:grid}.attribute-grid dt{color:var(--bd-muted);overflow-wrap:anywhere}.attribute-grid dd{word-break:break-word;white-space:pre-wrap;margin:0}.banner{border:1px solid var(--bd-line);background:var(--bd-surface);border-radius:16px;align-items:flex-start;gap:10px;margin-bottom:18px;padding:13px 15px;font-size:12px;display:flex;box-shadow:0 3px 12px #183c3005}.banner.error{border-color:color-mix(in srgb,var(--bd-danger) 35%,transparent);color:var(--bd-danger)}.banner.notice{border-color:color-mix(in srgb,var(--bd-accent) 35%,transparent)}.banner .copy{overflow-wrap:anywhere;flex:1}.empty{text-align:center;color:var(--bd-muted);padding:48px 25px}.empty .icon{opacity:.7;width:30px;height:30px;margin-bottom:12px}.empty p{margin-bottom:15px;font-size:12px}.overlay{z-index:7;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#0008;place-items:center;padding:20px;display:grid;position:fixed;inset:0}.dialog{background:var(--bd-panel);border:1px solid var(--bd-line);border-radius:24px;width:min(620px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 90px #0005}.dialog .dialog-body{padding:22px}.dialog-target{background:var(--bd-accent-soft);border:1px solid color-mix(in srgb,var(--bd-accent) 25%,transparent);border-radius:10px;justify-content:space-between;gap:16px;margin-bottom:17px;padding:13px 15px;display:flex}.dialog-target span{color:var(--bd-muted);font-size:10px}.dialog-target b{margin-top:3px;font-size:13px;display:block}.dialog-footer{border-top:1px solid var(--bd-line);justify-content:flex-end;gap:10px;padding:16px 22px;display:flex}.camera-picker{width:min(620px,100vw - 24px);max-height:calc(100dvh - 24px);color:var(--bd-text);padding:0}.camera-picker::backdrop{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#0008}.camera-picker .description{margin-bottom:15px}.camera-picker .panel-head h2{align-items:center;gap:8px;display:flex}.camera-picker .field select{width:100%}.camera-setup-empty{border:1px dashed var(--bd-line);color:var(--bd-muted);border-radius:14px;margin:14px 0;padding:15px;font-size:12px}.camera-setup-empty p{margin:7px 0 10px}.two-fields{grid-template-columns:1fr 1fr;gap:15px;display:grid}.progress-caption{color:var(--bd-accent);margin-top:12px;font-size:11px}.mobile-picker{display:none}@media (max-width:1100px){.workspace{grid-template-columns:180px minmax(0,1fr)}.main{padding:24px 20px}.stats{display:none}}@media (max-width:700px){.shell{border-radius:12px}.topbar{padding:14px 17px}.brand-subtitle{font-size:8px}.connection{display:none}.workspace{display:block}.sidebar{display:none}.main{padding:20px 15px}h1{font-size:24px}.page-heading{margin-bottom:16px}.mobile-picker{margin-bottom:15px;display:block}.tabs button{padding:8px;font-size:11px}.tabs .icon{width:15px;height:15px}.file-row{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:15px}.file-preview{width:48px;height:48px}.file-actions{grid-column:2}.parameter-table th,.parameter-table td{padding:11px 10px}.overlay{padding:10px}.two-fields{grid-template-columns:1fr;gap:0}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}@media (max-width:700px){.tabs .icon{display:none}.tabs{gap:2px}}", Cn = class extends I {
+var Pn = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd-accent-soft:color-mix(in srgb, var(--bd-accent) 12%, transparent);--bd-bg:var(--primary-background-color,#101716);--bd-panel:var(--card-background-color,#19211f);--bd-raised:var(--secondary-background-color,#202a27);--bd-text:var(--primary-text-color,#e8eeec);--bd-muted:var(--secondary-text-color,#93a49d);--bd-line:color-mix(in srgb, var(--bd-text) 7%, transparent);--bd-surface:color-mix(in srgb, var(--bd-panel) 86%, transparent);--bd-inset:color-mix(in srgb, var(--bd-panel) 62%, var(--bd-raised));--bd-card-radius:22px;--bd-shadow:0 8px 28px #183c3010, 0 1px 3px #183c3006, inset 0 1px 0 #ffffff24;--bd-danger:var(--error-color,#db6e67);font-family:var(--paper-font-body1_-_font-family,Inter, ui-sans-serif, system-ui, sans-serif);font-size:14px;line-height:1.5;display:block}*{box-sizing:border-box}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--bd-accent);outline-offset:3px}button,input,select{-webkit-tap-highlight-color:transparent}a{color:var(--bd-accent)}.shell{background:radial-gradient(ellipse at 0% 0%, #b8dcea40, transparent 55%), radial-gradient(ellipse at 100% 100%, #ffd8b838, transparent 55%), radial-gradient(ellipse at 70% 0%, #c3ead529, transparent 45%), var(--bd-bg);border:1px solid var(--bd-line);border-radius:28px;min-height:460px;overflow:hidden}.topbar{background:color-mix(in srgb, var(--bd-panel) 58%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd-line);justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:17px 28px;display:flex}.brand{align-items:center;gap:12px;display:flex}.brand-mark{background:linear-gradient(145deg, var(--bd-accent), color-mix(in srgb, var(--bd-accent) 80%, #07562b));color:#062b14;border-radius:13px;place-items:center;width:37px;height:37px;display:grid;box-shadow:0 5px 14px #00ae4224}.brand-title{letter-spacing:-.4px;font-size:16px;font-weight:750}.brand-subtitle,.eyebrow{color:var(--bd-muted);letter-spacing:1.6px;text-transform:uppercase;font-size:10px;font-weight:650}.top-actions{align-items:center;gap:12px;display:flex}.connection{color:var(--bd-muted);align-items:center;gap:7px;font-size:11px;display:flex}.dot{background:var(--bd-muted);border-radius:50%;flex-shrink:0;width:7px;height:7px}.dot.running,.dot.ready,.dot.finish{background:var(--bd-accent)}.dot.pause,.dot.prepare,.dot.processing,.dot.self-testing{background:#d8ac5b}.dot.failed,.dot.error{background:var(--bd-danger)}.workspace{grid-template-columns:216px minmax(0,1fr);display:grid}.sidebar{border-right:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 34%, transparent);padding:25px 13px}.sidebar-label{color:var(--bd-muted);letter-spacing:1.6px;text-transform:uppercase;margin:5px 12px 12px;font-size:10px;font-weight:700}.sidebar button{text-align:left;background:0 0;border:1px solid #0000;border-radius:15px;align-items:center;gap:10px;width:100%;padding:11px 12px;display:flex}.sidebar button:hover{background:var(--bd-line)}.sidebar button.selected{background:color-mix(in srgb, var(--bd-accent) 12%, var(--bd-surface));border-color:color-mix(in srgb, var(--bd-accent) 12%, transparent);color:var(--bd-accent);box-shadow:0 3px 10px #183c3005}.sidebar .icon{flex-shrink:0;width:18px;height:18px}.sidebar .printer-link{margin-top:5px}.sidebar .printer-link .dot{margin-left:auto}.sidebar .name{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.sidebar .model{color:var(--bd-muted);font-size:11px;display:block}.sidebar-rule{background:var(--bd-line);height:1px;margin:20px 10px}.sidebar-foot{color:var(--bd-muted);margin:28px 12px 0;font-size:11px}.main{min-width:0;padding:29px 30px 35px}.page-heading{justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px;display:flex}h1{letter-spacing:-1.1px;overflow-wrap:anywhere;margin:7px 0 8px;font-size:28px;font-weight:720;line-height:1.2}h2{letter-spacing:-.3px;margin:0;font-size:16px}h3{margin:0;font-size:13px}p{margin:0}.muted{color:var(--bd-muted)}.description{color:var(--bd-muted);font-size:12px}.ha-name{overflow-wrap:anywhere;margin-bottom:5px}.stats{flex-wrap:wrap;gap:8px;margin-top:4px;display:flex}.stat{border:1px solid var(--bd-line);background:var(--bd-surface);color:var(--bd-muted);white-space:nowrap;border-radius:14px;padding:8px 13px;font-size:11px;box-shadow:0 3px 12px #183c3005}.stat b{color:var(--bd-text);margin-right:4px;font-size:15px}.stat.stat-alert,.stat.stat-alert b{color:var(--bd-danger)}.fleet-filters{flex-wrap:wrap;gap:8px;margin:0 0 18px;display:flex}.fleet-filters b{background:var(--bd-line);border-radius:6px;min-width:18px;padding:0 4px}.button.selected{color:var(--bd-accent);border-color:var(--bd-accent);background:var(--bd-accent-soft)}.tile-diagnostics{border:1px solid var(--bd-line);background:var(--bd-line);width:calc(100% - 40px);color:var(--bd-muted);text-align:left;border-radius:10px;align-items:center;gap:7px;margin:12px 20px 0;padding:7px 9px;font-size:10px;display:flex}.tile-diagnostics .icon{width:14px;height:14px}.tile-diagnostics .icon:last-child{margin-left:auto}.tile-diagnostics.clear{background:var(--bd-accent-soft);color:var(--bd-accent)}.tile-diagnostics.fault{color:var(--bd-danger);background:color-mix(in srgb, var(--bd-danger) 9%, transparent)}.tabs{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 48%, transparent);border-radius:16px;gap:4px;width:-moz-fit-content;width:fit-content;max-width:100%;margin-bottom:22px;padding:5px;display:flex;overflow-x:auto}.tabs button{color:var(--bd-muted);white-space:nowrap;background:0 0;border:0;border-radius:11px;align-items:center;gap:7px;padding:9px 12px;font-size:12px;display:flex}.tabs button.active{background:var(--bd-accent-soft);color:var(--bd-accent)}.icon{vertical-align:middle;flex-shrink:0;width:19px;height:19px;display:inline-block}.icon-button{background:var(--bd-surface);border:1px solid var(--bd-line);border-radius:50%;place-items:center;width:35px;height:35px;display:inline-grid;box-shadow:0 3px 10px #183c3008}.icon-button:hover{background:var(--bd-line)}.button{border:1px solid var(--bd-line);background:var(--bd-inset);border-radius:12px;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:12px;font-weight:600;display:inline-flex;box-shadow:0 2px 6px #183c3005}.button.primary{background:linear-gradient(145deg, var(--bd-accent), color-mix(in srgb, var(--bd-accent) 86%, #087a32));color:#052b12;border-color:#0000;box-shadow:0 4px 12px #00ae421c}.button.danger{color:var(--bd-danger);background:color-mix(in srgb, var(--bd-danger) 8%, transparent);border-color:color-mix(in srgb, var(--bd-danger) 28%, transparent)}.button.small{padding:7px 10px;font-size:11px}.panel{background:var(--bd-surface);border:1px solid var(--bd-line);border-radius:var(--bd-card-radius);box-shadow:var(--bd-shadow);overflow:hidden}.panel-head{background:linear-gradient(110deg, color-mix(in srgb, var(--bd-panel) 36%, transparent), transparent);border-bottom:1px solid var(--bd-line);justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;display:flex}.panel-body{padding:20px}.printer-grid{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px;display:grid}.printer-card{transition:border-color .15s,box-shadow .15s}.printer-card:hover{border-color:color-mix(in srgb, var(--bd-accent) 24%, var(--bd-line));box-shadow:0 12px 32px #183c3016,inset 0 1px #ffffff24}.printer-card .card-heading{text-align:left;background:0 0;border:0;align-items:center;gap:10px;width:100%;padding:18px 20px 0;display:flex}.machine-badge{border:1px solid var(--bd-line);background:var(--bd-inset);width:36px;height:36px;color:var(--bd-muted);border-radius:12px;place-items:center;display:grid}.card-heading .heading-copy{flex:1;min-width:0}.card-heading .heading-copy b{text-overflow:ellipsis;white-space:nowrap;font-size:14px;display:block;overflow:hidden}.card-heading small{color:var(--bd-muted);font-size:10px}.status{border:1px solid var(--bd-line);white-space:nowrap;border-radius:999px;align-items:center;gap:6px;padding:5px 9px;font-size:10px;display:inline-flex}.status.running,.status.finish{color:var(--bd-accent);background:var(--bd-accent-soft);border-color:#0000}.status.pause,.status.prepare,.status.processing,.status.self-testing{color:#d8ac5b}.status.failed,.status.error{color:var(--bd-danger)}.tile-media{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;padding:14px 14px 10px;display:grid}.preview{background:radial-gradient(ellipse at center, var(--bd-accent-soft), transparent 72%);border-radius:16px;place-items:center;height:208px;display:grid;position:relative;overflow:hidden}.preview bambu-dashboard-camera{width:100%;position:absolute;inset:0}bambu-printer-camera{min-width:0;display:block}.camera-source-tile .camera-source-entry{z-index:1;background:var(--bd-panel);padding:5px 8px;font-size:10px;position:absolute;top:9px;right:9px;box-shadow:0 3px 12px #0002}.camera-source-entry .icon{width:14px;height:14px}.camera-source-message{text-align:center;min-height:180px;color:var(--bd-muted);overflow-wrap:anywhere;align-content:center;justify-items:center;gap:8px;padding:48px 14px 28px;font-size:12px;display:grid}.camera-source-message.error{color:var(--bd-danger)}.camera-source-caption{color:var(--bd-muted);border-top:1px solid var(--bd-line);overflow-wrap:anywhere;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 14px;font-size:10px;display:flex}.camera-source-caption b{color:var(--bd-accent)}.camera-source-caption small{margin-left:auto}.project-preview{border:1px solid var(--bd-line);background:linear-gradient(145deg, color-mix(in srgb, var(--bd-accent) 4%, var(--bd-panel)), color-mix(in srgb, #b8dcea 12%, var(--bd-panel)));border-radius:16px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;height:208px;display:grid;position:relative;overflow:hidden}.project-preview bambu-dashboard-file-image{padding:8px 8px 32px}.project-preview bambu-dashboard-file-image[empty]{grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;padding:0;display:grid}.preview-empty{width:100%;min-width:0;color:var(--bd-muted);text-align:center;overflow-wrap:anywhere;justify-items:center;gap:10px;padding:12px 12px 32px;font-size:11px;display:grid}.preview-empty span{max-width:100%}.printer-art{width:90%;max-width:320px;height:100%;color:var(--bd-muted)}.preview-caption{text-overflow:ellipsis;white-space:nowrap;background:var(--bd-surface);border:1px solid var(--bd-line);max-width:calc(100% - 20px);color:var(--bd-muted);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:4px 8px;font-size:9px;position:absolute;bottom:9px;left:10px;overflow:hidden}.tile-content{padding:4px 20px 20px}.task-line{align-items:center;gap:9px;margin-bottom:15px;display:flex}.task-line .icon{color:var(--bd-muted);width:15px;height:15px}.task-line span{text-overflow:ellipsis;white-space:nowrap;font-size:12px;overflow:hidden}.progress-label{color:var(--bd-muted);justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:11px;display:flex}.progress-label strong{color:var(--bd-accent);font-size:13px}.progress-track{background:var(--bd-line);border-radius:4px;height:5px;overflow:hidden}.progress-fill{height:100%;width:var(--progress,0%);background:var(--bd-accent);border-radius:inherit;transition:width .3s}.tile-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr));gap:10px;margin:18px 0 14px;display:grid}.tile-metrics span{color:var(--bd-muted);font-size:10px;display:block}.tile-metrics strong{margin-top:3px;font-size:13px;font-weight:600;display:block}.tile-footer{border-top:1px solid var(--bd-line);justify-content:space-between;align-items:flex-end;gap:12px;padding-top:14px;display:flex}.tile-footer>.button{flex-shrink:0}.filament-groups{flex-wrap:wrap;flex:1;gap:8px;min-width:0;display:flex}.filament-group{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 54%, transparent);border-radius:14px;flex-direction:column;gap:8px;max-width:100%;padding:9px 11px;display:flex}.filament-source{color:var(--bd-muted);overflow-wrap:anywhere;align-items:center;gap:5px;font-size:10px;font-weight:600;display:inline-flex}.filament-source .icon{width:13px;height:13px}.filament-dots{align-items:center;gap:5px;display:flex}.filament-dot{border:2px solid var(--bd-line);background:var(--filament,transparent);border-radius:50%;width:15px;height:15px;box-shadow:0 1px 3px #183c3012}.filament-dot.active{outline:1px solid var(--bd-accent);outline-offset:2px}.detail-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));grid-auto-rows:1px;grid-auto-flow:dense;align-items:start;gap:14px;display:grid}.detail-grid>*{align-self:start;min-width:0;margin:0}bambu-detail-layout{display:block;container:detail-layout/inline-size}@container detail-layout (width>=654px){.layout-wide{grid-column:span 2}}.layout-revealed{border-radius:var(--bd-card-radius);outline:2px solid var(--bd-accent);outline-offset:3px}.layout-options{flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 7px 10px;font-size:10px;display:flex}.layout-options label{align-items:center;gap:5px;display:inline-flex}.layout-options select{border-radius:8px;width:auto;margin-left:auto;padding:5px 7px;font-size:10px}.layout-summary{background:var(--bd-surface);color:var(--bd-muted);border-radius:12px;padding:15px;font-size:11px}.layout-fold-toggle{border:1px solid var(--bd-line);background:var(--bd-surface);width:100%;box-shadow:var(--bd-shadow);text-align:left;border-radius:16px;justify-content:space-between;align-items:center;gap:8px;padding:14px;font-size:12px;display:flex}.layout-fold-toggle span{color:var(--bd-accent);white-space:nowrap;font-size:10px}.layout-toolbar{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;display:flex}.layout-caption{gap:3px;min-width:0;font-size:12px;font-weight:600;display:grid}.layout-caption small{color:var(--bd-muted);font-size:10px;font-weight:400}.layout-actions{flex-wrap:wrap;gap:8px;display:flex}.layout-help{color:var(--bd-muted);margin:0 0 14px;font-size:12px}.layout-item{position:relative}.layout-card-content{min-width:0}.layout-card-content>bambu-completion-notifications{margin:0}.layout-editing .layout-card{border:1px dashed color-mix(in srgb, var(--bd-accent) 40%, transparent);border-radius:calc(var(--bd-card-radius) + 6px);background:var(--bd-accent-soft);padding:6px}.layout-handlebar{align-items:center;gap:4px;margin:0 0 6px;display:flex}.layout-grip{min-width:0;color:var(--bd-text);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:left;background:0 0;border:0;flex:1;align-items:center;gap:7px;padding:7px;font-size:12px;display:flex}.layout-grip span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.layout-step{background:var(--bd-surface);border:0;border-radius:9px;flex-shrink:0;width:30px;height:30px}.layout-editing .layout-card-content{pointer-events:none}.layout-item[data-layout-dragging]{border-radius:calc(var(--bd-card-radius) + 6px);outline:2px dashed var(--bd-accent);outline-offset:-2px;background:var(--bd-accent-soft)}.layout-card:popover-open{pointer-events:none;max-width:none;max-height:none;color:var(--bd-text);background:var(--bd-panel);margin:0;position:fixed;inset:auto;overflow:visible;box-shadow:0 18px 48px #183c3038}.layout-card:popover-open .layout-grip{cursor:grabbing}.detail-grid .panel-head{padding:12px 14px}.detail-grid .panel-head h2{align-items:center;gap:7px;font-size:13px;display:flex}.detail-grid .panel-body{padding:14px}bambu-printer-diagnostics,bambu-printer-history{min-width:0;display:block}.job-stage{background:var(--bd-accent-soft);border-radius:10px;justify-content:space-between;gap:10px;margin-bottom:12px;padding:8px 10px;font-size:11px;display:flex}.job-stage span{color:var(--bd-muted)}.job-stage b{color:var(--bd-accent);overflow-wrap:anywhere}.panel-note{color:var(--bd-muted);border-top:1px solid var(--bd-line);overflow-wrap:anywhere;margin:0;padding:10px 14px;font-size:10px}.diagnostic-state{background:var(--bd-line);color:var(--bd-muted);border-radius:999px;padding:4px 8px;font-size:10px}.diagnostic-state.clear{color:var(--bd-accent);background:var(--bd-accent-soft)}.diagnostic-state.alert,.diagnostic-warning{color:var(--bd-danger)}.diagnostic-body{padding:2px 14px;font-size:12px}.diagnostic-group{padding:12px 0}.diagnostic-group+.diagnostic-group{border-top:1px solid var(--bd-line)}.diagnostic-group-title{flex-wrap:wrap;justify-content:space-between;gap:8px;display:flex}.printer-alert{background:color-mix(in srgb, var(--bd-danger) 6%, var(--bd-panel));border:1px solid color-mix(in srgb, var(--bd-danger) 20%, transparent);overflow-wrap:anywhere;border-radius:12px;margin-top:10px;padding:10px}.printer-alert p{margin:7px 0}.printer-alert a,.printer-alert small{font-size:11px}.alert-severity{color:var(--bd-muted);margin-left:8px;font-size:10px}.device-readings{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:14px;display:grid}.device-readings div{min-width:0}.device-readings dt{color:var(--bd-muted);font-size:10px}.device-readings dd{overflow-wrap:anywhere;margin:4px 0 0;font-size:12px;font-weight:600}.history-meta{color:var(--bd-muted);padding:9px 14px 0;font-size:10px}.history-empty{text-align:center;min-height:140px;color:var(--bd-muted);place-content:center;gap:10px;padding:22px 14px;font-size:12px;display:grid}.history-empty small{font-size:10px}.history-error{color:var(--bd-danger);overflow-wrap:anywhere;gap:7px;padding:12px 14px;font-size:11px;display:grid}.history-error .button{justify-self:start}.temperature-chart{padding:5px 10px 0}.temperature-chart svg{width:100%;height:174px;display:block}.chart-axis{fill:var(--bd-muted);font-family:inherit;font-size:9px}.chart-grid{stroke:var(--bd-line);stroke-width:1px}.chart-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;padding:4px 14px 14px;display:grid}.chart-legend button{text-align:left;background:0 0;border:1px solid #0000;border-radius:8px;grid-template-columns:14px minmax(0,1fr);align-items:center;gap:2px 6px;padding:4px;font-size:10px;display:grid}.chart-legend button:hover{background:var(--bd-line)}.chart-legend .series-hidden{opacity:.5}.chart-legend .series-hidden>span:nth-child(2){text-decoration:line-through}.history-ranges{flex-wrap:wrap;gap:6px;padding:10px 14px 0;display:flex}.temperature-chart svg{touch-action:pan-y}.temperature-chart svg:focus-visible{outline:2px solid var(--bd-accent);border-radius:8px}.chart-cursor{stroke:var(--bd-muted);stroke-width:1px;stroke-dasharray:3 2}.temperature-plot{position:relative}.chart-inspection{z-index:1;pointer-events:none;border:1px solid var(--bd-line);background:var(--bd-panel);width:min(320px,100% - 24px);box-shadow:var(--bd-shadow);border-radius:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:10px 12px;font-size:10px;display:grid;position:absolute;top:10px;right:12px}.chart-inspection>b{grid-column:1/-1}.chart-inspection>div{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;display:grid}.chart-inspection small{color:var(--bd-muted);grid-column:1/-1}.chart-legend b{overflow-wrap:anywhere;grid-column:2;font-size:11px}.legend-swatch{border-top:2px solid var(--series-color);height:0}.legend-swatch.target{border-top-style:dashed}.printer-event-list{max-height:320px;margin:0;padding:14px;list-style:none;overflow-y:auto}.printer-event-list li{gap:11px;padding:0 0 17px;font-size:11px;display:flex;position:relative}.printer-event-list li:not(:last-child):after{content:\"\";background:var(--bd-line);width:1px;position:absolute;top:9px;bottom:0;left:3px}.event-dot{z-index:1;background:var(--bd-accent);border-radius:50%;flex-shrink:0;width:7px;height:7px;margin-top:4px;position:relative}.printer-event-list .fault .event-dot{background:var(--bd-danger)}.printer-event-list b,.printer-event-list time{overflow-wrap:anywhere;display:block}.printer-event-list time{color:var(--bd-muted);margin-top:4px;font-size:10px}.camera-large{background:radial-gradient(ellipse at center, var(--bd-accent-soft), transparent);position:relative}.camera-large bambu-dashboard-camera{width:100%;height:auto;min-height:120px}.camera-large>.printer-art{max-width:320px;height:200px;margin:auto;display:block}.detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;display:grid}.detail-metrics .metric{background:color-mix(in srgb, var(--bd-panel) 52%, transparent);border-radius:14px;margin:3px;padding:12px 10px}.detail-metrics .metric strong{font-size:20px}.detail-grid .control-divider{margin:12px 0}.detail-grid .control-row{margin:8px 0}.detail-grid .field{margin:10px 0}.detail-grid .ams-grid{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;padding:12px}.detail-grid .spool{padding:12px 10px}.detail-grid .spool-visual{width:52px;height:52px;margin:10px auto}.detail-grid .spool-visual:after{inset:12px}.detail-grid .ams-extra{padding:0 12px 12px}.layout-card-content>.ams-section{margin:0}.metric{padding:16px 18px}.metric .metric-top{color:var(--bd-muted);align-items:center;gap:7px;font-size:11px;display:flex}.metric strong{letter-spacing:-.6px;margin-top:7px;font-size:22px;font-weight:650;display:block}.metric small{color:var(--bd-muted);font-size:11px}.job-name{overflow-wrap:anywhere;margin:8px 0 18px;font-size:19px;font-weight:650;line-height:1.4}.job-top{justify-items:center;gap:12px;margin:0 0 14px;display:grid}.job-cover{aspect-ratio:1;border:1px solid var(--bd-line);background:linear-gradient(145deg, var(--bd-panel), color-mix(in srgb, #b8dcea 10%, var(--bd-panel)));border-radius:18px;flex-shrink:0;width:256px;max-width:100%;height:auto;overflow:hidden}.job-cover[empty]{display:none}.current-job .job-name{width:100%;margin:0;font-size:17px}.current-job .job-summary{margin:12px 0 0}.current-job .job-summary b{overflow-wrap:anywhere}.job-summary{grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;display:grid}.job-summary span{color:var(--bd-muted);font-size:11px;display:block}.job-summary b{margin-top:4px;font-size:15px;display:block}.completion-estimate{gap:4px;margin-top:10px;display:grid}.completion-estimate time{font-size:12px;font-weight:600}.completion-estimate small{color:var(--bd-muted);font-size:11px}.control-row{gap:8px;margin:12px 0;display:flex}.control-row .button{flex:1}.control-divider{background:var(--bd-line);height:1px;margin:19px 0}.field{flex-direction:column;gap:7px;margin:12px 0;font-size:12px;display:flex}.field label,.field>span{color:var(--bd-muted);font-size:11px}input,select{border:1px solid var(--bd-line);background:var(--bd-inset);width:100%;min-width:0;color:var(--bd-text);border-radius:12px;padding:10px 12px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--bd-accent)}.check{align-items:flex-start;gap:9px;margin:12px 0;font-size:12px;display:flex}.check input{flex-shrink:0;margin-top:2px}.light-control{justify-content:space-between;align-items:center;gap:12px;font-size:12px;display:flex}.light-control .button.on{color:var(--bd-accent);border-color:var(--bd-accent)}.helper{color:var(--bd-muted);margin-top:8px;font-size:11px;line-height:1.6}.ams-section{margin-top:18px}.ams-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;padding:20px;display:grid}.spool{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 64%, var(--bd-raised));border-radius:16px;min-width:0;padding:16px 13px 13px;position:relative;box-shadow:inset 0 1px #ffffff20}.spool.active{border-color:color-mix(in srgb, var(--bd-accent) 65%, transparent);background:var(--bd-accent-soft)}.spool-index{color:var(--bd-muted);font-size:10px}.spool-visual{background:repeating-radial-gradient(circle at center, transparent 0 3px, #0002 4px 5px),var(--filament,var(--bd-raised));border:5px solid color-mix(in srgb, var(--filament,var(--bd-muted)) 65%, var(--bd-line));border-radius:50%;width:64px;height:64px;margin:15px auto;position:relative;box-shadow:inset 0 0 0 1px #fff3}.spool-visual:after{content:\"\";background:var(--bd-bg);border:2px solid var(--bd-line);border-radius:50%;position:absolute;inset:18px}.spool h3{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.spool .material{color:var(--bd-muted);margin-top:4px;font-size:10px}.spool .remain{color:var(--bd-muted);margin-top:11px;font-size:11px}.spool .active-label{color:var(--bd-accent);font-size:9px;position:absolute;top:12px;right:9px}.ams-extra{color:var(--bd-muted);flex-wrap:wrap;gap:15px;padding:0 20px 17px;font-size:11px;display:flex}.file-list{margin-top:18px}.file-row{grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:17px;padding:18px 20px;display:grid}.file-row+.file-row{border-top:1px solid var(--bd-line)}.file-preview{border:1px solid var(--bd-line);background:var(--bd-inset);width:64px;height:64px;color:var(--bd-muted);border-radius:16px;place-items:center;display:grid;overflow:hidden}.file-title{overflow-wrap:anywhere;font-size:13px;font-weight:600}.file-meta{color:var(--bd-muted);flex-wrap:wrap;gap:12px;margin-top:5px;font-size:10px;display:flex}.file-actions{gap:8px;display:flex}.section-heading{justify-content:space-between;align-items:flex-start;gap:20px;display:flex}.section-heading .description{max-width:700px;margin-top:6px}.search-box{border:1px solid var(--bd-line);background:var(--bd-surface);color:var(--bd-muted);border-radius:16px;align-items:center;gap:10px;margin:18px 0 13px;padding-left:12px;display:flex;box-shadow:0 3px 12px #183c3005}.search-box input{background:0 0;border:0}.parameter-table{border-collapse:collapse;width:100%;font-size:12px}.parameter-table th{text-align:left;color:var(--bd-muted);border-bottom:1px solid var(--bd-line);padding:13px 18px;font-size:10px;font-weight:500}.parameter-table td{vertical-align:top;border-bottom:1px solid var(--bd-line);padding:12px 18px}.parameter-table tr:last-child td{border-bottom:0}.entity-name{font-size:12px;font-weight:550}.entity-id{color:var(--bd-muted);overflow-wrap:anywhere;margin-top:4px;font-size:9px}.entity-value{word-break:break-word;font-weight:650}.parameter-table summary{cursor:pointer;color:var(--bd-muted);font-size:10px}.attribute-grid{grid-template-columns:minmax(80px,auto) minmax(0,1fr);gap:7px 12px;padding:12px 0 0;font-size:10px;display:grid}.attribute-grid dt{color:var(--bd-muted);overflow-wrap:anywhere}.attribute-grid dd{word-break:break-word;white-space:pre-wrap;margin:0}.banner{border:1px solid var(--bd-line);background:var(--bd-surface);border-radius:16px;align-items:flex-start;gap:10px;margin-bottom:18px;padding:13px 15px;font-size:12px;display:flex;box-shadow:0 3px 12px #183c3005}.banner.error{border-color:color-mix(in srgb,var(--bd-danger) 35%,transparent);color:var(--bd-danger)}.banner.notice{border-color:color-mix(in srgb,var(--bd-accent) 35%,transparent)}.banner .copy{overflow-wrap:anywhere;flex:1}.empty{text-align:center;color:var(--bd-muted);padding:48px 25px}.empty .icon{opacity:.7;width:30px;height:30px;margin-bottom:12px}.empty p{margin-bottom:15px;font-size:12px}.overlay{z-index:7;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#0008;place-items:center;padding:20px;display:grid;position:fixed;inset:0}.dialog{background:var(--bd-panel);border:1px solid var(--bd-line);border-radius:24px;width:min(620px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 90px #0005}.dialog .dialog-body{padding:22px}.dialog-target{background:var(--bd-accent-soft);border:1px solid color-mix(in srgb,var(--bd-accent) 25%,transparent);border-radius:10px;justify-content:space-between;gap:16px;margin-bottom:17px;padding:13px 15px;display:flex}.dialog-target span{color:var(--bd-muted);font-size:10px}.dialog-target b{margin-top:3px;font-size:13px;display:block}.dialog-footer{border-top:1px solid var(--bd-line);justify-content:flex-end;gap:10px;padding:16px 22px;display:flex}.camera-picker{width:min(620px,100vw - 24px);max-height:calc(100dvh - 24px);color:var(--bd-text);padding:0}.camera-picker::backdrop{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#0008}.camera-picker .description{margin-bottom:15px}.camera-picker .panel-head h2{align-items:center;gap:8px;display:flex}.camera-picker .field select{width:100%}.camera-setup-empty{border:1px dashed var(--bd-line);color:var(--bd-muted);border-radius:14px;margin:14px 0;padding:15px;font-size:12px}.camera-setup-empty p{margin:7px 0 10px}.two-fields{grid-template-columns:1fr 1fr;gap:15px;display:grid}.progress-caption{color:var(--bd-accent);margin-top:12px;font-size:11px}.mobile-picker{display:none}@media (max-width:1100px){.workspace{grid-template-columns:180px minmax(0,1fr)}.main{padding:24px 20px}.stats{display:none}}@media (max-width:700px){.shell{border-radius:12px}.topbar{padding:14px 17px}.brand-subtitle{font-size:8px}.connection{display:none}.workspace{display:block}.sidebar{display:none}.main{padding:20px 15px}h1{font-size:24px}.page-heading{margin-bottom:16px}.mobile-picker{margin-bottom:15px;display:block}.tabs button{padding:8px;font-size:11px}.tabs .icon{width:15px;height:15px}.file-row{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:15px}.file-preview{width:48px;height:48px}.file-actions{grid-column:2}.parameter-table th,.parameter-table td{padding:11px 10px}.overlay{padding:10px}.two-fields{grid-template-columns:1fr;gap:0}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}@media (max-width:700px){.tabs .icon{display:none}.tabs{gap:2px}}", Fn = class extends F {
 	constructor(...e) {
 		super(...e), this.entity = "", this._error = "", this._visible = !1, this.generation = 0;
 	}
@@ -2126,13 +2253,13 @@ var Sn = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd
 				show_state: !1
 			}), this.card.hass = this.hass, this.requestUpdate();
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		}
 	}
 	render() {
 		return this._error ? j`<div class="message error">${this._error}</div>` : this._visible ? this.card || j`<div class="message">Camera · …</div>` : N;
 	}
-}, wn = class extends I {
+}, In = class extends F {
 	constructor(...e) {
 		super(...e), this.path = "", this.entity = "", this.version = "", this.empty = !1, this._url = "", this._error = "";
 	}
@@ -2168,7 +2295,7 @@ var Sn = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd
 		let e = this.request = new AbortController();
 		try {
 			if (this.entity && !/^image\.[a-z0-9_]+$/.test(this.entity)) throw Error("Expected an HA image entity.");
-			let t = this.entity ? `/api/image_proxy/${encodeURIComponent(this.entity)}` : Ut(this.path), n = this.version ? `${t}?v=${encodeURIComponent(this.version)}` : t, r = await this.hass.fetchWithAuth(n, { signal: e.signal });
+			let t = this.entity ? `/api/image_proxy/${encodeURIComponent(this.entity)}` : Qt(this.path), n = this.version ? `${t}?v=${encodeURIComponent(this.version)}` : t, r = await this.hass.fetchWithAuth(n, { signal: e.signal });
 			if (!r.ok) {
 				if (this.entity && (r.status === 500 || r.status === 404)) {
 					e.signal.aborted || (this.empty = !0);
@@ -2183,28 +2310,28 @@ var Sn = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd
 			}
 			e.signal.aborted || (this._url = URL.createObjectURL(i));
 		} catch (t) {
-			e.signal.aborted || (this._error = R(t).message);
+			e.signal.aborted || (this._error = I(t).message);
 		}
 	}
 	render() {
 		return this._url ? j`<img src=${this._url} alt="Project preview"/>` : this._error ? j`<span class="error">${this._error}</span>` : this.empty ? j`<slot></slot>` : N;
 	}
 };
-customElements.define("bambu-dashboard-camera", Cn), customElements.define("bambu-dashboard-file-image", wn);
+customElements.define("bambu-dashboard-camera", Fn), customElements.define("bambu-dashboard-file-image", In);
 // src/domain/cameras.ts
-var Tn = /^camera\.[a-z0-9_]+$/;
-function En(e) {
+var Ln = /^camera\.[a-z0-9_]+$/;
+function Rn(e) {
 	if (e === null) return {
 		version: 1,
 		entityId: null
 	};
-	if (typeof e != "object" || !e || !("version" in e) || e.version !== 1 || !("entityId" in e) || !(e.entityId === null || typeof e.entityId == "string" && Tn.test(e.entityId))) throw Error("HA returned an unsupported camera source preference.");
+	if (typeof e != "object" || !e || !("version" in e) || e.version !== 1 || !("entityId" in e) || !(e.entityId === null || typeof e.entityId == "string" && Ln.test(e.entityId))) throw Error("HA returned an unsupported camera source preference.");
 	return {
 		version: 1,
 		entityId: e.entityId
 	};
 }
-function Dn(e, t, n, r) {
+function zn(e, t, n, r) {
 	let i = e ? n[e] : void 0, a = r.entities.find((t) => t.entity_id === e), o = i?.attributes.friendly_name;
 	return {
 		entityId: e,
@@ -2214,15 +2341,15 @@ function Dn(e, t, n, r) {
 		streaming: !!(Number(i?.attributes.supported_features) & 2)
 	};
 }
-function On(e, t) {
-	let n = new Set(t.entities.filter((e) => e.platform === "bambu_lab").map((e) => e.entity_id));
-	return Object.keys(e).filter((e) => Tn.test(e) && !n.has(e)).map((n) => Dn(n, !0, e, t)).filter((e) => e.status !== "disabled").sort((e, t) => e.name.localeCompare(t.name) || e.entityId.localeCompare(t.entityId));
+function Bn(e, t) {
+	let n = new Set(t.entities.filter((e) => et(e.platform)).map((e) => e.entity_id));
+	return Object.keys(e).filter((e) => Ln.test(e) && !n.has(e)).map((n) => zn(n, !0, e, t)).filter((e) => e.status !== "disabled").sort((e, t) => e.name.localeCompare(t.name) || e.entityId.localeCompare(t.entityId));
 }
-function kn(e, t, n, r) {
-	return Dn(t.entityId ?? e.camera?.entry.entity_id, t.entityId !== null, n, r);
+function Vn(e, t, n, r) {
+	return zn(t.entityId ?? e.camera?.entry.entity_id, t.entityId !== null, n, r);
 }
 // src/ha/user-data.ts
-async function An(e, t) {
+async function Hn(e, t) {
 	let n = await e.callWS({
 		type: "frontend/get_user_data",
 		key: t
@@ -2230,7 +2357,7 @@ async function An(e, t) {
 	if (typeof n != "object" || !n || !Object.hasOwn(n, "value")) throw Error("HA returned an invalid frontend user-data response.");
 	return n.value;
 }
-async function jn(e, t, n) {
+async function Un(e, t, n) {
 	await e.callWS({
 		type: "frontend/set_user_data",
 		key: t,
@@ -2238,20 +2365,20 @@ async function jn(e, t, n) {
 	});
 }
 // src/ha/cameras.ts
-var Mn = class {
+var Wn = class {
 	constructor(e) {
 		this.hass = e;
 	}
 	async load(e) {
-		return En(await An(this.hass, this.key(e)));
+		return Rn(await Hn(this.hass, this.key(e)));
 	}
 	async save(e, t) {
-		await jn(this.hass, this.key(e), En(t));
+		await Un(this.hass, this.key(e), Rn(t));
 	}
 	key(e) {
 		return `bambu_dashboard.camera_source.v1.${e}`;
 	}
-}, Nn = class extends I {
+}, Gn = class extends F {
 	constructor(...e) {
 		super(...e), this.language = "en", this.variant = "tile", this._loading = !1, this._saving = !1, this._error = "", this._open = !1, this._choice = "", this.generation = 0;
 	}
@@ -2286,7 +2413,7 @@ var Mn = class {
 		}, this._preference = void 0, this._choice = "", this._open = !1, this._saving = !1, this.load(++this.generation));
 	}
 	updated() {
-		vn(this);
+		On(this);
 		let e = this.querySelector("dialog");
 		e && !e.open && e.showModal();
 	}
@@ -2294,20 +2421,20 @@ var Mn = class {
 		return X(this.language, e);
 	}
 	get options() {
-		return this.hass && this.registry ? On(this.hass.states, this.registry) : [];
+		return this.hass && this.registry ? Bn(this.hass.states, this.registry) : [];
 	}
 	get source() {
-		return this.hass && this.printer && this.registry && this._preference ? kn(this.printer, this._preference, this.hass.states, this.registry) : void 0;
+		return this.hass && this.printer && this.registry && this._preference ? Vn(this.printer, this._preference, this.hass.states, this.registry) : void 0;
 	}
 	async load(e = this.generation) {
 		let t = this.hass, n = this.printer.id;
 		this._loading = !0, this._error = "";
 		try {
-			let r = await new Mn(t).load(n);
+			let r = await new Wn(t).load(n);
 			if (e !== this.generation) return;
 			this._preference = r, this._choice = r.entityId || "";
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
@@ -2327,10 +2454,10 @@ var Mn = class {
 		this._saving = !0, this._error = "";
 		try {
 			if (n.entityId && !this.options.some((e) => e.entityId === n.entityId)) throw Error(this.t("cameraSelectionMissing"));
-			if (await new Mn(this.hass).save(t, n), e !== this.generation) return;
+			if (await new Wn(this.hass).save(t, n), e !== this.generation) return;
 			this._preference = n, this._open = !1;
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._saving = !1);
 		}
@@ -2346,7 +2473,7 @@ var Mn = class {
 	}
 	picker() {
 		if (!this._open) return N;
-		let e = this.options, t = this._choice && !e.some((e) => e.entityId === this._choice), n = t && this.hass && this.printer && this.registry ? kn(this.printer, {
+		let e = this.options, t = this._choice && !e.some((e) => e.entityId === this._choice), n = t && this.hass && this.printer && this.registry ? Vn(this.printer, {
 			version: 1,
 			entityId: this._choice
 		}, this.hass.states, this.registry) : void 0;
@@ -2376,9 +2503,9 @@ var Mn = class {
 		return this.variant === "detail" ? j`<section class="panel camera-panel"><div class="panel-head"><h2>${Z("camera")} ${this.t("camera")}</h2>${this.entry()}</div><div class="camera-large" data-camera-kind=${n}>${this.picture(e)}</div><div class="camera-source-caption"><b>${t}</b><span>${e?.name || ""}</span><small>${e?.status === "ready" ? this.t(e.streaming ? "live" : "snapshot") : e ? this.status(e) : ""}</small></div></section>${this.picker()}` : j`<div class="preview camera-source-tile" aria-label=${this.t("camera")} data-camera-kind=${n}>${this.picture(e)}${this.entry()}<span class="preview-caption" title=${e?.name || ""}>${t}${e?.external ? ` · ${e.name}` : ""}</span></div>${this.picker()}`;
 	}
 };
-customElements.define("bambu-printer-camera", Nn);
+customElements.define("bambu-printer-camera", Gn);
 // src/ui/diagnostics.ts
-var Pn = [
+var Kn = [
 	{
 		key: "online",
 		label: "deviceOnline",
@@ -2413,7 +2540,7 @@ var Pn = [
 		key: "total_usage_hours",
 		label: "estimatedUsage"
 	}
-], Fn = class extends I {
+], qn = class extends F {
 	constructor(...e) {
 		super(...e), this.language = "en", this.variant = "alerts";
 	}
@@ -2431,10 +2558,10 @@ var Pn = [
 		return X(this.language, e);
 	}
 	deviceValue(e) {
-		let t = rn(this.printer, e.key, e.domain);
-		if (Ze(t) !== "ready") return yn(this.language, t);
+		let t = mn(this.printer, e.key, e.domain);
+		if (it(t) !== "ready") return kn(this.language, t);
 		if (e.domain === "binary_sensor") {
-			let n = an(t);
+			let n = hn(t);
 			return n === null ? `${this.t("unknown")} · ${t.state.state}` : e.key === "online" ? this.t(n ? "online" : "offline") : this.t(n ? "firmwareAvailable" : "firmwareNoUpdate");
 		}
 		let n = t.state.state, r = {
@@ -2446,12 +2573,12 @@ var Pn = [
 			hardened_steel: "hardenedSteel",
 			stainless_steel: "stainlessSteel"
 		};
-		return r[n] ? this.t(r[n]) : yn(this.language, t);
+		return r[n] ? this.t(r[n]) : kn(this.language, t);
 	}
 	render() {
 		if (!this.printer) return N;
-		if (this.variant === "device") return j`<section class="panel device-health"><div class="panel-head"><h2>${Z("connection")} ${this.t("deviceHealth")}</h2><span class="description">${this.printer.model}</span></div><dl class="device-readings">${Pn.map((e) => j`<div><dt>${this.t(e.label)}</dt><dd>${this.deviceValue(e)}</dd></div>`)}</dl><p class="panel-note">${this.t("usageEstimateHelp")}</p></section>`;
-		let { groups: e, status: t } = un(this.printer);
+		if (this.variant === "device") return j`<section class="panel device-health"><div class="panel-head"><h2>${Z("connection")} ${this.t("deviceHealth")}</h2><span class="description">${this.printer.model}</span></div><dl class="device-readings">${Kn.map((e) => j`<div><dt>${this.t(e.label)}</dt><dd>${this.deviceValue(e)}</dd></div>`)}</dl><p class="panel-note">${this.t("usageEstimateHelp")}</p></section>`;
+		let { groups: e, status: t, errorCode: n } = bn(this.printer);
 		return j`<section class="panel alerts-panel"><div class="panel-head"><h2>${Z("alert")} ${this.t("alerts")}</h2><span class="diagnostic-state ${t}">${this.t({
 			offline: "alertsOffline",
 			alert: "alertsActive",
@@ -2459,35 +2586,36 @@ var Pn = [
 			unknown: "alertsUnknown"
 		}[t])}</span></div><div class="diagnostic-body">
       ${t === "offline" ? j`<p class="diagnostic-warning">${this.t("alertsOfflineHelp")}</p>` : N}
+      ${this.printer.platform === "ha_creality_ws" && t === "alert" ? j`<p class="diagnostic-warning">${n ? `${this.t("errorCode")}: ${n}` : this.t("diagnosticDetailsMissing")}</p>` : N}
       ${this.printer.status === "failed" ? j`<p class="diagnostic-warning">${this.t("printStatusFailed")}</p>` : N}
       ${e.map((e) => j`<div class="diagnostic-group"><div class="diagnostic-group-title"><b>${this.t(e.kind === "hms_errors" ? "hmsErrors" : "printError")}</b><span class=${e.active ? "diagnostic-warning" : "description"}>${e.active === null ? e.invalid ? this.t("diagnosticInvalid") : this.t(e.availability === "ready" ? "unknown" : e.availability) : this.t(e.active ? "reportedFault" : "noReportedFault")}</span></div>
         ${e.invalid ? j`<p class="diagnostic-warning" role="alert">${this.t("diagnosticDetailsInvalid")}${e.detailError ? ` · ${e.detailError}` : ""}</p>` : N}
         ${e.active && !e.alerts.length ? j`<p class="description">${this.t("diagnosticDetailsMissing")}</p>` : N}
         ${e.alerts.map((e) => j`<article class="printer-alert"><div><b>${e.code || this.t("reportedFault")}</b>${e.severity ? j`<span class="alert-severity">${e.severity}</span>` : N}</div><p>${e.description || this.t("diagnosticDetailsMissing")}</p>${e.wiki ? j`<a href=${e.wiki} target="_blank" rel="noopener noreferrer">${this.t("officialTroubleshooting")} ↗</a>` : e.linkRejected ? j`<small>${this.t("diagnosticLinkInvalid")}</small>` : N}</article>`)}
       </div>`)}
-    </div><p class="panel-note">${this.t("alertsScopeHelp")}</p></section>`;
+    </div><p class="panel-note">${this.t(this.printer.platform === "ha_creality_ws" ? "crealityAlerts" : "alertsScopeHelp")}</p></section>`;
 	}
 };
-customElements.define("bambu-printer-diagnostics", Fn);
+customElements.define("bambu-printer-diagnostics", qn);
 // src/domain/history.ts
-function In(e, t) {
+function Jn(e, t) {
 	return (t === "temperature" ? [
 		"nozzle_temp",
 		"target_nozzle_temp",
 		"bed_temp",
 		"target_bed_temp"
-	] : [
+	] : e.platform === "ha_creality_ws" ? ["print_status"] : [
 		"print_status",
 		"hms_errors",
 		"print_error"
 	]).map((t, n) => ({
 		key: t,
-		entity: rn(e, t, t === "hms_errors" || t === "print_error" ? "binary_sensor" : "sensor"),
+		entity: mn(e, t, t === "hms_errors" || t === "print_error" ? "binary_sensor" : "sensor"),
 		color: n < 2 ? "var(--bd-accent)" : "var(--bd-chart-secondary, #438bcc)",
 		target: t.startsWith("target_")
 	}));
 }
-function Ln(e, t) {
+function Yn(e, t) {
 	if (!Array.isArray(e)) throw Error("HA returned an invalid history response.");
 	let n = new Map(t.map((e) => [e, []]));
 	for (let t of e) {
@@ -2509,12 +2637,12 @@ function Ln(e, t) {
 	for (let e of n.values()) e.sort((e, t) => e.time - t.time);
 	return n;
 }
-function Rn(e) {
+function Xn(e) {
 	if (!e.state.trim() || e.state === "unknown" || e.state === "unavailable") return null;
 	let t = Number(e.state);
 	return Number.isFinite(t) ? e.unit === "°C" ? t : e.unit === "°F" ? (t - 32) * 5 / 9 : e.unit === "K" ? t - 273.15 : null : null;
 }
-function zn(e, t) {
+function Zn(e, t) {
 	let n = 0, r = e.length;
 	for (; n < r;) {
 		let i = Math.floor((n + r) / 2);
@@ -2522,11 +2650,11 @@ function zn(e, t) {
 	}
 	return e[n - 1];
 }
-function Bn(e, t, n) {
+function Qn(e, t, n) {
 	let r = [], i = [];
 	for (let a of e) {
 		if (a.time > n) continue;
-		let e = Rn(a);
+		let e = Xn(a);
 		e === null ? (i.length && r.push(i), i = []) : i.push({
 			time: Math.max(t, a.time),
 			value: e
@@ -2537,40 +2665,45 @@ function Bn(e, t, n) {
 		value: i.at(-1).value
 	}), r.push(i)), r;
 }
-function Vn(e, t, n, r) {
+function $n(e, t, n, r) {
 	let i = [];
 	for (let a of e) {
 		if (!a.entity) continue;
 		let e;
-		for (let o of t.get(a.entity.entry.entity_id) || []) o.state !== e && (o.time >= n && o.time <= r && i.push({
-			...o,
-			kind: a.key,
-			previous: e
-		}), e = o.state);
+		for (let o of t.get(a.entity.entry.entity_id) || []) {
+			let t = a.entity.entry.platform === "ha_creality_ws" ? $e(o.state) : o.state;
+			t !== e && (o.time >= n && o.time <= r && i.push({
+				...o,
+				state: t,
+				kind: a.key,
+				previous: e
+			}), e = t);
+		}
 	}
 	return i.sort((e, t) => t.time - e.time || e.entityId.localeCompare(t.entityId));
 }
 // src/ha/history.ts
-var Hn = class {
+var er = class {
 	constructor(e) {
 		this.hass = e;
 	}
 	async read(e, t, n, r) {
-		if (!e.length || e.some((e) => !/^(sensor|binary_sensor)\.[a-z0-9_]+$/.test(e))) throw Error("History requires explicit sensor entity IDs.");
+		let i = r === "temperature" ? /^(sensor|number)\.[a-z0-9_]+$/ : /^(sensor|binary_sensor)\.[a-z0-9_]+$/;
+		if (!e.length || e.some((e) => !i.test(e))) throw Error("History requires explicit sensor or compatible target entity IDs.");
 		if (!Number.isFinite(t) || !Number.isFinite(n) || n <= t) throw Error("History requires a valid time range.");
-		let i = new URLSearchParams({
+		let a = new URLSearchParams({
 			filter_entity_id: [...new Set(e)].join(","),
 			end_time: new Date(n).toISOString(),
 			significant_changes_only: "0"
 		});
-		return r === "events" && (i.set("no_attributes", "1"), i.set("skip_initial_state", "1")), Ln(await this.hass.callApi("GET", `history/period/${encodeURIComponent(new Date(t).toISOString())}?${i}`), e);
+		return r === "events" && (a.set("no_attributes", "1"), a.set("skip_initial_state", "1")), Yn(await this.hass.callApi("GET", `history/period/${encodeURIComponent(new Date(t).toISOString())}?${a}`), e);
 	}
-}, Un = 36e5, Wn = 6e4, Gn = 36, Kn = 12, qn = {
+}, tr = 36e5, nr = 6e4, rr = 36, ir = 12, ar = {
 	nozzle_temp: "nozzle",
 	target_nozzle_temp: "targetNozzle",
 	bed_temp: "bed",
 	target_bed_temp: "targetBed"
-}, Jn = class extends I {
+}, or = class extends F {
 	constructor(...e) {
 		super(...e), this.language = "en", this.variant = "temperature", this.now = Date.now(), this._loading = !1, this._error = "", this._start = 0, this._end = 0, this._hours = 1, this._hiddenSeries = /* @__PURE__ */ new Set(), this._chartWidth = 320, this.generation = 0;
 	}
@@ -2607,7 +2740,7 @@ var Hn = class {
 		return X(this.language, e);
 	}
 	get specs() {
-		return this.printer ? In(this.printer, this.variant) : [];
+		return this.printer ? Jn(this.printer, this.variant) : [];
 	}
 	get entityIds() {
 		return this.specs.filter(({ entity: e }) => e && !e.entry.disabled_by).map(({ entity: e }) => e.entry.entity_id);
@@ -2623,18 +2756,18 @@ var Hn = class {
 		(this.context?.connection !== this.hass.connection || this.context.signature !== t) && (this.context = {
 			connection: this.hass.connection,
 			signature: t
-		}, this.generation++, this._records = void 0, this._loading = !1, this._error = "", this._end = 0, this._cursor = void 0, this.requestedMinute = void 0), this.entityIds.length && !this._loading && this.requestedMinute !== Math.floor(this.now / Wn) && this.load();
+		}, this.generation++, this._records = void 0, this._loading = !1, this._error = "", this._end = 0, this._cursor = void 0, this.requestedMinute = void 0), this.entityIds.length && !this._loading && this.requestedMinute !== Math.floor(this.now / nr) && this.load();
 	}
 	async load() {
 		if (!this.isConnected || this._loading || !this.hass || !this.entityIds.length) return;
-		let e = this.generation, t = this.hass, n = this.variant, r = this.now, i = r - (n === "temperature" ? this._hours : 24) * Un, a = this.entityIds;
-		this.requestedMinute = Math.floor(this.now / Wn), this._loading = !0, this._error = "";
+		let e = this.generation, t = this.hass, n = this.variant, r = this.now, i = r - (n === "temperature" ? this._hours : 24) * tr, a = this.entityIds;
+		this.requestedMinute = Math.floor(this.now / nr), this._loading = !0, this._error = "";
 		try {
-			let o = await new Hn(t).read(a, i, r, n);
+			let o = await new er(t).read(a, i, r, n);
 			if (e !== this.generation) return;
 			this._records = o, this._start = i, this._end = r;
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
@@ -2655,15 +2788,15 @@ var Hn = class {
 		return new Intl.NumberFormat(this.language, { maximumFractionDigits: 1 }).format(e);
 	}
 	inspect(e) {
-		let t = e.currentTarget.getBoundingClientRect(), n = ((e.clientX - t.left) / t.width * this._chartWidth - Gn) / (this._chartWidth - Gn - Kn);
+		let t = e.currentTarget.getBoundingClientRect(), n = ((e.clientX - t.left) / t.width * this._chartWidth - rr) / (this._chartWidth - rr - ir);
 		this._cursor = this._start + Math.max(0, Math.min(1, n)) * (this._end - this._start);
 	}
 	inspectKey(e) {
 		let t = {
 			ArrowLeft: -6e4,
-			ArrowRight: Wn,
+			ArrowRight: nr,
 			PageDown: -36e5,
-			PageUp: Un
+			PageUp: tr
 		};
 		if (!(e.key in t) && !["Home", "End"].includes(e.key)) return;
 		e.preventDefault();
@@ -2680,7 +2813,7 @@ var Hn = class {
 			return {
 				...e,
 				points: t,
-				segments: Bn(t, this._start, this._end)
+				segments: Qn(t, this._start, this._end)
 			};
 		});
 		if (!e.some((e) => e.segments.length)) return this.empty("noTemperatureHistory");
@@ -2689,7 +2822,7 @@ var Hn = class {
 			let e = Math.max(Math.abs(r) * .05, 1);
 			r -= e, i += e;
 		}
-		let a = this._chartWidth - Kn, o = (e) => Gn + (e - this._start) / (this._end - this._start) * (a - Gn), s = (e) => 145 - (e - r) / (i - r) * 124, c = this._cursor === void 0 ? void 0 : Math.max(this._start, Math.min(this._end, this._cursor));
+		let a = this._chartWidth - ir, o = (e) => rr + (e - this._start) / (this._end - this._start) * (a - rr), s = (e) => 145 - (e - r) / (i - r) * 124, c = this._cursor === void 0 ? void 0 : Math.max(this._start, Math.min(this._end, this._cursor));
 		return j`<div class="temperature-plot">${n.length ? j`<div class="temperature-chart">${he`<svg viewBox=${`0 0 ${this._chartWidth} 174`} role="slider" tabindex="0" aria-label=${this.t("temperatureChartLabel")} aria-valuemin=${this._start} aria-valuemax=${this._end} aria-valuenow=${c ?? this._end} aria-valuetext=${this.time(c ?? this._end, !0)} @pointerdown=${(e) => this.inspect(e)} @pointermove=${(e) => this.inspect(e)} @pointerleave=${(e) => {
 			e.pointerType === "mouse" && (this._cursor = void 0);
 		}} @pointercancel=${() => {
@@ -2702,45 +2835,29 @@ var Hn = class {
 			r,
 			(r + i) / 2,
 			i
-		].map((e) => he`<line x1=${Gn} x2=${a} y1=${s(e)} y2=${s(e)} class="chart-grid"></line><text x="30" y=${s(e) + 4} text-anchor="end" class="chart-axis">${this.number(e)}</text>`)}
+		].map((e) => he`<line x1=${rr} x2=${a} y1=${s(e)} y2=${s(e)} class="chart-grid"></line><text x="30" y=${s(e) + 4} text-anchor="end" class="chart-axis">${this.number(e)}</text>`)}
       ${t.map((e) => e.segments.map((t) => he`<path d=${t.map((e, t) => `${t ? "L" : "M"}${o(e.time).toFixed(2)},${s(e.value).toFixed(2)}`).join(" ")} fill="none" stroke=${e.color} stroke-width=${e.target ? "1.5" : "2"} stroke-dasharray=${e.target ? "4 3" : "none"}></path>`))}
       ${c === void 0 ? N : he`<line class="chart-cursor" x1=${o(c)} x2=${o(c)} y1="21" y2="145"></line>`}
-      <text x=${Gn} y="166" class="chart-axis">${this.time(this._start, this._hours > 1)}</text><text x=${a} y="166" text-anchor="end" class="chart-axis">${this.time(this._end, this._hours > 1)}</text>
+      <text x=${rr} y="166" class="chart-axis">${this.time(this._start, this._hours > 1)}</text><text x=${a} y="166" text-anchor="end" class="chart-axis">${this.time(this._end, this._hours > 1)}</text>
     </svg`}</div>` : j`<div class="history-empty">${this.t(t.length ? "noTemperatureHistory" : "chartAllHidden")}</div>`}
     ${c !== void 0 && t.length ? j`<div class="chart-inspection" role="status"><b>${this.time(c, !0)}</b>${t.map((e) => {
-			let t = zn(e.points, c), n = t ? Rn(t) : null;
-			return j`<div><span>${this.t(qn[e.key])}</span><b>${n === null ? this.t("noRecordedValue") : `${this.number(n)} °C`}</b><small>${t ? `${this.t("chartSampleAt")} ${this.time(t.time, !0)}` : this.t("noRecordedValue")}</small></div>`;
+			let t = Zn(e.points, c), n = t ? Xn(t) : null;
+			return j`<div><span>${this.t(ar[e.key])}</span><b>${n === null ? this.t("noRecordedValue") : `${this.number(n)} °C`}</b><small>${t ? `${this.t("chartSampleAt")} ${this.time(t.time, !0)}` : this.t("noRecordedValue")}</small></div>`;
 		})}</div>` : N}</div>
     <div class="chart-legend">${e.map((e) => {
-			let t = e.points.at(-1), n = t ? Rn(t) : null;
-			return j`<button class=${this._hiddenSeries.has(e.key) ? "series-hidden" : ""} aria-pressed=${!this._hiddenSeries.has(e.key)} aria-label=${`${this.t("chartToggle")} ${this.t(qn[e.key])}`} @click=${() => this.toggleSeries(e.key)}><span class="legend-swatch ${e.target ? "target" : ""}" style=${`--series-color:${e.color}`}></span><span>${this.t(qn[e.key])}</span><b>${n === null ? this.t(e.entity ? "noRecordedValue" : "unsupported") : `${this.number(n)} °C`}</b></button>`;
+			let t = e.points.at(-1), n = t ? Xn(t) : null;
+			return j`<button class=${this._hiddenSeries.has(e.key) ? "series-hidden" : ""} aria-pressed=${!this._hiddenSeries.has(e.key)} aria-label=${`${this.t("chartToggle")} ${this.t(ar[e.key])}`} @click=${() => this.toggleSeries(e.key)}><span class="legend-swatch ${e.target ? "target" : ""}" style=${`--series-color:${e.color}`}></span><span>${this.t(ar[e.key])}</span><b>${n === null ? this.t(e.entity ? "noRecordedValue" : "unsupported") : `${this.number(n)} °C`}</b></button>`;
 		})}</div><p class="panel-note">${this.t("temperatureHistoryHelp")} ${this.t("chartInspectHelp")}</p>`;
 	}
 	eventTitle(e) {
-		if (e.kind === "hms_errors" || e.kind === "print_error") return `${this.t(e.kind === "hms_errors" ? "hmsErrors" : "printError")} · ${e.state === "on" ? this.t("reportedFault") : e.state === "off" ? this.t("faultCleared") : e.state}`;
-		if (e.state === "running" && e.previous === "pause") return this.t("eventResumed");
-		if (e.state === "running" && [
+		return e.kind === "hms_errors" || e.kind === "print_error" ? `${this.t(e.kind === "hms_errors" ? "hmsErrors" : "printError")} · ${e.state === "on" ? this.t("reportedFault") : e.state === "off" ? this.t("faultCleared") : e.state}` : e.state === "running" && e.previous === "pause" ? this.t("eventResumed") : e.state === "running" && [
 			"prepare",
 			"idle",
 			"finish"
-		].includes(e.previous || "")) return this.t("eventStarted");
-		let t = {
-			running: "running",
-			printing: "running",
-			prepare: "prepare",
-			pause: "pause",
-			paused_user: "pause",
-			finish: "eventFinished",
-			failed: "failed",
-			idle: "idle",
-			offline: "offline",
-			unavailable: "unavailable",
-			unknown: "unknown"
-		};
-		return t[e.state] ? this.t(t[e.state]) : e.state;
+		].includes(e.previous || "") ? this.t("eventStarted") : e.state === "finish" ? this.t("eventFinished") : e.state === "printing" ? this.t("running") : e.state === "paused_user" ? this.t("pause") : jn(this.language, e.state);
 	}
 	events() {
-		let e = Vn(this.specs, this._records, this._start, this._end);
+		let e = $n(this.specs, this._records, this._start, this._end);
 		return e.length ? j`<ol class="printer-event-list">${e.map((e) => j`<li class=${e.kind !== "print_status" && e.state === "on" ? "fault" : ""}><span class="event-dot"></span><div><b>${this.eventTitle(e)}</b><time datetime=${new Date(e.time).toISOString()}>${this.time(e.time, !0)}</time></div></li>`)}</ol><p class="panel-note">${this.t("recentEventsHelp")} · ${e.length}</p>` : this.empty("noRecentEvents");
 	}
 	empty(e) {
@@ -2762,30 +2879,30 @@ var Hn = class {
       ${this._error ? j`<div class="history-error" role="alert"><b>${this.t("historyReadError")}</b><span>${this._error}</span><small>${this.t("historyRecorderHelp")}</small><button class="button small" ?disabled=${this._loading} @click=${() => {
 			this.now = Date.now(), this.load();
 		}}>${this.t("retry")}</button></div>` : N}
-      ${e.length ? j`<p class="panel-note">${this.t("historyMissingEntities")}: ${e.map((e) => `${e.key} (${this.t(Ze(e.entity) === "disabled" ? "disabled" : "unsupported")})`).join(", ")}</p>` : N}
+      ${e.length ? j`<p class="panel-note">${this.t("historyMissingEntities")}: ${e.map((e) => `${e.key} (${this.t(it(e.entity) === "disabled" ? "disabled" : "unsupported")})`).join(", ")}</p>` : N}
       ${this.entityIds.length ? this._records ? this.variant === "temperature" ? this.temperatures() : this.events() : this._error ? N : j`<div class="history-empty">${this.t("loading")}</div>` : this.empty("historyUnsupported")}
       ${this._error && this._records ? j`<p class="panel-note">${this.t("historyRetainedData")} ${this.time(this._end, !0)}</p>` : N}
     </section>`;
 	}
 };
-customElements.define("bambu-printer-history", Jn);
+customElements.define("bambu-printer-history", or);
 // src/domain/notifications.ts
-var Yn = "Managed by Bambu Dashboard Card: completion-notification/v1/";
-function Xn(e) {
+var sr = "Managed by Bambu Dashboard Card: completion-notification/v1/";
+function cr(e) {
 	if (!/^[a-zA-Z0-9_-]+$/.test(e)) throw Error("Invalid registered device identifier.");
 	return e;
 }
-function Zn(e) {
+function lr(e) {
 	if (!/^sensor\.[a-z0-9_]+$/.test(e)) throw Error("Invalid registered sensor entity ID.");
 	return e;
 }
-function Qn(e) {
-	return `bambu_dashboard_finish_${Xn(e)}`;
+function ur(e) {
+	return `bambu_dashboard_finish_${cr(e)}`;
 }
 function Q(e) {
 	return `${e.kind}:${e.id}`;
 }
-function $n(e, t, n) {
+function dr(e, t, n) {
 	let r = e.entities.filter((e) => e.entity_id.startsWith("notify.") && !e.disabled_by).map((r) => {
 		let i = t[r.entity_id], a = e.devices.find((e) => e.id === r.device_id);
 		return {
@@ -2803,7 +2920,7 @@ function $n(e, t, n) {
 	});
 	return r.sort((e, t) => e.label.localeCompare(t.label) || e.id.localeCompare(t.id));
 }
-function er(e, t) {
+function fr(e, t) {
 	let n = e.target;
 	if (n.kind === "entity" ? !/^notify\.[a-z0-9_]+$/.test(n.id) : n.kind !== "service" || !/^notify\.mobile_app_[a-z0-9_]+$/.test(n.id)) throw Error("Select a specific notification entity or mobile-app destination.");
 	if (e.style !== "standard" && n.kind !== "service") throw Error("Android alarm alerts require a specific mobile_app service; notify.send_message does not accept channel data.");
@@ -2833,34 +2950,35 @@ function er(e, t) {
 		data: r
 	};
 }
-var tr = {
+var pr = {
 	en: "3D print completed",
 	zh: "3D 打印已完成",
 	da: "3D-print færdigt"
 };
-function nr(e, t) {
-	return er(t, {
+function mr(e, t) {
+	return fr(t, {
 		title: t.language === "zh" ? "打印提醒测试" : t.language === "da" ? "Test af printpåmindelse" : "Print reminder test",
 		message: t.language === "zh" ? `${e.name}：这是一条测试提醒，请确认手机是否响铃。` : t.language === "da" ? `Testpåmindelse fra ${e.name}. Tjek om din telefon giver lyd.` : `Test reminder for ${e.name}. Please check whether your phone sounds.`
 	});
 }
-function rr(e, t) {
-	let n = z(e.entities, "print_status");
+function hr(e, t) {
+	if (!H(e)) throw Error("Completion automations require a Bambu printer.");
+	let n = L(e.entities, "print_status");
 	if (!n || n.entry.device_id !== e.id) throw Error("The printer has no registered print-status sensor.");
-	let r = Xn(e.id), i = z(e.entities, "subtask_name");
+	let r = cr(e.id), i = L(e.entities, "subtask_name");
 	if (i && i.entry.device_id !== e.id) throw Error("The project sensor does not belong to this printer.");
-	let a = `{{ device_attr('${r}', 'name_by_user') or device_attr('${r}', 'name') or 'Bambu Lab' }}`, o = i ? `{{ states('${Zn(i.entry.entity_id)}') }}` : "", s = er(t, {
-		title: tr[t.language],
+	let a = `{{ device_attr('${r}', 'name_by_user') or device_attr('${r}', 'name') or 'Bambu Lab' }}`, o = i ? `{{ states('${lr(i.entry.entity_id)}') }}` : "", s = fr(t, {
+		title: pr[t.language],
 		message: t.language === "zh" ? `${a} 已完成打印。${o}` : t.language === "da" ? `${a} er færdig med at printe. ${o}` : `${a} finished printing. ${o}`
 	});
 	return {
-		id: Qn(r),
+		id: ur(r),
 		alias: `Bambu Dashboard · Print complete · ${e.name}`,
-		description: `${Yn}${r}`,
+		description: `${sr}${r}`,
 		initial_state: t.enabled,
 		triggers: [{
 			trigger: "state",
-			entity_id: Zn(n.entry.entity_id),
+			entity_id: lr(n.entry.entity_id),
 			from: ["running", "pause"],
 			to: "finish"
 		}],
@@ -2872,22 +2990,22 @@ function rr(e, t) {
 function $(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function ir(e, t) {
+function gr(e, t) {
 	if (e === t) return !0;
-	if (Array.isArray(e) && Array.isArray(t)) return e.length === t.length && e.every((e, n) => ir(e, t[n]));
+	if (Array.isArray(e) && Array.isArray(t)) return e.length === t.length && e.every((e, n) => gr(e, t[n]));
 	if (!$(e) || !$(t)) return !1;
 	let n = Object.keys(e);
-	return n.length === Object.keys(t).length && n.every((n) => Object.hasOwn(t, n) && ir(e[n], t[n]));
+	return n.length === Object.keys(t).length && n.every((n) => Object.hasOwn(t, n) && gr(e[n], t[n]));
 }
-function ar(e, t) {
-	if (!$(t) || t.id !== Qn(e.id) || t.description !== `${Yn}${e.id}`) throw Error("This automation ID is owned by another configuration. It will not be overwritten.");
+function _r(e, t) {
+	if (!$(t) || t.id !== ur(e.id) || t.description !== `${sr}${e.id}`) throw Error("This automation ID is owned by another configuration. It will not be overwritten.");
 	let n = t.actions, r = Array.isArray(n) && n.length === 1 && $(n[0]) ? n[0] : void 0, i = r && $(r.target) ? r.target.entity_id : void 0, a = r?.action === "notify.send_message" && typeof i == "string" ? {
 		kind: "entity",
 		id: i
 	} : {
 		kind: "service",
 		id: String(r?.action)
-	}, o = r && $(r.data) ? r.data.title : void 0, s = r && $(r.data) ? r.data : void 0, c = s?.message === "TTS" && $(s.data) && s.data.media_stream === "alarm_stream" ? "android_tts" : s?.data === void 0 ? "standard" : "android_alarm", l = Object.keys(tr).find((e) => tr[e] === o);
+	}, o = r && $(r.data) ? r.data.title : void 0, s = r && $(r.data) ? r.data : void 0, c = s?.message === "TTS" && $(s.data) && s.data.media_stream === "alarm_stream" ? "android_tts" : s?.data === void 0 ? "standard" : "android_alarm", l = Object.keys(pr).find((e) => pr[e] === o);
 	if (typeof t.initial_state != "boolean" || !l || typeof t.alias != "string") throw Error("The managed notification automation was customized or has an unsupported version. Duplicate it before editing.");
 	let u = {
 		enabled: t.initial_state,
@@ -2895,8 +3013,8 @@ function ar(e, t) {
 		language: l,
 		style: c
 	};
-	if (!ir(t, {
-		...rr(e, u),
+	if (!gr(t, {
+		...hr(e, u),
 		alias: t.alias
 	})) throw Error("The managed notification automation was customized or its sensor IDs changed. Review it in HA before saving.");
 	return {
@@ -2904,12 +3022,12 @@ function ar(e, t) {
 		settings: u
 	};
 }
-function or(e, t) {
-	let n = Qn(t);
+function vr(e, t) {
+	let n = ur(t);
 	return Object.values(e).find((e) => e.entity_id.startsWith("automation.") && e.attributes.id === n);
 }
 // src/ha/notifications.ts
-var sr = class {
+var yr = class {
 	constructor(e) {
 		this.hass = e;
 	}
@@ -2920,15 +3038,15 @@ var sr = class {
 	}
 	async load(e) {
 		let t = await this.request(e.id, "GET");
-		return t === null ? null : ar(e, t);
+		return t === null ? null : _r(e, t);
 	}
 	async save(e, t, n) {
 		let r = await this.load(e);
-		if (!ir(r?.config ?? null, n)) throw Error("Notification settings changed in HA. Refresh before saving again.");
-		let i = rr(e, t), a = await this.request(e.id, "POST", i);
+		if (!gr(r?.config ?? null, n)) throw Error("Notification settings changed in HA. Refresh before saving again.");
+		let i = hr(e, t), a = await this.request(e.id, "POST", i);
 		if (!$(a) || a.result !== "ok") throw Error("HA did not confirm saving the notification automation.");
-		let o = or(this.hass.states, e.id);
-		return ir(r?.config, i) && o && o.state !== (t.enabled ? "on" : "off") && await this.hass.callService("automation", t.enabled ? "turn_on" : "turn_off", { entity_id: o.entity_id }), {
+		let o = vr(this.hass.states, e.id);
+		return gr(r?.config, i) && o && o.state !== (t.enabled ? "on" : "off") && await this.hass.callService("automation", t.enabled ? "turn_on" : "turn_off", { entity_id: o.entity_id }), {
 			config: i,
 			settings: t
 		};
@@ -2942,14 +3060,14 @@ var sr = class {
 		return t.config;
 	}
 	async test(e, t) {
-		let n = nr(e, t);
+		let n = mr(e, t);
 		await this.hass.callService("notify", n.action.slice(7), {
 			...n.data,
 			...n.target ? { entity_id: n.target.entity_id } : {}
 		});
 	}
 	async request(e, t, n) {
-		let r = await this.hass.fetchWithAuth(`/api/config/automation/config/${encodeURIComponent(Qn(e))}`, t === "GET" ? void 0 : {
+		let r = await this.hass.fetchWithAuth(`/api/config/automation/config/${encodeURIComponent(ur(e))}`, t === "GET" ? void 0 : {
 			method: t,
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify(n)
@@ -2957,7 +3075,7 @@ var sr = class {
 		try {
 			i = await r.json();
 		} catch (e) {
-			throw Error(`Notification configuration: HTTP ${r.status}; invalid JSON response. ${R(e).message}`);
+			throw Error(`Notification configuration: HTTP ${r.status}; invalid JSON response. ${I(e).message}`);
 		}
 		if (t === "GET" && r.status === 404 && $(i) && i.message === "Resource not found") return null;
 		if (!r.ok) {
@@ -2966,7 +3084,7 @@ var sr = class {
 		}
 		return i;
 	}
-}, cr = class extends I {
+}, br = class extends F {
 	constructor(...e) {
 		super(...e), this.language = "en", this.compact = !1, this._services = {}, this._enabled = !1, this._recipient = "", this._style = "android_alarm", this._loading = !1, this._saving = !1, this._error = "", this._runtimeError = "", this._dirty = !1, this.generation = 0, this.runtimeSequence = 0;
 	}
@@ -3044,16 +3162,16 @@ var sr = class {
 			};
 			let e = ++this.generation;
 			this._saved = void 0, this._saving = !1, this._enabled = !1, this._recipient = "", this._style = "android_alarm", this._dirty = !1, this._test = void 0, this._runtimeConfig = void 0, this._runtimeError = "", this.runtimeId = void 0, n?.is_admin !== !1 && this.initialize(e);
-		} else e.has("hass") && this._saved && or(this.hass.states, this.printer.id)?.entity_id !== this.runtimeId && this.verifyRuntime(this.generation);
+		} else e.has("hass") && this._saved && vr(this.hass.states, this.printer.id)?.entity_id !== this.runtimeId && this.verifyRuntime(this.generation);
 	}
 	updated() {
-		vn(this.renderRoot);
+		On(this.renderRoot);
 	}
 	t(e) {
 		return X(this.language, e);
 	}
 	get targets() {
-		return this.hass && this.registry ? $n(this.registry, this.hass.states, this._services).filter((e) => this._style === "standard" || e.kind === "service") : [];
+		return this.hass && this.registry ? dr(this.registry, this.hass.states, this._services).filter((e) => this._style === "standard" || e.kind === "service") : [];
 	}
 	async initialize(e) {
 		this._loading = !0, this._error = "", this._test = void 0;
@@ -3068,7 +3186,7 @@ var sr = class {
 			}
 			this.unsubscribe = n, await this.load(e);
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
@@ -3077,23 +3195,23 @@ var sr = class {
 		let t = this.hass, n = this.printer;
 		this._loading = !0, this._error = "", this._test = void 0;
 		try {
-			let r = new sr(t), [i, a] = await Promise.all([r.load(n), r.services()]);
+			let r = new yr(t), [i, a] = await Promise.all([r.load(n), r.services()]);
 			if (e !== this.generation) return;
 			this._saved = i, this._services = a, this._enabled = i?.settings.enabled ?? !1, this._recipient = i ? Q(i.settings.target) : "", this._style = i?.settings.style ?? "android_alarm", this._dirty = !1, await this.verifyRuntime(e);
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
 	}
 	async verifyRuntime(e) {
 		if (e !== this.generation) return;
-		let t = ++this.runtimeSequence, n = this.hass && this.printer ? or(this.hass.states, this.printer.id) : void 0;
+		let t = ++this.runtimeSequence, n = this.hass && this.printer ? vr(this.hass.states, this.printer.id) : void 0;
 		if (this.runtimeId = n?.entity_id, this._runtimeConfig = void 0, this._runtimeError = "", n && this._saved) try {
-			let r = await new sr(this.hass).loadedConfig(n.entity_id);
+			let r = await new yr(this.hass).loadedConfig(n.entity_id);
 			e === this.generation && t === this.runtimeSequence && (this._runtimeConfig = r);
 		} catch (n) {
-			e === this.generation && t === this.runtimeSequence && (this._runtimeError = R(n).message);
+			e === this.generation && t === this.runtimeSequence && (this._runtimeError = I(n).message);
 		}
 	}
 	async save() {
@@ -3111,11 +3229,11 @@ var sr = class {
 				} : this._saved.settings.target,
 				language: this.language,
 				style: this._style
-			}, a = await new sr(n).save(t, i, this._saved?.config ?? null);
+			}, a = await new yr(n).save(t, i, this._saved?.config ?? null);
 			if (e !== this.generation) return;
 			this._saved = a, this._dirty = !1, this._runtimeConfig = void 0, await this.verifyRuntime(e);
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._saving = !1);
 		}
@@ -3129,7 +3247,7 @@ var sr = class {
 		};
 		try {
 			if (!r?.available) throw Error(this.t("notifyTargetUnavailable"));
-			await new sr(n).test(t, {
+			await new yr(n).test(t, {
 				target: {
 					kind: r.kind,
 					id: r.id
@@ -3144,20 +3262,20 @@ var sr = class {
 			e === this.generation && (this._test = {
 				phase: "error",
 				recipient: i,
-				error: R(t).message
+				error: I(t).message
 			});
 		}
 	}
 	runtimeStatus() {
 		if (this._saved === void 0) return "notifyNotLoaded";
 		if (this._saved === null) return "notifyNotConfigured";
-		if (!ir(this._runtimeConfig, this._saved.config)) return "notifyPending";
-		let e = or(this.hass.states, this.printer.id);
+		if (!gr(this._runtimeConfig, this._saved.config)) return "notifyPending";
+		let e = vr(this.hass.states, this.printer.id);
 		return !e || !["on", "off"].includes(e.state) ? "notifyRuntimeUnavailable" : e.state === "on" === this._saved.settings.enabled ? this._saved.settings.enabled ? "notifyActive" : "notifyInactive" : "notifyStateMismatch";
 	}
 	render() {
 		if (!this.hass || !this.printer || !this.registry) return N;
-		let e = this.hass.user?.is_admin !== !1, t = this._loading || this._saving || this._test?.phase === "sending", n = this.targets.find((e) => Q(e) === this._recipient), r = or(this.hass.states, this.printer.id), i = this.runtimeStatus();
+		let e = this.hass.user?.is_admin !== !1, t = this._loading || this._saving || this._test?.phase === "sending", n = this.targets.find((e) => Q(e) === this._recipient), r = vr(this.hass.states, this.printer.id), i = this.runtimeStatus();
 		return j`<section aria-label=${this.t("completionNotifications")}>
       <header><h2>${this.t("completionNotifications")}</h2><button ?disabled=${t || !e} @click=${() => void (this.unsubscribe ? this.load() : this.initialize(this.generation))}>${this.t("refresh")}</button></header>
       <div class="body">
@@ -3198,11 +3316,11 @@ var sr = class {
       </div></section>`;
 	}
 };
-customElements.define("bambu-completion-notifications", cr);
+customElements.define("bambu-completion-notifications", br);
 // node_modules/lit-html/directives/style-map.js
-var lr = "important", ur = " !" + lr, dr = Ne(class extends Pe {
+var xr = "important", Sr = " !" + xr, Cr = Pe(class extends Fe {
 	constructor(e) {
-		if (super(e), e.type !== Me.ATTRIBUTE || e.name !== "style" || e.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
+		if (super(e), e.type !== Ne.ATTRIBUTE || e.name !== "style" || e.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
 	}
 	render(e) {
 		return Object.keys(e).reduce((t, n) => {
@@ -3218,46 +3336,46 @@ var lr = "important", ur = " !" + lr, dr = Ne(class extends Pe {
 			let r = t[e];
 			if (r != null) {
 				this.ft.add(e);
-				let t = typeof r == "string" && r.endsWith(ur);
-				e.includes("-") || t ? n.setProperty(e, t ? r.slice(0, -11) : r, t ? lr : "") : n[e] = r;
+				let t = typeof r == "string" && r.endsWith(Sr);
+				e.includes("-") || t ? n.setProperty(e, t ? r.slice(0, -11) : r, t ? xr : "") : n[e] = r;
 			}
 		}
 		return M;
 	}
 });
 // src/domain/layout.ts
-function fr() {
+function wr() {
 	return {
 		version: 2,
 		order: [],
 		cards: {}
 	};
 }
-function pr(e, t) {
+function Tr(e, t) {
 	return Object.hasOwn(e.cards, t) ? e.cards[t] : {
 		hidden: !1,
 		collapsed: !1,
 		width: "normal"
 	};
 }
-function mr(e, t, n) {
+function Er(e, t, n) {
 	return {
 		...e,
 		cards: {
 			...e.cards,
 			[t]: {
-				...pr(e, t),
+				...Tr(e, t),
 				...n
 			}
 		}
 	};
 }
-function hr(e) {
-	if (e === null) return fr();
+function Dr(e) {
+	if (e === null) return wr();
 	if (typeof e != "object" || !e || !("version" in e) || ![1, 2].includes(e.version) || !("order" in e) || !Array.isArray(e.order)) throw Error("HA returned an unsupported detail layout preference.");
 	if (!e.order.every((e) => typeof e == "string" && e.length > 0) || new Set(e.order).size !== e.order.length) throw Error("Detail layout card IDs must be unique nonempty strings.");
 	if (e.version === 1) return {
-		...fr(),
+		...wr(),
 		order: [...e.order]
 	};
 	if (!("cards" in e) || typeof e.cards != "object" || e.cards === null || Array.isArray(e.cards)) throw Error("Invalid detail card presentation settings.");
@@ -3275,12 +3393,12 @@ function hr(e) {
 		cards: t
 	};
 }
-function gr(e, t) {
+function Or(e, t) {
 	let n = new Set(e), r = new Set(t);
 	return [...t.filter((e) => n.has(e)), ...e.filter((e) => !r.has(e))];
 }
-function _r(e, t, n) {
-	let r = gr(e, t);
+function kr(e, t, n) {
+	let r = Or(e, t);
 	if (!r.includes(n.source) || !r.includes(n.target)) throw Error("The layout cards changed. Choose a current card to move.");
 	if (n.source === n.target) return [...t];
 	let i = r.filter((e) => e !== n.source);
@@ -3289,21 +3407,21 @@ function _r(e, t, n) {
 	return [...t.map((t) => e.includes(t) ? i[a++] : t), ...i.slice(a)];
 }
 // src/ha/layout.ts
-var vr = class {
+var Ar = class {
 	constructor(e) {
 		this.hass = e;
 	}
 	async load(e) {
-		return hr(await An(this.hass, this.key(e)));
+		return Dr(await Hn(this.hass, this.key(e)));
 	}
 	async save(e, t) {
-		let n = hr(t);
-		await jn(this.hass, this.key(e), n);
+		let n = Dr(t);
+		await Un(this.hass, this.key(e), n);
 	}
 	key(e) {
 		return `bambu_dashboard.detail_layout.v1.${e}`;
 	}
-}, yr = class {
+}, jr = class {
 	constructor(e, t) {
 		this.host = e, this.callbacks = t, this.enabled = !1, this.animations = /* @__PURE__ */ new Map(), this.start = (e) => {
 			if (!this.enabled || e.button !== 0 || e.isPrimary === !1 || !(e.target instanceof Element)) return;
@@ -3413,7 +3531,7 @@ var vr = class {
 			target: n.dataset.layoutId,
 			after: r
 		};
-		if (_r(i, i, a).every((e, t) => e === i[t])) return;
+		if (kr(i, i, a).every((e, t) => e === i[t])) return;
 		let o = this.positions();
 		e.lastMove = a, this.callbacks.move(a), this.animateFrom(o);
 	}
@@ -3459,7 +3577,7 @@ var vr = class {
 		}
 		return document.scrollingElement || document.documentElement;
 	}
-}, br = class extends HTMLElement {
+}, Mr = class extends HTMLElement {
 	constructor(...e) {
 		super(...e), this.items = /* @__PURE__ */ new Set(), this._editing = !1;
 	}
@@ -3475,7 +3593,7 @@ var vr = class {
 			bubbles: !0,
 			composed: !0
 		}));
-		this.reorder = new yr(this, {
+		this.reorder = new jr(this, {
 			start: () => e("layout-drag-start"),
 			move: (t) => e("layout-move", t),
 			end: (t) => e(t ? "layout-drag-cancel" : "layout-drag-end")
@@ -3502,11 +3620,11 @@ var vr = class {
 		}));
 	}
 };
-customElements.define("bambu-detail-masonry", br);
+customElements.define("bambu-detail-masonry", Mr);
 // src/ui/detail-layout.ts
-var xr = class extends I {
+var Nr = class extends F {
 	constructor(...e) {
-		super(...e), this.printerId = "", this.language = "en", this.cards = [], this._draft = fr(), this._editing = !1, this._loading = !1, this._saving = !1, this._error = "", this._notice = "", this.generation = 0, this._dragging = !1, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set();
+		super(...e), this.printerId = "", this.language = "en", this.cards = [], this._draft = wr(), this._editing = !1, this._loading = !1, this._saving = !1, this._error = "", this._notice = "", this.generation = 0, this._dragging = !1, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set();
 	}
 	static {
 		this.properties = {
@@ -3539,10 +3657,10 @@ var xr = class extends I {
 		this.isConnected && this.hass && this.printerId && (this.context?.connection !== this.hass.connection || this.context.printerId !== this.printerId) && (this.context = {
 			connection: this.hass.connection,
 			printerId: this.printerId
-		}, this._saved = void 0, this._draft = fr(), this._editing = !1, this._saving = !1, this._notice = "", this.gesture = void 0, this._dragging = !1, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set(), this.load(++this.generation));
+		}, this._saved = void 0, this._draft = wr(), this._editing = !1, this._saving = !1, this._notice = "", this.gesture = void 0, this._dragging = !1, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set(), this.load(++this.generation));
 	}
 	updated() {
-		vn(this);
+		On(this);
 	}
 	t(e) {
 		return X(this.language, e);
@@ -3554,10 +3672,10 @@ var xr = class extends I {
 		this._loading = !0, this._error = "";
 		let t = this.hass, n = this.printerId;
 		try {
-			let r = await new vr(t).load(n);
+			let r = await new Ar(t).load(n);
 			e === this.generation && (this._saved = r);
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
@@ -3584,14 +3702,14 @@ var xr = class extends I {
 		if (this._editing && !this._saving) try {
 			this._draft = {
 				...this._draft,
-				order: _r(this.ids, this._draft.order, e)
+				order: kr(this.ids, this._draft.order, e)
 			}, this._error = "", this._notice = this.t("layoutUnsaved");
 		} catch (e) {
-			this._error = R(e).message;
+			this._error = I(e).message;
 		}
 	}
 	step(e, t) {
-		let n = gr(this.ids, this._draft.order), r = n[n.indexOf(e) + t];
+		let n = Or(this.ids, this._draft.order), r = n[n.indexOf(e) + t];
 		r !== void 0 && this.move({
 			source: e,
 			target: r,
@@ -3603,16 +3721,16 @@ var xr = class extends I {
 		let e = this.generation, t = this._draft;
 		this._saving = !0, this._error = "";
 		try {
-			if (await new vr(this.hass).save(this.printerId, t), e !== this.generation) return;
+			if (await new Ar(this.hass).save(this.printerId, t), e !== this.generation) return;
 			this._saved = t, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set(), this._editing = !1, this._notice = this.t("layoutSaved");
 		} catch (t) {
-			e === this.generation && (this._error = R(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._saving = !1);
 		}
 	}
 	presentation(e, t) {
-		!this._editing || this._saving || this._dragging || (this._draft = mr(this._draft, e, t), this._notice = this.t("layoutUnsaved"));
+		!this._editing || this._saving || this._dragging || (this._draft = Er(this._draft, e, t), this._notice = this.t("layoutUnsaved"));
 	}
 	async revealCard(e) {
 		if (!this.cards.some((t) => t.id === e)) throw Error("The requested detail card is unavailable.");
@@ -3629,18 +3747,18 @@ var xr = class extends I {
 		t.has(e) ? t.delete(e) : t.add(e), this._expanded = t;
 	}
 	render() {
-		let e = this._editing ? this._draft : this._saved || fr(), t = gr(this.ids, e.order), n = new Map(t.map((e, t) => [e, t])), r = this._editing && !this._saving, i = this._saving || this._dragging, a = this.cards.filter((t) => this._editing || !pr(e, t.id).hidden || this._revealed.has(t.id));
+		let e = this._editing ? this._draft : this._saved || wr(), t = Or(this.ids, e.order), n = new Map(t.map((e, t) => [e, t])), r = this._editing && !this._saving, i = this._saving || this._dragging, a = this.cards.filter((t) => this._editing || !Tr(e, t.id).hidden || this._revealed.has(t.id));
 		return j`<div class="layout-toolbar"><div class="layout-caption"><span>${this.t(this._editing ? "layoutEditing" : "detailLayout")}</span><small role="status">${this._loading ? this.t("loading") : this._notice || this.t("layoutAccount")}</small></div><div class="layout-actions">
       ${this._editing ? j`<button class="button small" ?disabled=${i} @click=${() => {
-			this._draft = fr(), this._notice = this.t("layoutUnsaved");
+			this._draft = wr(), this._notice = this.t("layoutUnsaved");
 		}}>${this.t("layoutReset")}</button><button class="button small" ?disabled=${this._saving} @click=${() => this.cancel()}>${this.t("cancel")}</button><button class="button primary small" ?disabled=${i} @click=${() => void this.save()}>${this.t(this._saving ? "saving" : "layoutSave")}</button>` : j`<button class="button small" ?disabled=${this._loading || this._saved === void 0} @click=${() => this.edit()}>${Z("move")}${this.t("layoutEdit")}</button>`}
     </div></div>
     ${this._editing ? j`<p class="layout-help">${this.t("layoutDragHelp")}</p>` : N}
     ${this._error ? j`<div class="banner error" role="alert"><div class="copy">${this.t("layoutError")}: ${this._error}</div>${this._saved === void 0 ? j`<button class="button small" ?disabled=${this._loading} @click=${() => void this.load()}>${this.t("retry")}</button>` : N}</div>` : N}
     <bambu-detail-masonry class="detail-grid ${this._editing ? "layout-editing" : ""}" .editing=${r} @layout-drag-start=${() => this.startGesture()} @layout-drag-end=${() => this.endGesture(!1)} @layout-drag-cancel=${() => this.endGesture(!0)} @layout-move=${(e) => this.move(e.detail)}>
-      ${We(a, (e) => e.id, (r) => {
-			let a = pr(e, r.id), o = !this._editing && this._revealed.has(r.id), s = a.collapsed && (this._editing || !this._expanded.has(r.id)) && !o, c = this._editing && a.hidden;
-			return j`<div class="layout-item ${a.width === "wide" ? "layout-wide" : ""} ${o ? "layout-revealed" : ""}" tabindex="-1" data-layout-id=${r.id} data-layout-label=${r.label} style=${dr({ order: n.get(r.id) })}>
+      ${Ke(a, (e) => e.id, (r) => {
+			let a = Tr(e, r.id), o = !this._editing && this._revealed.has(r.id), s = a.collapsed && (this._editing || !this._expanded.has(r.id)) && !o, c = this._editing && a.hidden;
+			return j`<div class="layout-item ${a.width === "wide" ? "layout-wide" : ""} ${o ? "layout-revealed" : ""}" tabindex="-1" data-layout-id=${r.id} data-layout-label=${r.label} style=${Cr({ order: n.get(r.id) })}>
         <div class="layout-card">
         ${this._editing ? j`<div class="layout-handlebar"><button class="layout-grip" data-layout-handle aria-label=${`${this.t("layoutDrag")} ${r.label}`} ?disabled=${this._saving}>${Z("grip")}<span>${r.label}</span></button><button class="layout-step" aria-label=${`${this.t("layoutEarlier")} ${r.label}`} ?disabled=${i || n.get(r.id) === 0} @click=${() => this.step(r.id, -1)}>↑</button><button class="layout-step" aria-label=${`${this.t("layoutLater")} ${r.label}`} ?disabled=${i || n.get(r.id) === t.length - 1} @click=${() => this.step(r.id, 1)}>↓</button></div><div class="layout-options"><label><input type="checkbox" aria-label=${`${this.t("layoutVisible")} ${r.label}`} .checked=${!a.hidden} ?disabled=${i} @change=${(e) => this.presentation(r.id, { hidden: !e.target.checked })}>${this.t("layoutVisible")}</label><label><input type="checkbox" aria-label=${`${this.t("layoutCollapsed")} ${r.label}`} .checked=${a.collapsed} ?disabled=${i} @change=${(e) => this.presentation(r.id, { collapsed: e.target.checked })}>${this.t("layoutCollapsed")}</label><select aria-label=${`${this.t("layoutWidth")} ${r.label}`} data-value=${a.width} ?disabled=${i} @change=${(e) => this.presentation(r.id, { width: e.target.value })}><option value="normal">${this.t("layoutNormal")}</option><option value="wide">${this.t("layoutWide")}</option></select></div>` : N}
         ${!this._editing && a.collapsed && !o ? j`<button class="layout-fold-toggle" aria-expanded=${!s} @click=${() => this.toggleExpanded(r.id)}><b>${r.label}</b><span>${this.t(s ? "layoutExpand" : "layoutCollapse")} ${s ? "▾" : "▴"}</span></button>` : N}
@@ -3651,9 +3769,9 @@ var xr = class extends I {
     </bambu-detail-masonry>${a.length ? N : j`<p class="layout-summary">${this.t("layoutAllHidden")}</p>`}`;
 	}
 };
-customElements.define("bambu-detail-layout", xr);
+customElements.define("bambu-detail-layout", Nr);
 // src/editor.ts
-var Sr = class extends I {
+var Pr = class extends F {
 	constructor(...e) {
 		super(...e), this._config = {
 			type: "custom:bambu-dashboard-card",
@@ -3679,7 +3797,7 @@ var Sr = class extends I {
 		this._config = { ...e };
 	}
 	updated(e) {
-		vn(this.renderRoot), e.has("hass") && this.hass && this.connection !== this.hass.connection && (this.unsubscribe?.(), this.connection = this.hass.connection, this.unsubscribe = Je(this.hass).subscribe((e) => {
+		On(this.renderRoot), e.has("hass") && this.hass && this.connection !== this.hass.connection && (this.unsubscribe?.(), this.connection = this.hass.connection, this.unsubscribe = Xe(this.hass).subscribe((e) => {
 			this._catalog = e;
 		}));
 	}
@@ -3702,10 +3820,10 @@ var Sr = class extends I {
 		r < 0 || i < 0 || i >= n.length || ([n[r], n[i]] = [n[i], n[r]], this.change({ devices: n }));
 	}
 	render() {
-		let e = gn(this.hass?.language), t = (t) => X(e, t), n = this._config.devices || [], r = this._catalog.snapshot && this.hass ? rt(this._catalog.snapshot, this.hass, {
+		let e = En(this.hass?.language), t = (t) => X(e, t), n = this._config.devices || [], r = this._catalog.snapshot && this.hass ? dt(this._catalog.snapshot, this.hass, {
 			...this._config,
 			discovery: "auto"
-		}) : [], i = this._catalog.snapshot && this.hass ? rt(this._catalog.snapshot, this.hass, this._config) : [], a = this._config.default_device || "auto", o = a !== "auto" && a !== "overview" && !i.some((e) => e.id === a);
+		}) : [], i = this._catalog.snapshot && this.hass ? dt(this._catalog.snapshot, this.hass, this._config) : [], a = this._config.default_device || "auto", o = a !== "auto" && a !== "overview" && !i.some((e) => e.id === a);
 		return j`<label>${t("title")}<input type="text" .value=${this._config.title || ""} @input=${(e) => this.change({ title: e.target.value })}/></label>
       <label>${t("language")}<select data-value=${this._config.language || "auto"} @change=${(e) => this.change({ language: e.target.value })}><option value="auto">${t("automatic")}</option><option value="en">English</option><option value="zh">简体中文</option><option value="da">Dansk</option></select></label>
       <label class="check"><input type="checkbox" .checked=${this._config.discovery === "selected"} @change=${(e) => this.change({
@@ -3717,9 +3835,14 @@ var Sr = class extends I {
       ${this._catalog.error ? j`<p class="error">${this._catalog.error.message}</p>` : N}`;
 	}
 };
-customElements.define("bambu-dashboard-card-editor", Sr);
+customElements.define("bambu-dashboard-card-editor", Pr);
 // src/card.ts
-var Cr = 6e4, wr = class extends I {
+var Fr = {
+	overview: "grid",
+	ams: "spool",
+	files: "folder",
+	parameters: "tune"
+}, Ir = 6e4, Lr = class extends F {
 	constructor(...e) {
 		super(...e), this._config = {
 			type: "custom:bambu-dashboard-card",
@@ -3746,7 +3869,7 @@ var Cr = 6e4, wr = class extends I {
 		};
 	}
 	static {
-		this.styles = a(Sn);
+		this.styles = a(Pn);
 	}
 	set hass(e) {
 		let t = this._hass;
@@ -3782,34 +3905,42 @@ var Cr = 6e4, wr = class extends I {
 	connectedCallback() {
 		super.connectedCallback(), this.attachCatalog(), this._now = Date.now(), this.clock = setInterval(() => {
 			this._now = Date.now();
-		}, Cr);
+		}, Ir);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this.unsubscribe?.(), this.unsubscribe = void 0, this.connection = void 0, clearInterval(this.clock), this.clock = void 0, this.downloadUrl && URL.revokeObjectURL(this.downloadUrl);
 	}
 	attachCatalog() {
-		this._hass && this.connection !== this._hass.connection && (this.unsubscribe?.(), this.connection = this._hass.connection, this.unsubscribe = Je(this._hass).subscribe((e) => {
+		this._hass && this.connection !== this._hass.connection && (this.unsubscribe?.(), this.connection = this._hass.connection, this.unsubscribe = Xe(this._hass).subscribe((e) => {
 			this._catalogState = e;
 		}));
 	}
 	get language() {
-		return this._config.language && this._config.language !== "auto" ? this._config.language : gn(this._hass?.language);
+		return this._config.language && this._config.language !== "auto" ? this._config.language : En(this._hass?.language);
 	}
 	t(e) {
 		return X(this.language, e);
 	}
 	get printers() {
-		return this._catalogState.snapshot && this._hass ? rt(this._catalogState.snapshot, this._hass, this._config) : [];
+		return this._catalogState.snapshot && this._hass ? dt(this._catalogState.snapshot, this._hass, this._config) : [];
 	}
 	get currentPrinters() {
 		return this.printers.filter((e) => !this._selected || e.id === this._selected);
 	}
+	availableTabs(e) {
+		return e.some((e) => (!this._selected || e.id === this._selected) && H(e)) ? [
+			"overview",
+			"ams",
+			"files",
+			"parameters"
+		] : ["overview", "parameters"];
+	}
 	get client() {
 		if (!this._hass) throw Error("Home Assistant is not connected.");
-		return new $t(this._hass);
+		return new ln(this._hass);
 	}
 	target(e) {
-		let t = (this._catalogState.snapshot && this._hass ? rt(this._catalogState.snapshot, this._hass, {
+		let t = (this._catalogState.snapshot && this._hass ? dt(this._catalogState.snapshot, this._hass, {
 			type: this._config.type,
 			discovery: "auto"
 		}) : []).find((t) => t.id === e);
@@ -3821,34 +3952,35 @@ var Cr = 6e4, wr = class extends I {
 		return !t || t === "auto" ? e.length === 1 ? e[0].id : null : t === "overview" ? null : e.some((e) => e.id === t) ? t : null;
 	}
 	willUpdate(e) {
-		if (!e.has("hass") && !e.has("_catalogState") && !e.has("_config")) return;
-		let t = this.printers, n = this._catalogState.snapshot && this._hass ? rt(this._catalogState.snapshot, this._hass, {
+		if (!e.has("_selected") && !e.has("hass") && !e.has("_catalogState") && !e.has("_config")) return;
+		let t = this.printers, n = this._catalogState.snapshot && this._hass ? dt(this._catalogState.snapshot, this._hass, {
 			type: this._config.type,
 			discovery: "auto"
 		}) : [];
-		this._selected && !t.some((e) => e.id === this._selected) && this._catalogState.snapshot && (this._selected = null), !this._initialSelectionApplied && this._catalogState.snapshot && this._hass && (this._initialSelectionApplied = !0, this._selected = this.resolveInitialSelection(t));
+		this._selected && !t.some((e) => e.id === this._selected) && this._catalogState.snapshot && (this._selected = null), !this._initialSelectionApplied && this._catalogState.snapshot && this._hass && (this._initialSelectionApplied = !0, this._selected = this.resolveInitialSelection(t)), this.availableTabs(t).includes(this._tab) || (this._tab = "overview");
 		for (let [e, t] of this._pending) {
 			let r = n.find((t) => t.id === e);
 			!r && this._catalogState.snapshot && !this._catalogState.loading && !this._catalogState.error ? (this.clearPending(e), this._error = `${t.name}: target device was removed; the command outcome is unknown.`) : r && t.phase === "submitted" && t.confirmed?.(r) && (this._pending = new Map(this._pending), this._pending.delete(e), this._notice = `${r.name} · ${this.t("confirmed")}`);
 		}
 	}
 	updated() {
-		vn(this.renderRoot);
+		On(this.renderRoot);
 	}
 	value(e) {
-		return yn(this.language, e);
+		return kn(this.language, e);
 	}
 	sensor(e, t) {
-		return this.value(z(e.entities, t));
+		return this.value(rt(e, t, "sensor", !0));
 	}
 	remaining(e) {
-		let t = z(e.entities, "remaining_time"), n = tn(e);
+		let t = rt(e, "remaining_time", "sensor", !0), n = dn(e);
+		if (fn(e, n)) return this.t("estimatePending");
 		if (n === null) return this.value(t);
 		let r = Math.round(n / 6e4), i = Math.floor(r / 60), a = r % 60;
 		return [i ? `${i} ${this.t("hourUnit")}` : "", a || !i ? `${a} ${this.t("minuteUnit")}` : ""].filter(Boolean).join(" ");
 	}
 	completionEstimate(e) {
-		let t = nn(e, this._now), n = t === null ? null : new Intl.DateTimeFormat(this.language, {
+		let t = pn(e, this._now), n = t === null ? null : new Intl.DateTimeFormat(this.language, {
 			month: "2-digit",
 			day: "2-digit",
 			hour: "2-digit",
@@ -3859,18 +3991,10 @@ var Cr = 6e4, wr = class extends I {
 		return j`<div class="completion-estimate"><span>${this.t("estimatedFinish")}</span>${t === null ? j`<small>${e.status === "pause" ? this.t("estimatePaused") : "—"}</small>` : j`<time datetime=${new Date(t).toISOString()}>${n}</time>`}</div>`;
 	}
 	status(e) {
-		let t = {
-			idle: "idle",
-			running: "running",
-			pause: "pause",
-			prepare: "prepare",
-			finish: "finish",
-			failed: "failed",
-			offline: "offline",
-			unavailable: "unavailable",
-			unknown: "unknown"
-		};
-		return t[e.status] ? this.t(t[e.status]) : e.status;
+		return jn(this.language, e.status);
+	}
+	taskLabel(e) {
+		return e.task ? e.task : this.t(!H(e) && e.status !== "idle" ? "fileUnknown" : "noTask");
 	}
 	statusBadge(e) {
 		return j`<span class="status ${e.status}"><span class="dot ${e.status}"></span>${this.status(e)}</span>`;
@@ -3906,7 +4030,7 @@ var Cr = 6e4, wr = class extends I {
 					confirmed: r
 				});
 			} catch (n) {
-				this.clearPending(e), this._error = `${t}: ${R(n).message}`;
+				this.clearPending(e), this._error = `${t}: ${I(n).message}`;
 			}
 		}
 	}
@@ -3924,7 +4048,7 @@ var Cr = 6e4, wr = class extends I {
 		try {
 			this._files = await this.client.files();
 		} catch (e) {
-			this._filesError = R(e).message;
+			this._filesError = I(e).message;
 		} finally {
 			this._filesLoading = !1;
 		}
@@ -3936,7 +4060,7 @@ var Cr = 6e4, wr = class extends I {
 			let n = document.createElement("a");
 			n.href = this.downloadUrl, n.download = e.filename, n.click();
 		} catch (e) {
-			this._error = R(e).message;
+			this._error = I(e).message;
 		}
 	}
 	async openStart(e, t) {
@@ -3959,7 +4083,7 @@ var Cr = 6e4, wr = class extends I {
 				amsMapping: ""
 			}
 		}, t) try {
-			let e = Jt(await this.client.fileBytes(t.path));
+			let e = rn(await this.client.fileBytes(t.path));
 			if (n !== this.dialogGeneration || this._dialog?.kind !== "start") return;
 			this._dialog = {
 				...this._dialog,
@@ -3974,7 +4098,7 @@ var Cr = 6e4, wr = class extends I {
 			n === this.dialogGeneration && this._dialog?.kind === "start" && (this._dialog = {
 				...this._dialog,
 				loading: !1,
-				error: R(e).message
+				error: I(e).message
 			});
 		}
 	}
@@ -3996,16 +4120,16 @@ var Cr = 6e4, wr = class extends I {
 		if (e?.kind !== "start") return;
 		let t = e.printerId, n = this.target(t);
 		try {
-			if (Zt(e.options, e.metadata?.plates), e.file) {
+			if (sn(e.options, e.metadata?.plates), e.file) {
 				if (!e.metadata) throw Error("Project metadata has not been verified.");
-				let t = Xt(e.metadata, n.model, Qe(z(n.entities, "nozzle_diameter")));
+				let t = on(e.metadata, n.model, B(L(n.entities, "nozzle_diameter")));
 				if (t.length) throw Error(t.join(" "));
 			} else if (!e.acknowledged) throw Error(this.t("manualConfirm"));
 			if (e.options.useAms && !n.ams.some((e) => !e.external)) throw Error("No AMS is registered for this printer.");
 		} catch (t) {
 			this._dialog = {
 				...e,
-				error: R(t).message
+				error: I(t).message
 			};
 			return;
 		}
@@ -4017,13 +4141,13 @@ var Cr = 6e4, wr = class extends I {
 		}, (e) => ["prepare", "running"].includes(e.status));
 	}
 	render() {
-		let e = this.printers, t = e.find((e) => e.id === this._selected), n = pn(e);
+		let e = this.printers, t = e.find((e) => e.id === this._selected), n = Cn(e), r = [...new Set((t ? [t] : e).map((e) => H(e) ? "ha-bambulab" : "Creality"))];
 		return j`<div class="shell">
       <header class="topbar"><div class="brand"><span class="brand-mark">${Z("printer")}</span><div><div class="brand-title">${this._config.title || "Bambu Dashboard"}</div><div class="brand-subtitle">HOME ASSISTANT · PRINT WORKSPACE</div></div></div>
-      <div class="top-actions"><span class="connection"><span class="dot ${this._catalogState.error ? "failed" : "ready"}"></span>ha-bambulab</span><button class="icon-button" aria-label=${this.t("refresh")} @click=${() => this._hass && void Je(this._hass).refresh()}>${Z("refresh")}</button></div></header>
+      <div class="top-actions"><span class="connection"><span class="dot ${this._catalogState.error ? "failed" : "ready"}"></span>${r.join(" · ") || "Home Assistant"}</span><button class="icon-button" aria-label=${this.t("refresh")} @click=${() => this._hass && void Xe(this._hass).refresh()}>${Z("refresh")}</button></div></header>
       <div class="workspace">${this.renderSidebar(e)}<main class="main">
         <div class="mobile-picker"><select aria-label=${this.t("printers")} data-value=${this._selected || ""} @change=${(e) => this.selectPrinter(e.target.value || null)}><option value="">${this.t("allPrinters")}</option>${e.map((e) => j`<option value=${e.id}>${e.name}</option>`)}</select></div>
-        <div class="page-heading"><div><div class="eyebrow">${t ? t.model : this.t("printFarm")}</div><h1>${t?.name || this.t("workspace")}</h1>${t ? j`<p class="description ha-name">${this.t("haName")}: ${t.haName}</p>` : N}<p class="description">${t ? `${this.status(t)} · ${this.value(t.stage)}` : this.t("subtitle")}</p></div>
+        <div class="page-heading"><div><div class="eyebrow">${t ? t.model : this.t("printFarm")}</div><h1>${t?.name || this.t("workspace")}</h1>${t ? j`<p class="description ha-name">${this.t("haName")}: ${t.haName}</p>` : N}<p class="description">${t ? `${this.status(t)} · ${H(t) ? this.value(t.stage) : this.t("readOnly")}` : this.t("subtitle")}</p></div>
         <div class="stats"><span class="stat"><b>${e.length}</b>${this.t("printers")}</span><span class="stat"><b>${n.printing}</b>${this.t("fleetPrinting")}</span><button class="stat ${n.attention ? "stat-alert" : ""}" @click=${() => {
 			this.selectPrinter(null), this._tab = "overview", this._fleetFilter = "attention";
 		}}><b>${n.attention}</b>${this.t("fleetAttention")}</button><button class="stat" @click=${() => {
@@ -4031,24 +4155,14 @@ var Cr = 6e4, wr = class extends I {
 		}}><b>${n.offline}</b>${this.t("offline")}</button></div></div>
         ${this.renderBanners()}
         ${this._catalogState.error ? j`<div class="banner error">${Z("alert")}<div>${this.t("registryError")}: ${this._catalogState.error.message}</div></div>` : N}
-        <nav class="tabs" aria-label="Workspace">${[
-			"overview",
-			"ams",
-			"files",
-			"parameters"
-		].map((e, t) => j`<button class=${this._tab === e ? "active" : ""} @click=${() => this.setTab(e)}>${Z([
-			"grid",
-			"spool",
-			"folder",
-			"tune"
-		][t])}${this.t(e)}</button>`)}</nav>
+        <nav class="tabs" aria-label="Workspace">${this.availableTabs(e).map((e) => j`<button class=${this._tab === e ? "active" : ""} @click=${() => this.setTab(e)}>${Z(Fr[e])}${this.t(e)}</button>`)}</nav>
         ${this._catalogState.loading && !this._catalogState.snapshot ? this.renderEmpty("refresh", this.t("discover")) : e.length ? this.renderContent(t) : this.renderEmpty("printer", this.t("noPrinters"))}
       </main></div></div>${this.renderDialog()}`;
 	}
 	renderSidebar(e) {
 		return j`<aside class="sidebar"><div class="sidebar-label">WORKSPACE</div><button class=${this._selected ? "" : "selected"} @click=${() => this.selectPrinter(null)}>${Z("grid")}${this.t("allPrinters")}</button><div class="sidebar-rule"></div><div class="sidebar-label">${this.t("printers")}</div>
-      ${We(e, (e) => e.id, (e) => j`<button class="printer-link ${this._selected === e.id ? "selected" : ""}" title=${`${e.name} · ${e.haName}`} @click=${() => this.selectPrinter(e.id)}>${Z("printer")}<span class="name">${e.name}<small class="model">${e.haName === e.name ? e.model : e.haName}</small></span><span class="dot ${e.status}"></span></button>`)}
-      <div class="sidebar-foot">Bambu Dashboard Card<br>v${Ge} · Community project</div></aside>`;
+      ${Ke(e, (e) => e.id, (e) => j`<button class="printer-link ${this._selected === e.id ? "selected" : ""}" title=${`${e.name} · ${e.haName}`} @click=${() => this.selectPrinter(e.id)}>${Z("printer")}<span class="name">${e.name}<small class="model">${e.haName === e.name ? e.model : e.haName}</small></span><span class="dot ${e.status}"></span></button>`)}
+      <div class="sidebar-foot">Bambu Dashboard Card<br>v${qe} · Community project</div></aside>`;
 	}
 	renderBanners() {
 		return j`${this._error ? j`<div class="banner error" role="alert">${Z("alert")}<div class="copy">${this._error}</div><button class="icon-button" aria-label=${this.t("close")} @click=${() => {
@@ -4065,9 +4179,9 @@ var Cr = 6e4, wr = class extends I {
 	renderContent(e) {
 		if (this._tab === "files") return this.renderFiles();
 		if (this._tab === "parameters") return this.renderParameters();
-		if (this._tab === "ams") return j`${this.currentPrinters.map((e) => this.renderAms(e, !0))}`;
+		if (this._tab === "ams") return j`${this.currentPrinters.filter(H).map((e) => this.renderAms(e, !0))}`;
 		if (e) return this.renderDetail(e);
-		let t = pn(this.printers), n = [
+		let t = Cn(this.printers), n = [
 			{
 				id: "all",
 				label: "allPrinters"
@@ -4088,130 +4202,108 @@ var Cr = 6e4, wr = class extends I {
 				id: "offline",
 				label: "offline"
 			}
-		], r = this.printers.filter((e) => fn(e, this._fleetFilter));
+		], r = this.printers.filter((e) => Sn(e, this._fleetFilter));
 		return j`<div class="fleet-filters" role="group" aria-label=${this.t("fleetFilter")}>${n.map(({ id: e, label: n }) => j`<button class="button small ${this._fleetFilter === e ? "selected" : ""}" aria-pressed=${this._fleetFilter === e} @click=${() => {
 			this._fleetFilter = e;
-		}}>${this.t(n)}<b>${t[e]}</b></button>`)}</div>${r.length ? j`<div class="printer-grid">${We(r, (e) => e.id, (e) => this.renderTile(e))}</div>` : this.renderEmpty("search", this.t("fleetNoMatches"))}`;
+		}}>${this.t(n)}<b>${t[e]}</b></button>`)}</div>${r.length ? j`<div class="printer-grid">${Ke(r, (e) => e.id, (e) => this.renderTile(e))}</div>` : this.renderEmpty("search", this.t("fleetNoMatches"))}`;
 	}
 	renderTile(e) {
-		let t = dn(e), n = V(z(e.entities, "subtask_name")), r = $e(e), i = z(e.entities, "speed_profile"), a = r === null ? V(i) === null ? this.value(i) : this.t("unknown") : `${r}%`;
+		let t = xn(e), n = this.taskLabel(e), r = ft(e), i = at(e), a = rt(e, "speed_profile", "sensor", !0), o = i === null ? z(a) === null ? this.value(a) : this.t("unknown") : `${i}%`;
 		return j`<article class="panel printer-card"><button class="card-heading" @click=${() => this.selectPrinter(e.id)}><span class="machine-badge">${Z("printer")}</span><span class="heading-copy"><b>${e.name}</b><small>${e.haName === e.name ? e.model : `${e.model} · ${e.haName}`}</small></span>${this.statusBadge(e)}</button>
       <button class="tile-diagnostics ${t.attention ? "fault" : t.diagnostic.status}" aria-label=${`${this.t("openAlerts")} · ${e.name}`} @click=${() => void this.openPrinterAlerts(e.id)}>${Z("alert")}<span>${this.t(t.offline ? "alertsOffline" : t.attention ? "alertsActive" : t.diagnostic.status === "clear" ? "alertsClear" : "alertsUnknown")}</span>${Z("arrow")}</button>
       <div class="tile-media"><bambu-printer-camera .hass=${this._hass} .printer=${e} .registry=${this._catalogState.snapshot} .language=${this.language}></bambu-printer-camera>
-      <div class="project-preview" aria-label=${this.t("projectPreview")}>${e.cover && V(e.cover) ? j`<bambu-dashboard-file-image .hass=${this._hass} .entity=${e.cover.entry.entity_id} .version=${V(e.cover) || ""}><div class="preview-empty">${Z("folder")}<span>${this.t("noProjectPreview")}</span></div></bambu-dashboard-file-image>` : j`<div class="preview-empty">${Z("folder")}<span>${this.t("noProjectPreview")}</span></div>`}<span class="preview-caption">${this.t("projectPreview")}</span></div></div>
-      <div class="tile-content"><div class="task-line">${Z("folder")}<span>${n || this.t("noTask")}</span></div>${this.progress(e)}<div class="tile-metrics"><div><span>${this.t("remaining")}</span><strong>${this.remaining(e)}</strong>${this.completionEstimate(e)}</div><div><span>${this.t("nozzle")}</span><strong>${this.sensor(e, "nozzle_temp")}</strong></div><div><span>${this.t("bed")}</span><strong>${this.sensor(e, "bed_temp")}</strong></div><div class="tile-speed"><span>${this.t("speed")}</span><strong>${a}</strong></div></div>
-      <div class="tile-footer"><div class="filament-groups">${e.ams.map((e) => j`<div class="filament-group" role="group" aria-label=${this.filamentSourceLabel(e)} title=${e.device.name_by_user || e.device.name || this.filamentSourceLabel(e)}><span class="filament-source">${Z("spool")}${this.filamentSourceLabel(e)}</span><div class="filament-dots">${e.slots.map(({ entity: e }) => j`<span title=${et(e)} class="filament-dot ${e.state?.attributes.active ? "active" : ""}" style=${`--filament:${st(e.state?.attributes.color) || "transparent"}`}></span>`)}</div></div>`)}</div><button class="button small" @click=${() => this.selectPrinter(e.id)}>${this.t("details")}${Z("arrow")}</button></div></div></article>`;
+      <div class="project-preview" aria-label=${this.t("projectPreview")}>${e.cover && r ? j`<bambu-dashboard-file-image .hass=${this._hass} .entity=${e.cover.entry.entity_id} .version=${r}><div class="preview-empty">${Z("folder")}<span>${this.t("noProjectPreview")}</span></div></bambu-dashboard-file-image>` : j`<div class="preview-empty">${Z("folder")}<span>${this.t("noProjectPreview")}</span></div>`}<span class="preview-caption">${this.t("projectPreview")}</span></div></div>
+      <div class="tile-content"><div class="task-line">${Z("folder")}<span>${n}</span></div>${this.progress(e)}<div class="tile-metrics"><div><span>${this.t("remaining")}</span><strong>${this.remaining(e)}</strong>${this.completionEstimate(e)}</div><div><span>${this.t("nozzle")}</span><strong>${this.sensor(e, "nozzle_temp")}</strong></div><div><span>${this.t("bed")}</span><strong>${this.sensor(e, "bed_temp")}</strong></div><div class="tile-speed"><span>${this.t("speed")}</span><strong>${o}</strong></div></div>
+      <div class="tile-footer"><div class="filament-groups">${e.ams.map((e) => j`<div class="filament-group" role="group" aria-label=${this.filamentSourceLabel(e)} title=${e.device.name_by_user || e.device.name || this.filamentSourceLabel(e)}><span class="filament-source">${Z("spool")}${this.filamentSourceLabel(e)}</span><div class="filament-dots">${e.slots.map(({ entity: e }) => j`<span title=${ot(e)} class="filament-dot ${e.state?.attributes.active ? "active" : ""}" style=${`--filament:${gt(e.state?.attributes.color) || "transparent"}`}></span>`)}</div></div>`)}</div><button class="button small" @click=${() => this.selectPrinter(e.id)}>${this.t("details")}${Z("arrow")}</button></div></div></article>`;
 	}
 	filamentSourceLabel(e) {
 		return e.external ? this.t("external") : e.device.model || e.device.name_by_user || e.device.name || "AMS";
 	}
 	renderDetail(e) {
-		let t = [
-			{
-				id: "camera",
-				label: this.t("camera"),
-				content: j`<bambu-printer-camera .hass=${this._hass} .printer=${e} .registry=${this._catalogState.snapshot} .language=${this.language} variant="detail"></bambu-printer-camera>`
-			},
-			{
-				id: "job",
-				label: this.t("task"),
-				content: j`<section class="panel current-job"><div class="panel-head"><h2>${Z("folder")} ${this.t("task")}</h2>${this.statusBadge(e)}</div><div class="panel-body"><div class="job-top">${e.cover && V(e.cover) ? j`<bambu-dashboard-file-image class="job-cover" .hass=${this._hass} .entity=${e.cover.entry.entity_id} .version=${V(e.cover) || ""}></bambu-dashboard-file-image>` : N}<div class="job-name">${V(z(e.entities, "subtask_name")) || this.t("noTask")}</div></div><div class="job-stage"><span>${this.t("stage")}</span><b>${xn(this.language, e.stage)}</b></div>${this.progress(e)}<div class="job-summary"><div><span>${this.t("remaining")}</span><b>${this.remaining(e)}</b>${this.completionEstimate(e)}</div><div><span>${this.t("layers")}</span><b>${this.sensor(e, "current_layer")} / ${this.sensor(e, "total_layers")}</b></div></div></div></section>`
-			},
-			{
-				id: "controls",
-				label: this.t("controls"),
-				content: j`<section class="panel controls-panel"><div class="panel-head"><h2>${Z("tune")} ${this.t("controls")}</h2></div><div class="panel-body">${this.renderControls(e)}</div></section>`
-			},
-			{
-				id: "alerts",
-				label: this.t("alerts"),
-				content: j`<bambu-printer-diagnostics .printer=${e} .language=${this.language}></bambu-printer-diagnostics>`
-			},
-			{
-				id: "temperature-history",
-				label: this.t("temperatureHistory"),
-				content: j`<bambu-printer-history .hass=${this._hass} .printer=${e} .language=${this.language} .now=${this._now}></bambu-printer-history>`
-			},
-			{
-				id: "metrics",
-				label: this.t("liveParameters"),
-				content: j`<section class="panel live-metrics"><div class="panel-head"><h2>${Z("heat")} ${this.t("liveParameters")}</h2></div><div class="detail-metrics">${[
-					[
-						"nozzle",
-						"nozzle_temp",
-						"target_nozzle_temp"
-					],
-					[
-						"bed",
-						"bed_temp",
-						"target_bed_temp"
-					],
-					[
-						"fan",
-						"cooling_fan_speed",
-						""
-					],
-					[
-						"heatbreakFan",
-						"heatbreak_fan_speed",
-						""
-					],
-					[
-						"weight",
-						"print_weight",
-						""
-					],
-					[
-						"length",
-						"print_length",
-						""
-					]
-				].map(([t, n, r]) => j`<div class="metric"><div class="metric-top">${Z(t === "nozzle" || t === "bed" ? "heat" : "tune")}${this.t(t)}</div><strong>${this.sensor(e, n)}</strong>${r ? j`<small>→ ${this.sensor(e, r)}</small>` : N}</div>`)}</div></section>`
-			},
-			{
-				id: "device-health",
-				label: this.t("deviceHealth"),
-				content: j`<bambu-printer-diagnostics .printer=${e} .language=${this.language} variant="device"></bambu-printer-diagnostics>`
-			}
-		];
-		return e.ams.length ? t.push(...e.ams.map((t) => ({
+		let t = H(e), n = ft(e), r = [
+			[
+				"nozzle",
+				"nozzle_temp",
+				"target_nozzle_temp"
+			],
+			[
+				"bed",
+				"bed_temp",
+				"target_bed_temp"
+			],
+			...t ? [
+				["fan", "cooling_fan_speed"],
+				["heatbreakFan", "heatbreak_fan_speed"],
+				["weight", "print_weight"],
+				["length", "print_length"]
+			] : [["speed", "speed_profile"], ["length", "print_length"]]
+		], i = [{
+			id: "camera",
+			label: this.t("camera"),
+			content: j`<bambu-printer-camera .hass=${this._hass} .printer=${e} .registry=${this._catalogState.snapshot} .language=${this.language} variant="detail"></bambu-printer-camera>`
+		}, {
+			id: "job",
+			label: this.t("task"),
+			content: j`<section class="panel current-job"><div class="panel-head"><h2>${Z("folder")} ${this.t("task")}</h2>${this.statusBadge(e)}</div><div class="panel-body"><div class="job-top">${e.cover && n ? j`<bambu-dashboard-file-image class="job-cover" .hass=${this._hass} .entity=${e.cover.entry.entity_id} .version=${n}></bambu-dashboard-file-image>` : N}<div class="job-name">${this.taskLabel(e)}</div></div>${t ? j`<div class="job-stage"><span>${this.t("stage")}</span><b>${Nn(this.language, e.stage)}</b></div>` : N}${this.progress(e)}<div class="job-summary"><div><span>${this.t("remaining")}</span><b>${this.remaining(e)}</b>${this.completionEstimate(e)}</div><div><span>${this.t("layers")}</span><b>${this.sensor(e, "current_layer")} / ${this.sensor(e, "total_layers")}</b></div></div></div></section>`
+		}];
+		return t && i.push({
+			id: "controls",
+			label: this.t("controls"),
+			content: j`<section class="panel controls-panel"><div class="panel-head"><h2>${Z("tune")} ${this.t("controls")}</h2></div><div class="panel-body">${this.renderControls(e)}</div></section>`
+		}), i.push({
+			id: "alerts",
+			label: this.t("alerts"),
+			content: j`<bambu-printer-diagnostics .printer=${e} .language=${this.language}></bambu-printer-diagnostics>`
+		}, {
+			id: "temperature-history",
+			label: this.t("temperatureHistory"),
+			content: j`<bambu-printer-history .hass=${this._hass} .printer=${e} .language=${this.language} .now=${this._now}></bambu-printer-history>`
+		}, {
+			id: "metrics",
+			label: this.t("liveParameters"),
+			content: j`<section class="panel live-metrics"><div class="panel-head"><h2>${Z("heat")} ${this.t("liveParameters")}</h2></div><div class="detail-metrics">${r.map(([t, n, r]) => j`<div class="metric"><div class="metric-top">${Z(t === "nozzle" || t === "bed" ? "heat" : "tune")}${this.t(t)}</div><strong>${this.sensor(e, n)}</strong>${r ? j`<small>→ ${this.sensor(e, r)}</small>` : N}</div>`)}</div></section>`
+		}), t && i.push({
+			id: "device-health",
+			label: this.t("deviceHealth"),
+			content: j`<bambu-printer-diagnostics .printer=${e} .language=${this.language} variant="device"></bambu-printer-diagnostics>`
+		}), e.ams.length ? i.push(...e.ams.map((t) => ({
 			id: `ams:${t.device.id}`,
 			label: this.filamentSourceLabel(t),
 			content: this.renderAmsUnit(e, t, !1)
-		}))) : t.push({
+		}))) : t && i.push({
 			id: "filament-empty",
 			label: this.t("ams"),
 			content: j`<section class="panel empty">${Z("spool")}<p>${this.t("noAms")}</p></section>`
-		}), t.push({
+		}), i.push({
 			id: "recent-events",
 			label: this.t("recentEvents"),
 			content: j`<bambu-printer-history .hass=${this._hass} .printer=${e} .language=${this.language} .now=${this._now} variant="events"></bambu-printer-history>`
-		}), t.push({
+		}), t && i.push({
 			id: "notifications",
 			label: this.t("completionNotifications"),
 			content: j`<bambu-completion-notifications .hass=${this._hass} .printer=${e} .registry=${this._catalogState.snapshot} .language=${this.language} .compact=${!0}></bambu-completion-notifications>`
-		}), j`<bambu-detail-layout .hass=${this._hass} .printerId=${e.id} .language=${this.language} .cards=${t}></bambu-detail-layout>`;
+		}), j`<bambu-detail-layout .hass=${this._hass} .printerId=${e.id} .language=${this.language} .cards=${i}></bambu-detail-layout>`;
 	}
 	renderControls(e) {
 		let t = this._pending.has(e.id), n = e.speed?.state?.attributes.options;
-		return j`<button class="button primary" style="width:100%" ?disabled=${!H(e) || t} @click=${() => void this.openStart(e)}>${Z("play")}${this.t("start")}</button><div class="control-row"><button class="button" ?disabled=${t || !(e.status === "running" ? B(e.pause) : e.status === "pause" && B(e.resume))} @click=${() => this.press(e, e.status === "pause" ? "resume" : "pause")}>${Z(e.status === "pause" ? "play" : "pause")}${this.t(e.status === "pause" ? "resumeAction" : "pauseAction")}</button><button class="button danger" ?disabled=${t || !["running", "pause"].includes(e.status) || !B(e.stop)} @click=${() => this.press(e, "stop")}>${Z("stop")}${this.t("stopAction")}</button></div>
-      <div class="control-divider"></div><label class="field"><span>${this.t("speed")}</span><select data-value=${V(e.speed) || ""} ?disabled=${t || e.status !== "running" || !B(e.speed)} @change=${(t) => {
+		return j`<button class="button primary" style="width:100%" ?disabled=${!V(e) || t} @click=${() => void this.openStart(e)}>${Z("play")}${this.t("start")}</button><div class="control-row"><button class="button" ?disabled=${t || !(e.status === "running" ? R(e.pause) : e.status === "pause" && R(e.resume))} @click=${() => this.press(e, e.status === "pause" ? "resume" : "pause")}>${Z(e.status === "pause" ? "play" : "pause")}${this.t(e.status === "pause" ? "resumeAction" : "pauseAction")}</button><button class="button danger" ?disabled=${t || !["running", "pause"].includes(e.status) || !R(e.stop)} @click=${() => this.press(e, "stop")}>${Z("stop")}${this.t("stopAction")}</button></div>
+      <div class="control-divider"></div><label class="field"><span>${this.t("speed")}</span><select data-value=${z(e.speed) || ""} ?disabled=${t || e.status !== "running" || !R(e.speed)} @change=${(t) => {
 			let n = t.target.value;
-			this.runAction(e.id, `${e.name} · ${this.t("speed")}`, (e) => this.client.speed(e, n), (e) => V(e.speed) === n);
+			this.runAction(e.id, `${e.name} · ${this.t("speed")}`, (e) => this.client.speed(e, n), (e) => z(e.speed) === n);
 		}}><option value="" disabled>${this.value(e.speed)}</option>${Array.isArray(n) ? n.map((e) => j`<option value=${String(e)}>${String(e)}</option>`) : N}</select></label><div class="helper">${this.t("speedHelp")}</div>
-      <div class="control-divider"></div><div class="light-control"><span>${Z("light")} ${this.t("light")}</span><button class="button small ${V(e.light) === "on" ? "on" : ""}" ?disabled=${t || !B(e.light) || !["on", "off"].includes(V(e.light) || "")} @click=${() => {
-			let t = V(e.light) === "on" ? "off" : "on";
-			this.runAction(e.id, `${e.name} · ${this.t("light")}`, (e) => this.client.light(e), (e) => V(e.light) === t);
-		}}>${V(e.light) === "on" ? this.t("on") : V(e.light) === "off" ? this.t("off") : this.value(e.light)}</button></div><div class="helper">${this.t("lightHelp")}</div>`;
+      <div class="control-divider"></div><div class="light-control"><span>${Z("light")} ${this.t("light")}</span><button class="button small ${z(e.light) === "on" ? "on" : ""}" ?disabled=${t || !R(e.light) || !["on", "off"].includes(z(e.light) || "")} @click=${() => {
+			let t = z(e.light) === "on" ? "off" : "on";
+			this.runAction(e.id, `${e.name} · ${this.t("light")}`, (e) => this.client.light(e), (e) => z(e.light) === t);
+		}}>${z(e.light) === "on" ? this.t("on") : z(e.light) === "off" ? this.t("off") : this.value(e.light)}</button></div><div class="helper">${this.t("lightHelp")}</div>`;
 	}
 	renderAms(e, t) {
 		return e.ams.length ? j`${e.ams.map((n) => this.renderAmsUnit(e, n, t))}` : j`<div class="ams-section">${this.renderEmpty("spool", `${t ? `${e.name} · ` : ""}${this.t("noAms")}`)}</div>`;
 	}
 	renderAmsUnit(e, t, n) {
-		let r = z(t.entities, "humidity"), i = z(t.entities, "ams_temp");
+		let r = L(t.entities, "humidity"), i = L(t.entities, "ams_temp");
 		return j`<section class="panel ams-section"><div class="panel-head"><h2>${Z("spool")} ${n ? `${e.name} · ` : ""}${t.external ? this.t("external") : t.device.name_by_user || t.device.model}</h2><span class="description">${t.slots.length} ${t.external ? "" : "slots"}</span></div><div class="ams-grid">${t.slots.map(({ index: e, entity: n }) => {
-			let r = n.state?.attributes || {}, i = ct(n);
-			return j`<div class="spool ${r.active === !0 ? "active" : ""}" style=${`--filament:${st(r.color) || "var(--bd-raised)"}`}><div class="spool-index">${t.external ? this.t("external") : `SLOT ${String(e).padStart(2, "0")}`}</div>${r.active === !0 ? j`<span class="active-label">● ${this.t("active")}</span>` : N}<div class="spool-visual"></div><h3>${r.empty === !0 ? this.t("empty") : this.value(n)}</h3><div class="material">${typeof r.type == "string" ? r.type : "—"} ${st(r.color) || ""}</div><div class="remain">${i === null ? this.t("remainingUnknown") : `${i}%`}</div></div>`;
+			let r = n.state?.attributes || {}, i = _t(n);
+			return j`<div class="spool ${r.active === !0 ? "active" : ""}" style=${`--filament:${gt(r.color) || "var(--bd-raised)"}`}><div class="spool-index">${t.external ? this.t("external") : `SLOT ${String(e).padStart(2, "0")}`}</div>${r.active === !0 ? j`<span class="active-label">● ${this.t("active")}</span>` : N}<div class="spool-visual"></div><h3>${r.empty === !0 ? this.t("empty") : this.value(n)}</h3><div class="material">${typeof r.type == "string" ? r.type : "—"} ${gt(r.color) || ""}</div><div class="remain">${i === null ? this.t("remainingUnknown") : `${i}%`}</div></div>`;
 		})}</div>${r || i ? j`<div class="ams-extra">${r ? j`<span>${this.t("humidity")}: ${this.value(r)}</span>` : N}${i ? j`<span>${this.t("temperature")}: ${this.value(i)}</span>` : N}</div>` : N}</section>`;
 	}
 	renderFiles() {
@@ -4219,8 +4311,8 @@ var Cr = 6e4, wr = class extends I {
 		return j`<div class="section-heading"><div><h2>${this.t("cachedFiles")}</h2><p class="description">${this.t("cacheHelp")}</p></div><button class="button small" ?disabled=${this._filesLoading} @click=${() => void this.loadFiles()}>${Z("refresh")}${this.t("refresh")}</button></div>
       ${this._filesError ? j`<div class="banner error" style="margin-top:18px" role="alert">${Z("alert")}<div>${this._filesError}</div></div>` : N}
       ${this._filesLoading ? this.renderEmpty("refresh", this.t("loading")) : e?.length ? j`<section class="panel file-list">${e.map((e) => {
-			let t = this.printers.find((t) => t.id === (this._selected || e.printer_device_id)), n = t && H(t) ? t : this.printers.find((e) => H(e) && !this._pending.has(e.id));
-			return j`<div class="file-row"><div class="file-preview">${e.thumbnail_path ? j`<bambu-dashboard-file-image .hass=${this._hass} .path=${e.thumbnail_path}></bambu-dashboard-file-image>` : Z("folder")}</div><div><div class="file-title">${e.filename}</div><div class="file-meta"><span>${e.printer_name}</span><span>${e.size_human || `${e.size.toLocaleString()} B`}</span><span>${this.date(e.modified)}</span></div></div><div class="file-actions"><button class="icon-button" aria-label=${this.t("download")} @click=${() => void this.download(e)}>${Z("download")}</button><button class="button small" ?disabled=${!n || !H(n) || this._pending.has(n.id)} @click=${() => n && void this.openStart(n, e)}>${Z("play")}${this.t("printAgain")}</button></div></div>`;
+			let t = this.printers.find((t) => t.id === (this._selected || e.printer_device_id)), n = t && V(t) ? t : this.printers.find((e) => V(e) && !this._pending.has(e.id));
+			return j`<div class="file-row"><div class="file-preview">${e.thumbnail_path ? j`<bambu-dashboard-file-image .hass=${this._hass} .path=${e.thumbnail_path}></bambu-dashboard-file-image>` : Z("folder")}</div><div><div class="file-title">${e.filename}</div><div class="file-meta"><span>${e.printer_name}</span><span>${e.size_human || `${e.size.toLocaleString()} B`}</span><span>${this.date(e.modified)}</span></div></div><div class="file-actions"><button class="icon-button" aria-label=${this.t("download")} @click=${() => void this.download(e)}>${Z("download")}</button><button class="button small" ?disabled=${!n || !V(n) || this._pending.has(n.id)} @click=${() => n && void this.openStart(n, e)}>${Z("play")}${this.t("printAgain")}</button></div></div>`;
 		})}</section>` : this._filesError ? N : this.renderEmpty("folder", this.t("noFiles"))}`;
 	}
 	date(e) {
@@ -4236,22 +4328,22 @@ var Cr = 6e4, wr = class extends I {
 		let e = this._search.toLocaleLowerCase(), t = this.currentPrinters.flatMap((e) => e.allEntities.map((t) => ({
 			printer: e,
 			entity: t
-		}))).filter(({ printer: t, entity: n }) => `${t.name} ${t.haName} ${et(n)} ${n.entry.entity_id} ${n.state?.state || ""}`.toLocaleLowerCase().includes(e));
-		return j`<div class="section-heading"><div><h2>${this.t("parameters")}</h2><p class="description">${t.length} entities · ha-bambulab</p></div></div><label class="search-box">${Z("search")}<input aria-label=${this.t("search")} placeholder=${this.t("search")} .value=${this._search} @input=${(e) => {
+		}))).filter(({ printer: t, entity: n }) => `${t.name} ${t.haName} ${ot(n)} ${n.entry.entity_id} ${n.state?.state || ""}`.toLocaleLowerCase().includes(e));
+		return j`<div class="section-heading"><div><h2>${this.t("parameters")}</h2><p class="description">${t.length} entities</p></div></div><label class="search-box">${Z("search")}<input aria-label=${this.t("search")} placeholder=${this.t("search")} .value=${this._search} @input=${(e) => {
 			this._search = e.target.value;
 		}}/></label>
-      ${t.length ? j`<section class="panel" style="overflow-x:auto"><table class="parameter-table"><thead><tr><th>${this.t("entity")}</th><th>${this.t("value")}</th><th>${this.t("details")}</th></tr></thead><tbody>${We(t, ({ entity: e }) => e.entry.entity_id, ({ printer: e, entity: t }) => j`<tr><td><div class="entity-name">${et(t)}</div><div class="entity-id">${e.name} · ${Ye(t.entry.entity_id)}</div></td><td><span class="entity-value">${this.value(t)}</span></td><td><details><summary>${this.t("attributes")}</summary><div class="entity-id">${t.entry.entity_id}</div><dl class="attribute-grid"><dt>${this.t("updated")}</dt><dd>${this.date(t.state?.last_updated)}</dd>${Object.entries(it(t)).map(([e, t]) => j`<dt>${e}</dt><dd>${typeof t == "object" ? JSON.stringify(t, null, 2) : String(t)}</dd>`)}</dl><button class="button small" @click=${() => this.dispatchEvent(new CustomEvent("hass-more-info", {
+      ${t.length ? j`<section class="panel" style="overflow-x:auto"><table class="parameter-table"><thead><tr><th>${this.t("entity")}</th><th>${this.t("value")}</th><th>${this.t("details")}</th></tr></thead><tbody>${Ke(t, ({ entity: e }) => e.entry.entity_id, ({ printer: e, entity: t }) => j`<tr><td><div class="entity-name">${ot(t)}</div><div class="entity-id">${e.name} · ${tt(t.entry.entity_id)}</div></td><td><span class="entity-value">${this.value(t)}</span></td><td><details><summary>${this.t("attributes")}</summary><div class="entity-id">${t.entry.entity_id}</div><dl class="attribute-grid"><dt>${this.t("updated")}</dt><dd>${this.date(t.state?.last_updated)}</dd>${Object.entries(pt(t)).map(([e, t]) => j`<dt>${e}</dt><dd>${typeof t == "object" ? JSON.stringify(t, null, 2) : String(t)}</dd>`)}</dl>${H(e) ? j`<button class="button small" @click=${() => this.dispatchEvent(new CustomEvent("hass-more-info", {
 			detail: { entityId: t.entry.entity_id },
 			bubbles: !0,
 			composed: !0
-		}))}>${this.t("details")}</button></details></td></tr>`)}</tbody></table></section>` : this.renderEmpty("search", this.t("noParameters"))}`;
+		}))}>${this.t("details")}</button>` : N}</details></td></tr>`)}</tbody></table></section>` : this.renderEmpty("search", this.t("noParameters"))}`;
 	}
 	renderDialog() {
 		let e = this._dialog;
 		if (!e) return N;
-		let t = this.printers.find((t) => t.id === e.printerId);
+		let t = this.printers.filter(H).find((t) => t.id === e.printerId);
 		if (!t) return j`<div class="overlay"><section class="dialog" role="dialog" aria-modal="true"><div class="dialog-body">The target printer was removed.</div><div class="dialog-footer"><button class="button" @click=${() => this.closeDialog()}>${this.t("close")}</button></div></section></div>`;
-		let n = this._pending.has(t.id), r = e.kind === "start" && e.metadata ? Xt(e.metadata, t.model, Qe(z(t.entities, "nozzle_diameter"))).length > 0 : !1;
+		let n = this._pending.has(t.id), r = e.kind === "start" && e.metadata ? on(e.metadata, t.model, B(L(t.entities, "nozzle_diameter"))).length > 0 : !1;
 		return j`<div class="overlay" @keydown=${(e) => {
 			e.key === "Escape" && !n && this.closeDialog();
 		}}><section class="dialog" role="dialog" aria-modal="true" aria-label=${this.t(e.kind === "stop" ? "stopAction" : "start")}><div class="panel-head"><h2>${this.t(e.kind === "stop" ? "stopAction" : "start")}</h2><button class="icon-button" ?disabled=${n} aria-label=${this.t("close")} @click=${() => this.closeDialog()}>${Z("close")}</button></div><div class="dialog-body"><div class="dialog-target"><div><span>${this.t("target")}</span><b>${t.name}</b></div><div><span>${t.model}</span><b>${this.sensor(t, "nozzle_diameter")}</b></div></div>
@@ -4261,11 +4353,11 @@ var Cr = 6e4, wr = class extends I {
 				"finish",
 				"failed"
 			].includes(e.status));
-		}}>${this.t("stopAction")}</button>` : j`<button class="button primary" ?disabled=${n || r || e.loading || !(!e.file || e.metadata && !e.error) || !H(t)} @click=${() => void this.confirmStart()}>${Z("play")}${this.t("confirmStart")}</button>`}</div></section></div>`;
+		}}>${this.t("stopAction")}</button>` : j`<button class="button primary" ?disabled=${n || r || e.loading || !(!e.file || e.metadata && !e.error) || !V(t)} @click=${() => void this.confirmStart()}>${Z("play")}${this.t("confirmStart")}</button>`}</div></section></div>`;
 	}
 	renderStartFields(e, t, n) {
 		if (t.loading) return j`<p>${this.t("checking")}</p>`;
-		let r = t.metadata ? Xt(t.metadata, e.model, Qe(z(e.entities, "nozzle_diameter"))) : [];
+		let r = t.metadata ? on(t.metadata, e.model, B(L(e.entities, "nozzle_diameter"))) : [];
 		return j`<label class="field"><span>${this.t("target")}</span><select aria-label=${this.t("target")} data-value=${e.id} ?disabled=${n} @change=${(e) => {
 			this._dialog = {
 				...t,
@@ -4278,7 +4370,7 @@ var Cr = 6e4, wr = class extends I {
 					amsMapping: ""
 				}
 			};
-		}}>${this.printers.map((e) => j`<option value=${e.id} ?disabled=${!H(e) || this._pending.has(e.id)}>${e.name} · ${e.model}</option>`)}</select></label>
+		}}>${this.printers.filter(H).map((e) => j`<option value=${e.id} ?disabled=${!V(e) || this._pending.has(e.id)}>${e.name} · ${e.model}</option>`)}</select></label>
       ${t.error ? j`<div class="banner error" role="alert">${t.error}</div>` : N}${r.length ? j`<div class="banner error">${r.join(" ")}</div>` : N}
       ${t.file ? j`<div class="field"><span>${this.t("task")}</span><b>${t.file.filename}</b></div>` : j`<label class="field"><span>${this.t("sdPath")}</span><input placeholder="cache/project.3mf" .value=${t.path} ?disabled=${n} @input=${(e) => {
 			this._dialog = {
@@ -4302,10 +4394,10 @@ var Cr = 6e4, wr = class extends I {
       <div class="control-divider"></div><p class="helper">${this.t("startHelp")}</p>${this._transfer ? j`<p class="progress-caption">${this._transfer}</p>` : N}`;
 	}
 };
-customElements.define("bambu-dashboard-card", wr), window.customCards = window.customCards || [], window.customCards.push({
+customElements.define("bambu-dashboard-card", Lr), window.customCards = window.customCards || [], window.customCards.push({
 	type: "bambu-dashboard-card",
 	name: "Bambu Dashboard",
 	preview: !0,
-	description: "Complete multi-printer workspace for ha-bambulab."
-}), console.info(`%c BAMBU DASHBOARD %c ${Ge} `, "background:#00ae42;color:#08291f;font-weight:bold;padding:4px", "background:#15201b;color:#cfe9de;padding:4px");
-export { wr as BambuDashboardCard };
+	description: "Bambu Lab printer management and Creality monitoring."
+}), console.info(`%c BAMBU DASHBOARD %c ${qe} `, "background:#00ae42;color:#08291f;font-weight:bold;padding:4px", "background:#15201b;color:#cfe9de;padding:4px");
+export { Lr as BambuDashboardCard };

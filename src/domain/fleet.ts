@@ -9,8 +9,8 @@ export function fleetState(printer: Printer) {
   const attention = diagnostic.status === 'alert';
   return {
     diagnostic, offline, attention,
-    printing: !offline && ['prepare', 'running', 'pause'].includes(printer.status),
-    idle: !offline && !attention && ['idle', 'finish'].includes(printer.status),
+    printing: !offline && ['prepare', 'running', 'pause', 'processing'].includes(printer.status),
+    idle: !offline && !attention && ['idle', 'finish', 'stopped'].includes(printer.status),
   };
 }
 

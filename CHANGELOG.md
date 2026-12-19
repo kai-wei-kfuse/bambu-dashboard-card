@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Monitor Creality printers registered through ha_creality_ws alongside Bambu printers. Includes job, progress, time, temperature trends, faults, history and camera selection. Creality commands are not exposed. Verified Ender-3 V3 Mega telemetry on HA 2026.10.2; camera playback remains unverified.
+
 ## 0.1.1 — 2026-11-23
 
 Patch release with LAN cover preview fallback, single-printer opening view, Danish localization and updated HACS installation docs.

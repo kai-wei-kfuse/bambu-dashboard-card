@@ -38,17 +38,18 @@ export class BambuPrinterDiagnostics extends LitElement {
   protected render() {
     if (!this.printer) return nothing;
     if (this.variant === 'device') return html`<section class="panel device-health"><div class="panel-head"><h2>${icon('connection')} ${this.t('deviceHealth')}</h2><span class="description">${this.printer.model}</span></div><dl class="device-readings">${deviceFields.map((field) => html`<div><dt>${this.t(field.label)}</dt><dd>${this.deviceValue(field)}</dd></div>`)}</dl><p class="panel-note">${this.t('usageEstimateHelp')}</p></section>`;
-    const { groups, status } = printerAlerts(this.printer);
+    const { groups, status, errorCode } = printerAlerts(this.printer);
     const headings: Record<typeof status, Message> = { offline: 'alertsOffline', alert: 'alertsActive', clear: 'alertsClear', unknown: 'alertsUnknown' };
     return html`<section class="panel alerts-panel"><div class="panel-head"><h2>${icon('alert')} ${this.t('alerts')}</h2><span class="diagnostic-state ${status}">${this.t(headings[status])}</span></div><div class="diagnostic-body">
       ${status === 'offline' ? html`<p class="diagnostic-warning">${this.t('alertsOfflineHelp')}</p>` : nothing}
+      ${this.printer.platform === 'ha_creality_ws' && status === 'alert' ? html`<p class="diagnostic-warning">${errorCode ? `${this.t('errorCode')}: ${errorCode}` : this.t('diagnosticDetailsMissing')}</p>` : nothing}
       ${this.printer.status === 'failed' ? html`<p class="diagnostic-warning">${this.t('printStatusFailed')}</p>` : nothing}
       ${groups.map((group) => html`<div class="diagnostic-group"><div class="diagnostic-group-title"><b>${this.t(group.kind === 'hms_errors' ? 'hmsErrors' : 'printError')}</b><span class=${group.active ? 'diagnostic-warning' : 'description'}>${group.active === null ? (group.invalid ? this.t('diagnosticInvalid') : this.t(group.availability === 'ready' ? 'unknown' : group.availability)) : this.t(group.active ? 'reportedFault' : 'noReportedFault')}</span></div>
         ${group.invalid ? html`<p class="diagnostic-warning" role="alert">${this.t('diagnosticDetailsInvalid')}${group.detailError ? ` · ${group.detailError}` : ''}</p>` : nothing}
         ${group.active && !group.alerts.length ? html`<p class="description">${this.t('diagnosticDetailsMissing')}</p>` : nothing}
         ${group.alerts.map((alert) => html`<article class="printer-alert"><div><b>${alert.code || this.t('reportedFault')}</b>${alert.severity ? html`<span class="alert-severity">${alert.severity}</span>` : nothing}</div><p>${alert.description || this.t('diagnosticDetailsMissing')}</p>${alert.wiki ? html`<a href=${alert.wiki} target="_blank" rel="noopener noreferrer">${this.t('officialTroubleshooting')} ↗</a>` : alert.linkRejected ? html`<small>${this.t('diagnosticLinkInvalid')}</small>` : nothing}</article>`)}
       </div>`)}
-    </div><p class="panel-note">${this.t('alertsScopeHelp')}</p></section>`;
+    </div><p class="panel-note">${this.t(this.printer.platform === 'ha_creality_ws' ? 'crealityAlerts' : 'alertsScopeHelp')}</p></section>`;
   }
 }
 

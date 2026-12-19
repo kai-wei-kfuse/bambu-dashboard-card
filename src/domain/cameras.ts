@@ -1,5 +1,6 @@
 import type { HassEntity, RegistrySnapshot } from '../ha/types';
 import type { Printer } from './printers';
+import { isPrinterPlatform } from './printers';
 
 export interface CameraPreference { version: 1; entityId: string | null }
 export type CameraStatus = 'ready' | 'missing' | 'disabled' | 'unavailable' | 'unknown';
@@ -25,7 +26,7 @@ function cameraSource(entityId: string | undefined, external: boolean, states: R
 }
 
 export function externalCameras(states: Record<string, HassEntity>, registry: RegistrySnapshot): CameraSource[] {
-  const internal = new Set(registry.entities.filter((entry) => entry.platform === 'bambu_lab').map((entry) => entry.entity_id));
+  const internal = new Set(registry.entities.filter((entry) => isPrinterPlatform(entry.platform)).map((entry) => entry.entity_id));
   return Object.keys(states).filter((id) => CAMERA_ID.test(id) && !internal.has(id))
     .map((id) => cameraSource(id, true, states, registry)).filter((source) => source.status !== 'disabled')
     .sort((a, b) => a.name.localeCompare(b.name) || a.entityId!.localeCompare(b.entityId!));

@@ -1,4 +1,5 @@
 import { diagnosticEntity } from './diagnostics';
+import { crealityStatus } from './creality';
 import type { EntityBinding, Printer } from './printers';
 
 export interface HistoryPoint { entityId: string; state: string; time: number; unit?: string }
@@ -7,7 +8,8 @@ export interface HistorySpec { key: string; entity?: EntityBinding; color: strin
 export interface PrinterEvent extends HistoryPoint { kind: string; previous?: string }
 
 export function historySpecs(printer: Printer, variant: 'temperature' | 'events'): HistorySpec[] {
-  const keys = variant === 'temperature' ? ['nozzle_temp', 'target_nozzle_temp', 'bed_temp', 'target_bed_temp'] : ['print_status', 'hms_errors', 'print_error'];
+  const keys = variant === 'temperature' ? ['nozzle_temp', 'target_nozzle_temp', 'bed_temp', 'target_bed_temp']
+    : printer.platform === 'ha_creality_ws' ? ['print_status'] : ['print_status', 'hms_errors', 'print_error'];
   return keys.map((key, index) => ({ key, entity: diagnosticEntity(printer, key, key === 'hms_errors' || key === 'print_error' ? 'binary_sensor' : 'sensor'), color: index < 2 ? 'var(--bd-accent)' : 'var(--bd-chart-secondary, #438bcc)', target: key.startsWith('target_') }));
 }
 
@@ -72,9 +74,10 @@ export function recentPrinterEvents(specs: readonly HistorySpec[], records: Hist
     if (!spec.entity) continue;
     let previous: string | undefined;
     for (const point of records.get(spec.entity.entry.entity_id) || []) {
-      if (point.state === previous) continue;
-      if (point.time >= start && point.time <= end) events.push({ ...point, kind: spec.key, previous });
-      previous = point.state;
+      const state = spec.entity.entry.platform === 'ha_creality_ws' ? crealityStatus(point.state) : point.state;
+      if (state === previous) continue;
+      if (point.time >= start && point.time <= end) events.push({ ...point, state, kind: spec.key, previous });
+      previous = state;
     }
   }
   return events.sort((a, b) => b.time - a.time || a.entityId.localeCompare(b.entityId));

@@ -1,4 +1,4 @@
-import { entityAvailability, findEntity } from './printers';
+import { entityAvailability, printerReading } from './printers';
 import type { EntityBinding, Printer } from './printers';
 
 export interface PrinterAlert { code?: string; description?: string; severity?: string; wiki?: string; linkRejected: boolean }
@@ -13,7 +13,7 @@ export interface AlertGroup {
 }
 
 export function diagnosticEntity(printer: Printer, key: string, domain = 'sensor'): EntityBinding | undefined {
-  return findEntity(printer.entities, key, domain, { includeDisabled: true });
+  return printerReading(printer, key, domain, true);
 }
 
 export function binaryReading(entity?: EntityBinding): boolean | null {
@@ -71,7 +71,20 @@ export function alertGroup(printer: Printer, kind: AlertGroup['kind']): AlertGro
   return group;
 }
 
-export function printerAlerts(printer: Printer) {
+export function printerAlerts(printer: Printer): {
+  groups: AlertGroup[]; online: boolean | null; status: 'offline' | 'alert' | 'clear' | 'unknown'; errorCode?: string;
+} {
+  if (printer.platform === 'ha_creality_ws') {
+    const offline = ['offline', 'unavailable'].includes(printer.status);
+    const known = ['running', 'pause', 'finish', 'processing', 'idle', 'stopped', 'self-testing'].includes(printer.status);
+    const code = diagnosticEntity(printer, 'print_status')?.state?.attributes.error_code;
+    const fault = printer.status === 'error';
+    return {
+      groups: [], online: offline ? false : known || fault ? true : null,
+      status: offline ? 'offline' : fault ? 'alert' : known ? 'clear' : 'unknown',
+      errorCode: fault && (typeof code === 'number' || typeof code === 'string') ? String(code) : undefined,
+    };
+  }
   const groups = [alertGroup(printer, 'hms_errors'), alertGroup(printer, 'print_error')];
   const online = binaryReading(diagnosticEntity(printer, 'online', 'binary_sensor'));
   const status = online === false || ['offline', 'unavailable'].includes(printer.status) ? 'offline' : printer.status === 'failed' || groups.some((group) => group.active === true) ? 'alert'

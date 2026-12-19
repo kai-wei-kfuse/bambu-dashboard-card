@@ -1,5 +1,37 @@
 # Current status
 
+## Creality monitoring — 2026-12-19 (development build)
+
+Stage 2 v1.17 adds read-only ha_creality_ws discovery and monitoring alongside
+Bambu, per [ADR 010](adr/010-creality-monitoring.md). Reviewed against
+ha_creality_ws 0.9.10 (58c0081). The [setup guide](installation.md#creality-monitoring-development-build)
+distinguishes this build from the published v0.1.1.
+
+159 tests across 21 files, type checking and production build passed. A
+synthetic HA session loaded the built module in happy-dom, opened the Chinese
+Mega detail view, updated progress and refreshed the preview without a
+printer command.
+
+A subsequent read-only check confirmed a real Mega reports model F027 and
+emits live WebSocket telemetry. The upstream 0.9.10 decoder recognized a
+running job during warm-up with both progress and remaining seconds at zero.
+The card now shows the Mega model name and waits for an estimate in that
+state. Verified with 35 targeted tests, type checking, a production build
+and a live frame mapped into a synthetic HA registry. This checks the printer
+and frontend independently of HA installation and camera playback.
+
+Stage 2 v1.18: HACS installed ha_creality_ws 0.9.10 on HA 2026.10.2 without
+a restart. The integration loaded the Mega, and HA returned changing
+temperatures and remaining time, layer counts and four recorded temperature
+series. The deployed module matched the local build by SHA256. The existing
+auto-discovery dashboard now references that module. In happy-dom, the build
+rendered three tiles using live HA registry and selected state data, and
+opened a read-only Mega detail with ETA and temperatures. No printer command
+was sent. Browser display and camera playback were not verified by this check.
+
+The final branch passed all 160 tests across 21 files, type checking and a
+production build. The rebuilt module matched the deployed file by SHA256.
+
 ## Initial implementation
 
 Implemented: complete multi-printer dashboard, device/entity discovery, complete parameter search, camera rendering, AMS and external spools, current-project cover, light/speed/print service integration, cached files and 3MF preflight, explicit command confirmation, and the visual editor.

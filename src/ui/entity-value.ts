@@ -10,6 +10,16 @@ export function entityValue(language: Language, entity?: EntityBinding): string 
   return `${entity!.state!.state}${unit ? ` ${String(unit)}` : ''}`;
 }
 
+const statuses: Record<string, Message> = {
+  running: 'running', prepare: 'prepare', pause: 'pause', finish: 'finish', failed: 'failed', idle: 'idle',
+  offline: 'offline', unavailable: 'unavailable', unknown: 'unknown', error: 'reportedFault',
+  processing: 'processing', 'self-testing': 'selfTesting', stopped: 'stopped',
+};
+
+export function statusValue(language: Language, status: string): string {
+  return Object.hasOwn(statuses, status) ? text(language, statuses[status]) : status;
+}
+
 const stages: Record<string, Message> = {
   idle: 'idle', offline: 'offline', printing: 'running', paused_user: 'pause',
   auto_bed_leveling: 'stageLeveling', heatbed_preheating: 'stageBedHeating', heating_hotend: 'stageNozzleHeating',
