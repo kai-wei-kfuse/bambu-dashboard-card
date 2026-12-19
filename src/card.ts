@@ -6,7 +6,7 @@ import { catalogFor, asError } from './ha/catalog';
 import type { CatalogState } from './ha/catalog';
 import type { CardConfig, HomeAssistant, Unsubscribe } from './ha/types';
 import { BambuClient } from './ha/client';
-import { canStart, discoverPrinters, domainOf, entityName, filamentColor, filamentRemaining, findEntity, isAvailable, numeric, parameterAttributes, scalar, speedPercentage } from './domain/printers';
+import { canStart, discoverPrinters, domainOf, entityName, filamentColor, filamentRemaining, findEntity, isAvailable, isBambu, numeric, previewVersion, printerReading, parameterAttributes, scalar, speedPercentage } from './domain/printers';
 import type { AmsUnit, EntityBinding, Printer } from './domain/printers';
 import { estimateCompletion, remainingDuration } from './domain/timing';
 import { fleetCounts, fleetState, matchesFleetFilter } from './domain/fleet';
@@ -17,7 +17,7 @@ import { languageFor, text } from './ui/i18n';
 import type { Language, Message } from './ui/i18n';
 import { icon } from './ui/icons';
 import { syncSelectValues } from './ui/select-values';
-import { entityValue, stageValue } from './ui/entity-value';
+import { entityValue, stageValue, statusValue } from './ui/entity-value';
 import type { BambuDetailLayout, DetailCard } from './ui/detail-layout';
 import styles from './ui/styles.css?inline';
 import './ui/media';
@@ -28,7 +28,8 @@ import './ui/completion-notifications';
 import './ui/detail-layout';
 import './editor';
 
-type Tab = 'overview' | 'ams' | 'files' | 'parameters';
+const TAB_ICONS = { overview: 'grid', ams: 'spool', files: 'folder', parameters: 'tune' };
+type Tab = keyof typeof TAB_ICONS;
 // Completion estimates display minute precision, including when no HA state update arrives.
 const CLOCK_UPDATE_MS = 60_000;
 interface PendingCommand { name: string; phase: 'request' | 'submitted'; confirmed?: (printer: Printer) => boolean }
@@ -132,6 +133,9 @@ export class BambuDashboardCard extends LitElement {
     return this._catalogState.snapshot && this._hass ? discoverPrinters(this._catalogState.snapshot, this._hass, this._config) : [];
   }
   private get currentPrinters(): Printer[] { return this.printers.filter((printer) => !this._selected || printer.id === this._selected); }
+  private availableTabs(printers: Printer[]): Tab[] {
+    return printers.some((printer) => (!this._selected || printer.id === this._selected) && isBambu(printer)) ? ['overview', 'ams', 'files', 'parameters'] : ['overview', 'parameters'];
+  }
   private get client(): BambuClient {
     if (!this._hass) throw new Error('Home Assistant is not connected.');
     return new BambuClient(this._hass);
@@ -154,7 +158,7 @@ export class BambuDashboardCard extends LitElement {
   }
 
   protected willUpdate(changes: PropertyValues): void {
-    if (!changes.has('hass') && !changes.has('_catalogState') && !changes.has('_config')) return;
+    if (!changes.has('_selected') && !changes.has('hass') && !changes.has('_catalogState') && !changes.has('_config')) return;
     const printers = this.printers;
     const registered = this._catalogState.snapshot && this._hass
       ? discoverPrinters(this._catalogState.snapshot, this._hass, { type: this._config.type, discovery: 'auto' }) : [];
@@ -163,6 +167,7 @@ export class BambuDashboardCard extends LitElement {
       this._initialSelectionApplied = true;
       this._selected = this.resolveInitialSelection(printers);
     }
+    if (!this.availableTabs(printers).includes(this._tab)) this._tab = 'overview';
     for (const [id, command] of this._pending) {
       const printer = registered.find((candidate) => candidate.id === id);
       if (!printer && this._catalogState.snapshot && !this._catalogState.loading && !this._catalogState.error) {
@@ -183,9 +188,9 @@ export class BambuDashboardCard extends LitElement {
   private value(entity?: EntityBinding): string {
     return entityValue(this.language, entity);
   }
-  private sensor(printer: Printer, key: string): string { return this.value(findEntity(printer.entities, key)); }
+  private sensor(printer: Printer, key: string): string { return this.value(printerReading(printer, key, 'sensor', true)); }
   private remaining(printer: Printer): string {
-    const entity = findEntity(printer.entities, 'remaining_time');
+    const entity = printerReading(printer, 'remaining_time', 'sensor', true);
     const duration = remainingDuration(printer);
     if (duration === null) return this.value(entity);
     // ha-bambulab reports minute estimates as fractional hours; round away floating-point noise.
@@ -202,8 +207,11 @@ export class BambuDashboardCard extends LitElement {
     return html`<div class="completion-estimate"><span>${this.t('estimatedFinish')}</span>${timestamp === null ? html`<small>${printer.status === 'pause' ? this.t('estimatePaused') : '—'}</small>` : html`<time datetime=${new Date(timestamp).toISOString()}>${formatted}</time>`}</div>`;
   }
   private status(printer: Printer): string {
-    const known: Record<string, Message> = { idle: 'idle', running: 'running', pause: 'pause', prepare: 'prepare', finish: 'finish', failed: 'failed', offline: 'offline', unavailable: 'unavailable', unknown: 'unknown' };
-    return known[printer.status] ? this.t(known[printer.status]) : printer.status;
+    return statusValue(this.language, printer.status);
+  }
+  private taskLabel(printer: Printer): string {
+    if (printer.task) return printer.task;
+    return this.t(!isBambu(printer) && printer.status !== 'idle' ? 'fileUnknown' : 'noTask');
   }
   private statusBadge(printer: Printer) {
     return html`<span class="status ${printer.status}"><span class="dot ${printer.status}"></span>${this.status(printer)}</span>`;
@@ -326,16 +334,17 @@ export class BambuDashboardCard extends LitElement {
     const printers = this.printers;
     const active = printers.find((printer) => printer.id === this._selected);
     const counts = fleetCounts(printers);
+    const providers = [...new Set((active ? [active] : printers).map((p) => isBambu(p) ? 'ha-bambulab' : 'Creality'))];
     return html`<div class="shell">
       <header class="topbar"><div class="brand"><span class="brand-mark">${icon('printer')}</span><div><div class="brand-title">${this._config.title || 'Bambu Dashboard'}</div><div class="brand-subtitle">HOME ASSISTANT · PRINT WORKSPACE</div></div></div>
-      <div class="top-actions"><span class="connection"><span class="dot ${this._catalogState.error ? 'failed' : 'ready'}"></span>ha-bambulab</span><button class="icon-button" aria-label=${this.t('refresh')} @click=${() => this._hass && void catalogFor(this._hass).refresh()}>${icon('refresh')}</button></div></header>
+      <div class="top-actions"><span class="connection"><span class="dot ${this._catalogState.error ? 'failed' : 'ready'}"></span>${providers.join(' · ') || 'Home Assistant'}</span><button class="icon-button" aria-label=${this.t('refresh')} @click=${() => this._hass && void catalogFor(this._hass).refresh()}>${icon('refresh')}</button></div></header>
       <div class="workspace">${this.renderSidebar(printers)}<main class="main">
         <div class="mobile-picker"><select aria-label=${this.t('printers')} data-value=${this._selected || ''} @change=${(event: Event) => this.selectPrinter((event.target as HTMLSelectElement).value || null)}><option value="">${this.t('allPrinters')}</option>${printers.map((printer) => html`<option value=${printer.id}>${printer.name}</option>`)}</select></div>
-        <div class="page-heading"><div><div class="eyebrow">${active ? active.model : this.t('printFarm')}</div><h1>${active?.name || this.t('workspace')}</h1>${active ? html`<p class="description ha-name">${this.t('haName')}: ${active.haName}</p>` : nothing}<p class="description">${active ? `${this.status(active)} · ${this.value(active.stage)}` : this.t('subtitle')}</p></div>
+        <div class="page-heading"><div><div class="eyebrow">${active ? active.model : this.t('printFarm')}</div><h1>${active?.name || this.t('workspace')}</h1>${active ? html`<p class="description ha-name">${this.t('haName')}: ${active.haName}</p>` : nothing}<p class="description">${active ? `${this.status(active)} · ${isBambu(active) ? this.value(active.stage) : this.t('readOnly')}` : this.t('subtitle')}</p></div>
         <div class="stats"><span class="stat"><b>${printers.length}</b>${this.t('printers')}</span><span class="stat"><b>${counts.printing}</b>${this.t('fleetPrinting')}</span><button class="stat ${counts.attention ? 'stat-alert' : ''}" @click=${() => { this.selectPrinter(null); this._tab = 'overview'; this._fleetFilter = 'attention'; }}><b>${counts.attention}</b>${this.t('fleetAttention')}</button><button class="stat" @click=${() => { this.selectPrinter(null); this._tab = 'overview'; this._fleetFilter = 'offline'; }}><b>${counts.offline}</b>${this.t('offline')}</button></div></div>
         ${this.renderBanners()}
         ${this._catalogState.error ? html`<div class="banner error">${icon('alert')}<div>${this.t('registryError')}: ${this._catalogState.error.message}</div></div>` : nothing}
-        <nav class="tabs" aria-label="Workspace">${(['overview', 'ams', 'files', 'parameters'] as Tab[]).map((tab, index) => html`<button class=${this._tab === tab ? 'active' : ''} @click=${() => this.setTab(tab)}>${icon(['grid', 'spool', 'folder', 'tune'][index])}${this.t(tab)}</button>`)}</nav>
+        <nav class="tabs" aria-label="Workspace">${this.availableTabs(printers).map((tab) => html`<button class=${this._tab === tab ? 'active' : ''} @click=${() => this.setTab(tab)}>${icon(TAB_ICONS[tab])}${this.t(tab)}</button>`)}</nav>
         ${this._catalogState.loading && !this._catalogState.snapshot ? this.renderEmpty('refresh', this.t('discover')) : !printers.length ? this.renderEmpty('printer', this.t('noPrinters')) : this.renderContent(active)}
       </main></div></div>${this.renderDialog()}`;
   }
@@ -354,7 +363,7 @@ export class BambuDashboardCard extends LitElement {
   private renderContent(active?: Printer) {
     if (this._tab === 'files') return this.renderFiles();
     if (this._tab === 'parameters') return this.renderParameters();
-    if (this._tab === 'ams') return html`${this.currentPrinters.map((printer) => this.renderAms(printer, true))}`;
+    if (this._tab === 'ams') return html`${this.currentPrinters.filter(isBambu).map((printer) => this.renderAms(printer, true))}`;
     if (active) return this.renderDetail(active);
     const counts = fleetCounts(this.printers);
     const filters: { id: FleetFilter; label: Message }[] = [{ id: 'all', label: 'allPrinters' }, { id: 'printing', label: 'fleetPrinting' }, { id: 'attention', label: 'fleetAttention' }, { id: 'idle', label: 'idle' }, { id: 'offline', label: 'offline' }];
@@ -363,15 +372,16 @@ export class BambuDashboardCard extends LitElement {
   }
   private renderTile(printer: Printer) {
     const state = fleetState(printer);
-    const task = scalar(findEntity(printer.entities, 'subtask_name'));
+    const task = this.taskLabel(printer);
+    const preview = previewVersion(printer);
     const speed = speedPercentage(printer);
-    const profile = findEntity(printer.entities, 'speed_profile');
+    const profile = printerReading(printer, 'speed_profile', 'sensor', true);
     const speedText = speed === null ? (scalar(profile) === null ? this.value(profile) : this.t('unknown')) : `${speed}%`;
     return html`<article class="panel printer-card"><button class="card-heading" @click=${() => this.selectPrinter(printer.id)}><span class="machine-badge">${icon('printer')}</span><span class="heading-copy"><b>${printer.name}</b><small>${printer.haName === printer.name ? printer.model : `${printer.model} · ${printer.haName}`}</small></span>${this.statusBadge(printer)}</button>
       <button class="tile-diagnostics ${state.attention ? 'fault' : state.diagnostic.status}" aria-label=${`${this.t('openAlerts')} · ${printer.name}`} @click=${() => void this.openPrinterAlerts(printer.id)}>${icon('alert')}<span>${this.t(state.offline ? 'alertsOffline' : state.attention ? 'alertsActive' : state.diagnostic.status === 'clear' ? 'alertsClear' : 'alertsUnknown')}</span>${icon('arrow')}</button>
       <div class="tile-media"><bambu-printer-camera .hass=${this._hass} .printer=${printer} .registry=${this._catalogState.snapshot} .language=${this.language}></bambu-printer-camera>
-      <div class="project-preview" aria-label=${this.t('projectPreview')}>${printer.cover && scalar(printer.cover) ? html`<bambu-dashboard-file-image .hass=${this._hass} .entity=${printer.cover.entry.entity_id} .version=${scalar(printer.cover) || ''}><div class="preview-empty">${icon('folder')}<span>${this.t('noProjectPreview')}</span></div></bambu-dashboard-file-image>` : html`<div class="preview-empty">${icon('folder')}<span>${this.t('noProjectPreview')}</span></div>`}<span class="preview-caption">${this.t('projectPreview')}</span></div></div>
-      <div class="tile-content"><div class="task-line">${icon('folder')}<span>${task || this.t('noTask')}</span></div>${this.progress(printer)}<div class="tile-metrics"><div><span>${this.t('remaining')}</span><strong>${this.remaining(printer)}</strong>${this.completionEstimate(printer)}</div><div><span>${this.t('nozzle')}</span><strong>${this.sensor(printer, 'nozzle_temp')}</strong></div><div><span>${this.t('bed')}</span><strong>${this.sensor(printer, 'bed_temp')}</strong></div><div class="tile-speed"><span>${this.t('speed')}</span><strong>${speedText}</strong></div></div>
+      <div class="project-preview" aria-label=${this.t('projectPreview')}>${printer.cover && preview ? html`<bambu-dashboard-file-image .hass=${this._hass} .entity=${printer.cover.entry.entity_id} .version=${preview}><div class="preview-empty">${icon('folder')}<span>${this.t('noProjectPreview')}</span></div></bambu-dashboard-file-image>` : html`<div class="preview-empty">${icon('folder')}<span>${this.t('noProjectPreview')}</span></div>`}<span class="preview-caption">${this.t('projectPreview')}</span></div></div>
+      <div class="tile-content"><div class="task-line">${icon('folder')}<span>${task}</span></div>${this.progress(printer)}<div class="tile-metrics"><div><span>${this.t('remaining')}</span><strong>${this.remaining(printer)}</strong>${this.completionEstimate(printer)}</div><div><span>${this.t('nozzle')}</span><strong>${this.sensor(printer, 'nozzle_temp')}</strong></div><div><span>${this.t('bed')}</span><strong>${this.sensor(printer, 'bed_temp')}</strong></div><div class="tile-speed"><span>${this.t('speed')}</span><strong>${speedText}</strong></div></div>
       <div class="tile-footer"><div class="filament-groups">${printer.ams.map((unit) => html`<div class="filament-group" role="group" aria-label=${this.filamentSourceLabel(unit)} title=${unit.device.name_by_user || unit.device.name || this.filamentSourceLabel(unit)}><span class="filament-source">${icon('spool')}${this.filamentSourceLabel(unit)}</span><div class="filament-dots">${unit.slots.map(({ entity }) => html`<span title=${entityName(entity)} class="filament-dot ${entity.state?.attributes.active ? 'active' : ''}" style=${`--filament:${filamentColor(entity.state?.attributes.color) || 'transparent'}`}></span>`)}</div></div>`)}</div><button class="button small" @click=${() => this.selectPrinter(printer.id)}>${this.t('details')}${icon('arrow')}</button></div></div></article>`;
   }
 
@@ -380,19 +390,28 @@ export class BambuDashboardCard extends LitElement {
   }
 
   private renderDetail(printer: Printer) {
+    const bambu = isBambu(printer);
+    const preview = previewVersion(printer);
+    const metrics = [
+      ['nozzle', 'nozzle_temp', 'target_nozzle_temp'], ['bed', 'bed_temp', 'target_bed_temp'],
+      ...(bambu ? [['fan', 'cooling_fan_speed'], ['heatbreakFan', 'heatbreak_fan_speed'], ['weight', 'print_weight'], ['length', 'print_length']]
+        : [['speed', 'speed_profile'], ['length', 'print_length']]),
+    ];
     const cards: DetailCard[] = [
       { id: 'camera', label: this.t('camera'), content: html`<bambu-printer-camera .hass=${this._hass} .printer=${printer} .registry=${this._catalogState.snapshot} .language=${this.language} variant="detail"></bambu-printer-camera>` },
-      { id: 'job', label: this.t('task'), content: html`<section class="panel current-job"><div class="panel-head"><h2>${icon('folder')} ${this.t('task')}</h2>${this.statusBadge(printer)}</div><div class="panel-body"><div class="job-top">${printer.cover && scalar(printer.cover) ? html`<bambu-dashboard-file-image class="job-cover" .hass=${this._hass} .entity=${printer.cover.entry.entity_id} .version=${scalar(printer.cover) || ''}></bambu-dashboard-file-image>` : nothing}<div class="job-name">${scalar(findEntity(printer.entities, 'subtask_name')) || this.t('noTask')}</div></div><div class="job-stage"><span>${this.t('stage')}</span><b>${stageValue(this.language, printer.stage)}</b></div>${this.progress(printer)}<div class="job-summary"><div><span>${this.t('remaining')}</span><b>${this.remaining(printer)}</b>${this.completionEstimate(printer)}</div><div><span>${this.t('layers')}</span><b>${this.sensor(printer, 'current_layer')} / ${this.sensor(printer, 'total_layers')}</b></div></div></div></section>` },
-      { id: 'controls', label: this.t('controls'), content: html`<section class="panel controls-panel"><div class="panel-head"><h2>${icon('tune')} ${this.t('controls')}</h2></div><div class="panel-body">${this.renderControls(printer)}</div></section>` },
+      { id: 'job', label: this.t('task'), content: html`<section class="panel current-job"><div class="panel-head"><h2>${icon('folder')} ${this.t('task')}</h2>${this.statusBadge(printer)}</div><div class="panel-body"><div class="job-top">${printer.cover && preview ? html`<bambu-dashboard-file-image class="job-cover" .hass=${this._hass} .entity=${printer.cover.entry.entity_id} .version=${preview}></bambu-dashboard-file-image>` : nothing}<div class="job-name">${this.taskLabel(printer)}</div></div>${bambu ? html`<div class="job-stage"><span>${this.t('stage')}</span><b>${stageValue(this.language, printer.stage)}</b></div>` : nothing}${this.progress(printer)}<div class="job-summary"><div><span>${this.t('remaining')}</span><b>${this.remaining(printer)}</b>${this.completionEstimate(printer)}</div><div><span>${this.t('layers')}</span><b>${this.sensor(printer, 'current_layer')} / ${this.sensor(printer, 'total_layers')}</b></div></div></div></section>` },
+    ];
+    if (bambu) cards.push({ id: 'controls', label: this.t('controls'), content: html`<section class="panel controls-panel"><div class="panel-head"><h2>${icon('tune')} ${this.t('controls')}</h2></div><div class="panel-body">${this.renderControls(printer)}</div></section>` });
+    cards.push(
       { id: 'alerts', label: this.t('alerts'), content: html`<bambu-printer-diagnostics .printer=${printer} .language=${this.language}></bambu-printer-diagnostics>` },
       { id: 'temperature-history', label: this.t('temperatureHistory'), content: html`<bambu-printer-history .hass=${this._hass} .printer=${printer} .language=${this.language} .now=${this._now}></bambu-printer-history>` },
-      { id: 'metrics', label: this.t('liveParameters'), content: html`<section class="panel live-metrics"><div class="panel-head"><h2>${icon('heat')} ${this.t('liveParameters')}</h2></div><div class="detail-metrics">${[['nozzle', 'nozzle_temp', 'target_nozzle_temp'], ['bed', 'bed_temp', 'target_bed_temp'], ['fan', 'cooling_fan_speed', ''], ['heatbreakFan', 'heatbreak_fan_speed', ''], ['weight', 'print_weight', ''], ['length', 'print_length', '']].map(([label, key, target]) => html`<div class="metric"><div class="metric-top">${icon(label === 'nozzle' || label === 'bed' ? 'heat' : 'tune')}${this.t(label as Message)}</div><strong>${this.sensor(printer, key)}</strong>${target ? html`<small>→ ${this.sensor(printer, target)}</small>` : nothing}</div>`)}</div></section>` },
-      { id: 'device-health', label: this.t('deviceHealth'), content: html`<bambu-printer-diagnostics .printer=${printer} .language=${this.language} variant="device"></bambu-printer-diagnostics>` },
-    ];
+      { id: 'metrics', label: this.t('liveParameters'), content: html`<section class="panel live-metrics"><div class="panel-head"><h2>${icon('heat')} ${this.t('liveParameters')}</h2></div><div class="detail-metrics">${metrics.map(([label, key, target]) => html`<div class="metric"><div class="metric-top">${icon(label === 'nozzle' || label === 'bed' ? 'heat' : 'tune')}${this.t(label as Message)}</div><strong>${this.sensor(printer, key)}</strong>${target ? html`<small>→ ${this.sensor(printer, target)}</small>` : nothing}</div>`)}</div></section>` },
+    );
+    if (bambu) cards.push({ id: 'device-health', label: this.t('deviceHealth'), content: html`<bambu-printer-diagnostics .printer=${printer} .language=${this.language} variant="device"></bambu-printer-diagnostics>` });
     if (printer.ams.length) cards.push(...printer.ams.map((unit) => ({ id: `ams:${unit.device.id}`, label: this.filamentSourceLabel(unit), content: this.renderAmsUnit(printer, unit, false) })));
-    else cards.push({ id: 'filament-empty', label: this.t('ams'), content: html`<section class="panel empty">${icon('spool')}<p>${this.t('noAms')}</p></section>` });
+    else if (bambu) cards.push({ id: 'filament-empty', label: this.t('ams'), content: html`<section class="panel empty">${icon('spool')}<p>${this.t('noAms')}</p></section>` });
     cards.push({ id: 'recent-events', label: this.t('recentEvents'), content: html`<bambu-printer-history .hass=${this._hass} .printer=${printer} .language=${this.language} .now=${this._now} variant="events"></bambu-printer-history>` });
-    cards.push({ id: 'notifications', label: this.t('completionNotifications'), content: html`<bambu-completion-notifications .hass=${this._hass} .printer=${printer} .registry=${this._catalogState.snapshot} .language=${this.language} .compact=${true}></bambu-completion-notifications>` });
+    if (bambu) cards.push({ id: 'notifications', label: this.t('completionNotifications'), content: html`<bambu-completion-notifications .hass=${this._hass} .printer=${printer} .registry=${this._catalogState.snapshot} .language=${this.language} .compact=${true}></bambu-completion-notifications>` });
     return html`<bambu-detail-layout .hass=${this._hass} .printerId=${printer.id} .language=${this.language} .cards=${cards}></bambu-detail-layout>`;
   }
   private renderControls(printer: Printer) {
@@ -437,14 +456,14 @@ export class BambuDashboardCard extends LitElement {
     const query = this._search.toLocaleLowerCase();
     const rows = this.currentPrinters.flatMap((printer) => printer.allEntities.map((entity) => ({ printer, entity })))
       .filter(({ printer, entity }) => `${printer.name} ${printer.haName} ${entityName(entity)} ${entity.entry.entity_id} ${entity.state?.state || ''}`.toLocaleLowerCase().includes(query));
-    return html`<div class="section-heading"><div><h2>${this.t('parameters')}</h2><p class="description">${rows.length} entities · ha-bambulab</p></div></div><label class="search-box">${icon('search')}<input aria-label=${this.t('search')} placeholder=${this.t('search')} .value=${this._search} @input=${(event: Event) => { this._search = (event.target as HTMLInputElement).value; }}/></label>
-      ${rows.length ? html`<section class="panel" style="overflow-x:auto"><table class="parameter-table"><thead><tr><th>${this.t('entity')}</th><th>${this.t('value')}</th><th>${this.t('details')}</th></tr></thead><tbody>${repeat(rows, ({ entity }) => entity.entry.entity_id, ({ printer, entity }) => html`<tr><td><div class="entity-name">${entityName(entity)}</div><div class="entity-id">${printer.name} · ${domainOf(entity.entry.entity_id)}</div></td><td><span class="entity-value">${this.value(entity)}</span></td><td><details><summary>${this.t('attributes')}</summary><div class="entity-id">${entity.entry.entity_id}</div><dl class="attribute-grid"><dt>${this.t('updated')}</dt><dd>${this.date(entity.state?.last_updated)}</dd>${Object.entries(parameterAttributes(entity)).map(([key, value]) => html`<dt>${key}</dt><dd>${typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value)}</dd>`)}</dl><button class="button small" @click=${() => this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: entity.entry.entity_id }, bubbles: true, composed: true }))}>${this.t('details')}</button></details></td></tr>`)}</tbody></table></section>` : this.renderEmpty('search', this.t('noParameters'))}`;
+    return html`<div class="section-heading"><div><h2>${this.t('parameters')}</h2><p class="description">${rows.length} entities</p></div></div><label class="search-box">${icon('search')}<input aria-label=${this.t('search')} placeholder=${this.t('search')} .value=${this._search} @input=${(event: Event) => { this._search = (event.target as HTMLInputElement).value; }}/></label>
+      ${rows.length ? html`<section class="panel" style="overflow-x:auto"><table class="parameter-table"><thead><tr><th>${this.t('entity')}</th><th>${this.t('value')}</th><th>${this.t('details')}</th></tr></thead><tbody>${repeat(rows, ({ entity }) => entity.entry.entity_id, ({ printer, entity }) => html`<tr><td><div class="entity-name">${entityName(entity)}</div><div class="entity-id">${printer.name} · ${domainOf(entity.entry.entity_id)}</div></td><td><span class="entity-value">${this.value(entity)}</span></td><td><details><summary>${this.t('attributes')}</summary><div class="entity-id">${entity.entry.entity_id}</div><dl class="attribute-grid"><dt>${this.t('updated')}</dt><dd>${this.date(entity.state?.last_updated)}</dd>${Object.entries(parameterAttributes(entity)).map(([key, value]) => html`<dt>${key}</dt><dd>${typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value)}</dd>`)}</dl>${isBambu(printer) ? html`<button class="button small" @click=${() => this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: entity.entry.entity_id }, bubbles: true, composed: true }))}>${this.t('details')}</button>` : nothing}</details></td></tr>`)}</tbody></table></section>` : this.renderEmpty('search', this.t('noParameters'))}`;
   }
 
   private renderDialog() {
     const dialog = this._dialog;
     if (!dialog) return nothing;
-    const printer = this.printers.find((candidate) => candidate.id === dialog.printerId);
+    const printer = this.printers.filter(isBambu).find((candidate) => candidate.id === dialog.printerId);
     if (!printer) return html`<div class="overlay"><section class="dialog" role="dialog" aria-modal="true"><div class="dialog-body">The target printer was removed.</div><div class="dialog-footer"><button class="button" @click=${() => this.closeDialog()}>${this.t('close')}</button></div></section></div>`;
     const busy = this._pending.has(printer.id);
     const incompatible = dialog.kind === 'start' && dialog.metadata ? projectCompatibility(dialog.metadata, printer.model, numeric(findEntity(printer.entities, 'nozzle_diameter'))).length > 0 : false;
@@ -454,7 +473,7 @@ export class BambuDashboardCard extends LitElement {
   private renderStartFields(printer: Printer, dialog: StartDialog, busy: boolean) {
     if (dialog.loading) return html`<p>${this.t('checking')}</p>`;
     const compatibility = dialog.metadata ? projectCompatibility(dialog.metadata, printer.model, numeric(findEntity(printer.entities, 'nozzle_diameter'))) : [];
-    return html`<label class="field"><span>${this.t('target')}</span><select aria-label=${this.t('target')} data-value=${printer.id} ?disabled=${busy} @change=${(event: Event) => { this._dialog = { ...dialog, printerId: (event.target as HTMLSelectElement).value, error: '', acknowledged: false, options: { ...dialog.options, useAms: false, amsMapping: '' } }; }}>${this.printers.map((target) => html`<option value=${target.id} ?disabled=${!canStart(target) || this._pending.has(target.id)}>${target.name} · ${target.model}</option>`)}</select></label>
+    return html`<label class="field"><span>${this.t('target')}</span><select aria-label=${this.t('target')} data-value=${printer.id} ?disabled=${busy} @change=${(event: Event) => { this._dialog = { ...dialog, printerId: (event.target as HTMLSelectElement).value, error: '', acknowledged: false, options: { ...dialog.options, useAms: false, amsMapping: '' } }; }}>${this.printers.filter(isBambu).map((target) => html`<option value=${target.id} ?disabled=${!canStart(target) || this._pending.has(target.id)}>${target.name} · ${target.model}</option>`)}</select></label>
       ${dialog.error ? html`<div class="banner error" role="alert">${dialog.error}</div>` : nothing}${compatibility.length ? html`<div class="banner error">${compatibility.join(' ')}</div>` : nothing}
       ${dialog.file ? html`<div class="field"><span>${this.t('task')}</span><b>${dialog.file.filename}</b></div>` : html`<label class="field"><span>${this.t('sdPath')}</span><input placeholder="cache/project.3mf" .value=${dialog.path} ?disabled=${busy} @input=${(event: Event) => { this._dialog = { ...dialog, path: (event.target as HTMLInputElement).value }; }}/></label><label class="check"><input type="checkbox" .checked=${dialog.acknowledged} ?disabled=${busy} @change=${(event: Event) => { this._dialog = { ...dialog, acknowledged: (event.target as HTMLInputElement).checked }; }}/>${this.t('manualConfirm')}</label>`}
       <label class="field"><span>${this.t('plate')}</span>${dialog.metadata ? html`<select data-value=${String(dialog.options.plate)} ?disabled=${busy} @change=${(event: Event) => this.updateOptions({ plate: Number((event.target as HTMLSelectElement).value) })}>${dialog.metadata.plates.map((plate) => html`<option value=${plate.id}>${plate.id} · ${plate.name}</option>`)}</select>` : html`<input type="number" min="1" max="100" .value=${String(dialog.options.plate)} ?disabled=${busy} @input=${(event: Event) => this.updateOptions({ plate: Number((event.target as HTMLInputElement).value) })}/>`}</label>
@@ -466,5 +485,5 @@ export class BambuDashboardCard extends LitElement {
 
 customElements.define('bambu-dashboard-card', BambuDashboardCard);
 window.customCards = window.customCards || [];
-window.customCards.push({ type: 'bambu-dashboard-card', name: 'Bambu Dashboard', preview: true, description: 'Complete multi-printer workspace for ha-bambulab.' });
+window.customCards.push({ type: 'bambu-dashboard-card', name: 'Bambu Dashboard', preview: true, description: 'Bambu Lab printer management and Creality monitoring.' });
 console.info(`%c BAMBU DASHBOARD %c ${CARD_VERSION} `, 'background:#00ae42;color:#08291f;font-weight:bold;padding:4px', 'background:#15201b;color:#cfe9de;padding:4px');

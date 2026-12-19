@@ -1,6 +1,8 @@
 # Bambu Dashboard Card
 
-A complete multi-printer dashboard for Home Assistant, built with TypeScript and Lit and powered by the existing [ha-bambulab](https://github.com/greghesp/ha-bambulab) integration.
+A multi-printer dashboard for Home Assistant, built with TypeScript and Lit. Manage Bambu printers with [ha-bambulab](https://github.com/greghesp/ha-bambulab).
+
+**Development build:** [Creality monitoring](docs/installation.md#creality-monitoring-development-build) adds read-only printers from ha_creality_ws alongside Bambu printers. This feature is not in v0.1.1. Ender-3 V3 Mega hardware compatibility remains unverified.
 
 **Current release: [v0.1.1](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.1.1)** — early-use milestone. Tested with HA 2026.10.2 and ha-bambulab 2.2.26 on A1 / AMS Lite. Physical printer controls, real external-camera playback and broader models including P2S still need hardware validation.
 
@@ -50,7 +52,7 @@ Completion reminders are configured in a printer's detail view by an HA administ
 
 ## Scope and compatibility
 
-Requires Home Assistant and ha-bambulab. Initial hardware validation targets A1 printers and AMS Lite. Support for additional models is derived from their registered entities and capabilities, with model-specific behavior documented as it is tested.
+Requires Home Assistant and the integration for each printer brand. Initial hardware validation targets A1 printers and AMS Lite. Support for additional models is derived from their registered entities and capabilities, with model-specific behavior documented as it is tested.
 
 The integration's `print_history` endpoint lists **cached project files**, not a complete record of completed prints. The UI must preserve that distinction. Historical cloud task storage is outside the initial release.
 

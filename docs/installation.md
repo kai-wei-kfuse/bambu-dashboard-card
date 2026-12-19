@@ -3,7 +3,7 @@
 ## Requirements
 
 - Home Assistant with authenticated frontend file requests and the device/entity registries. The initial implementation is tested on HA 2026.10.2; older versions have not been verified rather than being blocked by an arbitrary version gate.
-- [ha-bambulab](https://github.com/greghesp/ha-bambulab) with your printers already configured.
+- [ha-bambulab](https://github.com/greghesp/ha-bambulab) for Bambu printers, or [ha_creality_ws](https://github.com/3dg1luk43/ha_creality_ws) for Creality monitoring in the development build. A mixed fleet uses both.
 - Permission to read the device/entity registries and invoke the required HA services.
 
 The first implementation targets the entity and file API contracts inspected in ha-bambulab v2.2.26. A1 and AMS Lite are the initial hardware targets. Other models require verification; do not assume identical controls or slicing compatibility.
@@ -23,11 +23,40 @@ If the project is not yet visible in your local HACS catalog, refresh the catalo
 
 Release v0.1.1 is a public milestone for early use, not a claim that all hardware controls or models have been physically validated. Its assets include `bambu-dashboard-card.js`, `bambu-dashboard.yaml` and `SHA256SUMS.txt`. Manual users can copy the release JavaScript into HA's `www/bambu-dashboard/` directory and use the dashboard YAML below.
 
+## Creality monitoring (development build)
+
+1. Install **Creality WebSocket Integration** in HACS and restart HA. The
+   integration version used for development (0.9.10) requires HA 2026.7.0+.
+2. In **Settings → Devices & services → Add integration**, choose that
+   integration and enter the printer's LAN IP or hostname. HA must reach
+   the printer on TCP 9999. The setup probe checks connectivity only.
+   Confirm **Print status** is enabled and reports a real state, then compare
+   temperatures and progress with the printer during a normal job. The
+   upstream compatibility list does not explicitly include Ender-3 V3 Mega.
+3. Use this branch's `dist/bambu-dashboard-card.js`, not the v0.1.1 release.
+   Copy it to `<config>/www/bambu-dashboard/bambu-dashboard-card.js`. In
+   **Settings → Dashboards → Resources**, record the current resource URL
+   and change that entry to `/local/bambu-dashboard/bambu-dashboard-card.js?v=creality`
+   (JavaScript module). If none exists, add it once. Do not load two copies.
+   Hard-refresh HA. To roll back, restore the previous URL or manual file.
+4. Keep your existing dashboard YAML. Auto discovery includes both brands.
+   In selected mode, also check the new printer in the editor. If the printer
+   is missing, check its enabled print-status sensor and refresh the registry.
+   Use **External camera** to select an HA camera such as a separately
+   integrated Xiaomi camera. A printer camera is optional.
+
+Creality details are read-only: job, progress, layers, remaining time, ETA
+while printing, live readings, reported faults, HA history and optional media.
+Processing may mean a cancellation, so it has no running ETA. The current
+error code is not a historical error log. Temperature charts use the recorded
+sensor and number entities. AMS, cached projects, printer controls, Bambu
+device diagnostics and completion automations below apply only to Bambu.
+
 ## Complete dashboard
 
 Create a new blank dashboard in Home Assistant, open its raw configuration editor, and paste [the complete dashboard configuration](../dashboards/bambu-dashboard.yaml). This creates a full-width multi-printer workspace with built-in navigation, not a collection of cards to assemble manually.
 
-Automatic discovery includes all registered Bambu printers. The visual editor can select a subset, change the title/language, and reorder selected devices. Adding a printer through ha-bambulab updates the directory without editing entity IDs. Single-printer setups open directly to that printer's detail view by default; set `default_device` (or **Opening view** in the visual editor) to choose a specific starting printer or force **All printers** (`overview`).
+Automatic discovery includes supported printers with an enabled print-status sensor. The visual editor can select a subset, change the title/language, and reorder selected devices. Adding a printer through either integration updates the directory without editing entity IDs. Single-printer setups open directly to that printer's detail view by default; set `default_device` (or **Opening view** in the visual editor) to choose a specific starting printer or force **All printers** (`overview`).
 
 The main printer label uses ha-bambulab's **Printer name** sensor. Its HA device name appears as secondary identity; if that sensor is absent, disabled or unavailable, the HA name remains the main label. Parameter search accepts both names. The dashboard does not rename HA devices or alter command targets.
 
@@ -39,7 +68,7 @@ The overview filters printers by **All printers**, **Active jobs**, **Faults**, 
 
 Each overview camera has an **External camera** entry; the detail camera header provides the same picker. First connect the external camera through a Home Assistant integration and verify that HA exposes a `camera.*` entity. Open the picker for the desired printer, choose the external entity and select **Save camera**. The overview and detail then use that same entity and label the source as external. Select **Built-in camera** and save to restore the printer's original source.
 
-The list uses camera states accessible to the current HA session, with entity-registry names/status. ha-bambulab's own cameras are excluded from the external list. Newly added entities appear as HA updates arrive. With no external entities, the picker explains how to connect one and links to HA integrations; it does not invent an external source or scan the network.
+The list uses camera states accessible to the current HA session, with entity-registry names/status. Both printer integrations' own cameras are excluded from the external list. Newly added entities appear as HA updates arrive. With no external entities, the picker explains how to connect one and links to HA integrations; it does not invent an external source or scan the network.
 
 Selections are saved per printer and authenticated HA user with native frontend user data, restored on opening or refreshing another client. Selection needs no administrator role; installing/configuring an HA camera integration may require an HA administrator. Already-open tabs are not subscribed to live preference changes. Cancel never saves, failed saves keep the draft, and storage errors remain visible. An unavailable, unknown, disabled or removed selected source is shown explicitly, without silently switching back to the built-in camera.
 

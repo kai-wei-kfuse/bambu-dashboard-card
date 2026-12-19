@@ -2,11 +2,11 @@
 
 ## Architecture
 
-Version: 1.1. Notification scope is defined by [change proposal 002](initial-changes/002-completion-notifications.md) and [ADR 002](adr/002-native-completion-notifications.md).
+Version: 1.2. See [proposal 003](initial-changes/003-creality-monitoring.md) and [ADR 010](adr/010-creality-monitoring.md) for Creality monitoring. Notification scope remains defined by [ADR 002](adr/002-native-completion-notifications.md).
 
-The product is a complete Home Assistant dashboard and a reusable native custom card. The frontend uses TypeScript, Lit, CSS Grid, and Vite. Home Assistant and ha-bambulab remain the sole source of printer state and the sole path for printer commands.
+The product is a complete Home Assistant dashboard and a reusable native custom card. The frontend uses TypeScript, Lit, CSS Grid, and Vite. HA supplies printer state through ha-bambulab and ha_creality_ws. Commands go through HA for Bambu printers only.
 
-The card receives HA state and shares a registry index per HA connection. A printer is identified by its registered Bambu entities, not a hard-coded model list or entity name. Child devices link AMS and external spools to their printer. Device IDs are keys; domain and translation/unique keys distinguish entities with identical names.
+The card receives HA state and shares a registry index per HA connection. A printer is identified by its registered platform and print-status sensor, not a hard-coded model list or entity name. Child devices link AMS and external spools to their Bambu printer. Device IDs are keys; domain and translation/unique keys distinguish entities with identical names.
 
 Completion reminders use persistent native HA automations configured by the card through HA's authenticated admin API. Those automations, rather than the browser, detect completion and send notifications. Their configuration is the sole persistent source of reminder settings.
 
@@ -42,3 +42,4 @@ Cloud history persistence, arbitrary G-code execution, slicing models, and print
 | --- | --- | --- |
 | 1.0 | 2026-10-22 | Initial dashboard architecture. |
 | 1.1 | 2026-10-22 | Add native backend completion reminders; see change proposal 002 and ADR 002. |
+| 1.2 | 2026-12-19 | Extend discovery to read-only Creality devices per proposal 003 and ADR 010. |

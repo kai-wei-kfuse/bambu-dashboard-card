@@ -1,4 +1,4 @@
-import { findEntity } from './printers';
+import { findEntity, isBambu } from './printers';
 import type { Printer } from './printers';
 import type { HassEntity, RegistrySnapshot } from '../ha/types';
 import type { Language } from '../ui/i18n';
@@ -78,6 +78,7 @@ export function buildTestNotification(printer: Printer, settings: Omit<Notificat
 }
 
 export function buildNotificationAutomation(printer: Printer, settings: NotificationSettings): AutomationConfig {
+  if (!isBambu(printer)) throw new Error('Completion automations require a Bambu printer.');
   const status = findEntity(printer.entities, 'print_status');
   if (!status || status.entry.device_id !== printer.id) throw new Error('The printer has no registered print-status sensor.');
   const id = identifier(printer.id);

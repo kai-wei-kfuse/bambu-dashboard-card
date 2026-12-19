@@ -1,5 +1,17 @@
 # Current status
 
+## Creality monitoring — 2026-12-19 (development build)
+
+Stage 2 v1.17 adds read-only ha_creality_ws discovery and monitoring alongside
+Bambu, per [ADR 010](adr/010-creality-monitoring.md). Reviewed against
+ha_creality_ws 0.9.10 (58c0081). The [setup guide](installation.md#creality-monitoring-development-build)
+distinguishes this build from the published v0.1.1.
+
+159 tests across 21 files, type checking and production build passed. A
+synthetic HA session loaded the built module in happy-dom, opened the Chinese
+Mega detail view, updated progress and refreshed the preview without a
+printer command. Real Mega connectivity, live data and media remain unverified.
+
 ## Initial implementation
 
 Implemented: complete multi-printer dashboard, device/entity discovery, complete parameter search, camera rendering, AMS and external spools, current-project cover, light/speed/print service integration, cached files and 3MF preflight, explicit command confirmation, and the visual editor.
