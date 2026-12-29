@@ -6,6 +6,49 @@ import { fixtureHass } from './fixtures';
 afterEach(() => { document.body.replaceChildren(); vi.unstubAllGlobals(); delete window.loadCardHelpers; });
 
 describe('authenticated media lifecycle', () => {
+  it('keeps a single pending load per connection, discards stale work and tracks native stream recovery', async () => {
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(private cb: IntersectionObserverCallback) {}
+      observe() { this.cb([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver); }
+      disconnect() {}
+    });
+    const create = vi.fn(() => Object.assign(document.createElement('hui-picture-entity-card'), { setConfig() {} }));
+    let finish!: () => void;
+    const pending = new Promise<void>((resolve) => { finish = resolve; });
+    const load = window.loadCardHelpers = vi.fn(async () => ({ createCardElement: create }));
+    load.mockImplementationOnce(async () => { await pending; return { createCardElement: create }; });
+    const camera = new BambuCamera();
+    const hass = fixtureHass();
+    hass.states['camera.live'] = { entity_id: 'camera.live', state: 'idle', attributes: { supported_features: 2 } };
+    camera.entity = 'camera.live';
+    camera.hass = hass;
+    document.body.append(camera);
+    await camera.updateComplete;
+    camera.hass = { ...hass };
+    await camera.updateComplete;
+    expect(load).toHaveBeenCalledTimes(1);
+    const root = camera.shadowRoot!;
+    expect(root.querySelector('[role=status]')?.textContent).toContain('Loading');
+    camera.hass = { ...hass, connection: fixtureHass().connection };
+    await vi.waitFor(() => expect(root.querySelector('hui-picture-entity-card')).not.toBeNull());
+    const card = root.querySelector('hui-picture-entity-card')!;
+    finish();
+    await pending;
+    await camera.updateComplete;
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(root.querySelector('.loading')).not.toBeNull();
+    card.dispatchEvent(new CustomEvent('camera-stream-status-changed', { detail: { disconnected: 'stream_failed' } }));
+    await camera.updateComplete;
+    expect(root.querySelector('[role=status]')?.textContent).toContain('Unavailable');
+    card.dispatchEvent(new CustomEvent('camera-stream-status-changed', { detail: { connecting: true } }));
+    await camera.updateComplete;
+    expect(root.querySelector('[role=status]')?.textContent).toContain('Loading');
+    card.dispatchEvent(new Event('load'));
+    await camera.updateComplete;
+    expect(root.querySelector('[role=status]')).toBeNull();
+    expect(root.querySelector('hui-picture-entity-card')).toBe(card);
+  });
+
   it.each([[0, 'auto'], [2, 'live']])('delegates an external HA camera with feature %s to native %s mode', async (features, view) => {
     let visibility!: IntersectionObserverCallback;
     vi.stubGlobal('IntersectionObserver', class {

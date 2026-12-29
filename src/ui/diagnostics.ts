@@ -1,7 +1,8 @@
 import { LitElement, html, nothing } from 'lit';
 import { binaryReading, diagnosticEntity, printerAlerts } from '../domain/diagnostics';
-import { entityAvailability } from '../domain/printers';
+import { bambuConfigEntry, entityAvailability } from '../domain/printers';
 import type { Printer } from '../domain/printers';
+import type { HomeAssistant } from '../ha/types';
 import { entityValue } from './entity-value';
 import { text } from './i18n';
 import type { Language, Message } from './i18n';
@@ -14,9 +15,19 @@ const deviceFields: { key: string; label: Message; domain?: string }[] = [
   { key: 'firmware_update', label: 'firmwareStatus', domain: 'binary_sensor' }, { key: 'total_usage_hours', label: 'estimatedUsage' },
 ];
 
+export function connectionSettings(printer: Printer, language: Language, user: HomeAssistant['user']) {
+  if (!user?.is_admin) return nothing;
+  const id = bambuConfigEntry(printer);
+  if (!id) return nothing;
+  const label = text(language, 'connectionSettings');
+  return html`<a class="connection-settings" aria-label=${label + ' · ' + printer.name}
+    href=${'/config/integrations/integration/bambu_lab?config_entry=' + id}>${icon('tune')}<span>${label}</span></a>`;
+}
+
 export class BambuPrinterDiagnostics extends LitElement {
-  static properties = { printer: { attribute: false }, language: { attribute: false }, variant: {} };
+  static properties = { printer: { attribute: false }, language: { attribute: false }, user: { attribute: false }, variant: {} };
   printer?: Printer;
+  user?: HomeAssistant['user'];
   language: Language = 'en';
   variant: 'alerts' | 'device' = 'alerts';
   protected createRenderRoot(): HTMLElement { return this; }
@@ -37,7 +48,17 @@ export class BambuPrinterDiagnostics extends LitElement {
 
   protected render() {
     if (!this.printer) return nothing;
-    if (this.variant === 'device') return html`<section class="panel device-health"><div class="panel-head"><h2>${icon('connection')} ${this.t('deviceHealth')}</h2><span class="description">${this.printer.model}</span></div><dl class="device-readings">${deviceFields.map((field) => html`<div><dt>${this.t(field.label)}</dt><dd>${this.deviceValue(field)}</dd></div>`)}</dl><p class="panel-note">${this.t('usageEstimateHelp')}</p></section>`;
+    if (this.variant === 'device') {
+      const printer = this.printer;
+      return html`<section class="panel device-health">
+        <div class="panel-head"><h2>${icon('connection')} ${this.t('deviceHealth')}</h2><span class="description">${printer.model}</span></div>
+        <dl class="device-readings">${deviceFields.map((field) => html`<div><dt>${this.t(field.label)}</dt>
+          <dd>${this.deviceValue(field)}
+            ${field.key === 'mqtt_mode' ? connectionSettings(printer, this.language, this.user) : nothing}
+          </dd></div>`)}</dl>
+        <p class="panel-note">${this.t('usageEstimateHelp')}</p>
+      </section>`;
+    }
     const { groups, status, errorCode } = printerAlerts(this.printer);
     const headings: Record<typeof status, Message> = { offline: 'alertsOffline', alert: 'alertsActive', clear: 'alertsClear', unknown: 'alertsUnknown' };
     return html`<section class="panel alerts-panel"><div class="panel-head"><h2>${icon('alert')} ${this.t('alerts')}</h2><span class="diagnostic-state ${status}">${this.t(headings[status])}</span></div><div class="diagnostic-body">

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Set up independent fault alerts for Bambu and Creality printers. HA sends one alert per continuous incident using the selected destination and style. Existing Bambu completion automations are unchanged.
+- Add, preview, rename, enlarge and remove studio cameras on the overview. Optional pan and tilt use explicitly configured single-step HA buttons. Administrators can change HA's shared stream preload setting.
+- Show camera startup progress, hide unused printer camera views and open the correct Bambu integration entry from the overview or detail view.
+
 ## 0.2.0 — 2026-12-19
 
 - Recent files ([#7](https://github.com/kai-wei-kfuse/bambu-dashboard-card/issues/7), reported by @normanrade): a zero-byte file no longer prevents valid projects from loading. It stays visible with a warning and cannot be downloaded or printed.

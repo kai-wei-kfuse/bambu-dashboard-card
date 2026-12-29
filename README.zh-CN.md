@@ -8,7 +8,9 @@
 2. 在「设置 → 设备与服务 → 添加集成」中搜索该集成，填写打印机局域网 IP。确认打印状态和温度会更新，仅添加设备成功不足以确认兼容。
 3. 在 HACS 中将面板更新到 v0.2.0，刷新前端即可保留原有仪表盘。使用手动筛选时需在编辑器勾选新设备。摄像头单独接入 HA 后，在该打印机的「外接摄像头」中选择。
 
-已在 HA 2026.10.2 上验证 A1 / AMS Lite 和 Ender-3 V3 Mega（F027）的实机数据。实体打印控制、外接摄像头播放和更多机型仍待真机验收。
+**尚未发布的更新**：可单独设置[打印机故障提醒](docs/installation.md#fault-reminders)，在总览[添加工作室摄像头](docs/installation.md#studio-camera)，隐藏没有接镜头的画面，或打开[指定拓竹打印机的连接设置](docs/installation.md#switch-a-bambu-printer-between-lan-and-cloud)。这些功能不包含在 v0.2.0 中。
+
+已在 HA 2026.10.2 上验证 A1 / AMS Lite 和 Ender-3 V3 Mega（F027）的实机数据。实体打印控制和更多机型仍待真机验收。
 
 [English](README.md) · [通过 HACS 添加](https://my.home-assistant.io/redirect/hacs_repository/?owner=kai-wei-kfuse&repository=bambu-dashboard-card&category=plugin) · [反馈问题](https://github.com/kai-wei-kfuse/bambu-dashboard-card/issues/new/choose)
 
@@ -33,7 +35,7 @@
 - 缓存项目、下载、3MF 元数据校验、文件检查/上传与再次打印。
 - 响应式布局、HA 明暗主题、可视化配置。
 
-拓竹数据和控制命令经过 ha-bambulab。创想三维通过 ha_creality_ws 读取数据，不使用拓竹的控制、AMS、缓存项目或提醒。外接画面使用 HA 摄像头实体。卡片不建立额外 MQTT 连接，也不保存打印机或摄像头密码。
+拓竹数据和控制命令经过 ha-bambulab。创想三维通过 ha_creality_ws 读取数据，不使用拓竹的控制、AMS、缓存项目或完成提醒。开发版支持两种品牌的故障提醒，通过 HA 自动化发送，关闭页面后仍然有效。外接画面使用 HA 摄像头实体。卡片不建立额外 MQTT 连接，也不保存打印机或摄像头密码。
 
 请先阅读[安装说明](docs/installation.md)。完整仪表盘配置位于 [dashboards/bambu-dashboard.yaml](dashboards/bambu-dashboard.yaml)。
 

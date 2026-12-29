@@ -253,86 +253,86 @@ var y = class extends HTMLElement {
 };
 y.elementStyles = [], y.shadowRootOptions = { mode: "open" }, y[v("elementProperties")] = /* @__PURE__ */ new Map(), y[v("finalized")] = /* @__PURE__ */ new Map(), ee?.({ ReactiveElement: y }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var ie = globalThis, b = (e) => e, x = ie.trustedTypes, S = x ? x.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ae = "$lit$", C = `lit$${Math.random().toFixed(9).slice(2)}$`, oe = "?" + C, se = `<${oe}>`, w = document, T = () => w.createComment(""), ce = (e) => e === null || typeof e != "object" && typeof e != "function", E = Array.isArray, le = (e) => E(e) || typeof e?.[Symbol.iterator] == "function", ue = "[ 	\n\f\r]", D = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, O = /-->/g, de = />/g, k = RegExp(`>|${ue}(?:([^\\s"'>=/]+)(${ue}*=${ue}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), fe = /'/g, pe = /"/g, me = /^(?:script|style|textarea|title)$/i, he = (e) => (t, ...n) => ({
+var ie = globalThis, b = (e) => e, ae = ie.trustedTypes, x = ae ? ae.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, oe = "$lit$", S = `lit$${Math.random().toFixed(9).slice(2)}$`, se = "?" + S, ce = `<${se}>`, C = document, w = () => C.createComment(""), T = (e) => e === null || typeof e != "object" && typeof e != "function", E = Array.isArray, le = (e) => E(e) || typeof e?.[Symbol.iterator] == "function", ue = "[ 	\n\f\r]", D = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, O = /-->/g, de = />/g, k = RegExp(`>|${ue}(?:([^\\s"'>=/]+)(${ue}*=${ue}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), fe = /'/g, pe = /"/g, me = /^(?:script|style|textarea|title)$/i, he = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), A = he(1), ge = he(2), j = Symbol.for("lit-noChange"), M = Symbol.for("lit-nothing"), _e = /* @__PURE__ */ new WeakMap(), N = w.createTreeWalker(w, 129);
-function ve(e, t) {
+}), A = he(1), ge = he(2), j = Symbol.for("lit-noChange"), M = Symbol.for("lit-nothing"), _e = /* @__PURE__ */ new WeakMap(), ve = C.createTreeWalker(C, 129);
+function ye(e, t) {
 	if (!E(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return S === void 0 ? t : S.createHTML(t);
+	return x === void 0 ? t : x.createHTML(t);
 }
-var ye = (e, t) => {
+var be = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = D;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
 		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === D ? c[1] === "!--" ? o = O : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = k) : (me.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = k) : o = de : o === k ? c[0] === ">" ? (o = i ?? D, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? k : c[3] === "\"" ? pe : fe) : o === pe || o === fe ? o = k : o === O || o === de ? o = D : (o = k, i = void 0);
 		let d = o === k && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === D ? n + se : l >= 0 ? (r.push(s), n.slice(0, l) + ae + n.slice(l) + C + d) : n + C + (l === -2 ? t : d);
+		a += o === D ? n + ce : l >= 0 ? (r.push(s), n.slice(0, l) + oe + n.slice(l) + S + d) : n + S + (l === -2 ? t : d);
 	}
-	return [ve(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, be = class e {
+	return [ye(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, xe = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = ye(t, n);
-		if (this.el = e.createElement(l, r), N.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = be(t, n);
+		if (this.el = e.createElement(l, r), ve.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = N.nextNode()) !== null && c.length < s;) {
+		for (; (i = ve.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ae)) {
-					let t = u[o++], n = i.getAttribute(e).split(C), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(oe)) {
+					let t = u[o++], n = i.getAttribute(e).split(S), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? we : r[1] === "?" ? Te : r[1] === "@" ? Ee : Ce
+						ctor: r[1] === "." ? Te : r[1] === "?" ? Ee : r[1] === "@" ? De : we
 					}), i.removeAttribute(e);
-				} else e.startsWith(C) && (c.push({
+				} else e.startsWith(S) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
 				if (me.test(i.tagName)) {
-					let e = i.textContent.split(C), t = e.length - 1;
+					let e = i.textContent.split(S), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = x ? x.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], T()), N.nextNode(), c.push({
+						i.textContent = ae ? ae.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], w()), ve.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], T());
+						i.append(e[t], w());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === oe) c.push({
+				if (i.data === se) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(C, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(S, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += C.length - 1;
+					}), e += S.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = w.createElement("template");
+		let n = C.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function P(e, t, n = e, r) {
+function N(e, t, n = e, r) {
 	if (t === j) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = ce(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = P(e, i._$AS(e, t.values), i, r)), t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = T(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = N(e, i._$AS(e, t.values), i, r)), t;
 }
-var xe = class {
+var Se = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -343,23 +343,23 @@ var xe = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? w).importNode(t, !0);
-		N.currentNode = r;
-		let i = N.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? C).importNode(t, !0);
+		ve.currentNode = r;
+		let i = ve.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new Se(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new De(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new Ce(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Oe(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = N.nextNode(), a++);
+			a !== s?.index && (i = ve.nextNode(), a++);
 		}
-		return N.currentNode = w, r;
+		return ve.currentNode = C, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, Se = class e {
+}, Ce = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
@@ -377,7 +377,7 @@ var xe = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = P(this, e, t), ce(e) ? e === M || e == null || e === "" ? (this._$AH !== M && this._$AR(), this._$AH = M) : e !== this._$AH && e !== j && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? le(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = N(this, e, t), T(e) ? e === M || e == null || e === "" ? (this._$AH !== M && this._$AR(), this._$AH = M) : e !== this._$AH && e !== j && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? le(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,24 +386,24 @@ var xe = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== M && ce(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
+		this._$AH !== M && T(this._$AH) ? this._$AA.nextSibling.data = e : this.T(C.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = be.createElement(ve(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = xe.createElement(ye(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new xe(r, this), n = e.u(this.options);
+			let e = new Se(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
 		let t = _e.get(e.strings);
-		return t === void 0 && _e.set(e.strings, t = new be(e)), t;
+		return t === void 0 && _e.set(e.strings, t = new xe(e)), t;
 	}
 	k(t) {
 		E(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(T()), this.O(T()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(w()), this.O(w()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
@@ -415,7 +415,7 @@ var xe = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, Ce = class {
+}, we = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -427,43 +427,43 @@ var xe = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = P(this, e, t, 0), a = !ce(e) || e !== this._$AH && e !== j, a && (this._$AH = e);
+		if (i === void 0) e = N(this, e, t, 0), a = !T(e) || e !== this._$AH && e !== j, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = P(this, r[n + o], t, o), s === j && (s = this._$AH[o]), a ||= !ce(s) || s !== this._$AH[o], s === M ? e = M : e !== M && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = N(this, r[n + o], t, o), s === j && (s = this._$AH[o]), a ||= !T(s) || s !== this._$AH[o], s === M ? e = M : e !== M && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
 		e === M ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, we = class extends Ce {
+}, Te = class extends we {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === M ? void 0 : e;
 	}
-}, Te = class extends Ce {
+}, Ee = class extends we {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== M);
 	}
-}, Ee = class extends Ce {
+}, De = class extends we {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = P(this, e, t, 0) ?? M) === j) return;
+		if ((e = N(this, e, t, 0) ?? M) === j) return;
 		let n = this._$AH, r = e === M && n !== M || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== M && (n === M || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, De = class {
+}, Oe = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,33 +471,33 @@ var xe = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		P(this, e);
+		N(this, e);
 	}
-}, Oe = {
-	M: ae,
-	P: C,
-	A: oe,
+}, ke = {
+	M: oe,
+	P: S,
+	A: se,
 	C: 1,
-	L: ye,
-	R: xe,
+	L: be,
+	R: Se,
 	D: le,
-	V: P,
-	I: Se,
-	H: Ce,
-	N: Te,
-	U: Ee,
-	B: we,
-	F: De
-}, ke = ie.litHtmlPolyfillSupport;
-ke?.(be, Se), (ie.litHtmlVersions ??= []).push("3.3.3");
-var Ae = (e, t, n) => {
+	V: N,
+	I: Ce,
+	H: we,
+	N: Ee,
+	U: De,
+	B: Te,
+	F: Oe
+}, Ae = ie.litHtmlPolyfillSupport;
+Ae?.(xe, Ce), (ie.litHtmlVersions ??= []).push("3.3.3");
+var je = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new Se(t.insertBefore(T(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new Ce(t.insertBefore(w(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, je = globalThis, F = class extends y {
+}, Me = globalThis, P = class extends y {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -507,7 +507,7 @@ var Ae = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Ae(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = je(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -519,21 +519,21 @@ var Ae = (e, t, n) => {
 		return j;
 	}
 };
-F._$litElement$ = !0, F.finalized = !0, je.litElementHydrateSupport?.({ LitElement: F });
-var Me = je.litElementPolyfillSupport;
-Me?.({ LitElement: F }), (je.litElementVersions ??= []).push("4.2.2");
+P._$litElement$ = !0, P.finalized = !0, Me.litElementHydrateSupport?.({ LitElement: P });
+var Ne = Me.litElementPolyfillSupport;
+Ne?.({ LitElement: P }), (Me.litElementVersions ??= []).push("4.2.2");
 // node_modules/lit-html/directive.js
-var Ne = {
+var Pe = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
 	PROPERTY: 3,
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, Pe = (e) => (...t) => ({
+}, Fe = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), Fe = class {
+}), Ie = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -547,9 +547,9 @@ var Ne = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: Ie } = Oe, Le = (e) => e, Re = () => document.createComment(""), ze = (e, t, n) => {
+}, { I: Le } = ke, Re = (e) => e, ze = () => document.createComment(""), Be = (e, t, n) => {
 	let r = e._$AA.parentNode, i = t === void 0 ? e._$AB : t._$AA;
-	if (n === void 0) n = new Ie(r.insertBefore(Re(), i), r.insertBefore(Re(), i), e, e.options);
+	if (n === void 0) n = new Le(r.insertBefore(ze(), i), r.insertBefore(ze(), i), e, e.options);
 	else {
 		let t = n._$AB.nextSibling, a = n._$AM, o = a !== e;
 		if (o) {
@@ -559,21 +559,21 @@ var Ne = {
 		if (t !== i || o) {
 			let e = n._$AA;
 			for (; e !== t;) {
-				let t = Le(e).nextSibling;
-				Le(r).insertBefore(e, i), e = t;
+				let t = Re(e).nextSibling;
+				Re(r).insertBefore(e, i), e = t;
 			}
 		}
 	}
 	return n;
-}, I = (e, t, n = e) => (e._$AI(t, n), e), Be = {}, Ve = (e, t = Be) => e._$AH = t, He = (e) => e._$AH, Ue = (e) => {
+}, F = (e, t, n = e) => (e._$AI(t, n), e), Ve = {}, He = (e, t = Ve) => e._$AH = t, Ue = (e) => e._$AH, We = (e) => {
 	e._$AR(), e._$AA.remove();
-}, We = (e, t, n) => {
+}, Ge = (e, t, n) => {
 	let r = /* @__PURE__ */ new Map();
 	for (let i = t; i <= n; i++) r.set(e[i], i);
 	return r;
-}, Ge = Pe(class extends Fe {
+}, Ke = Fe(class extends Ie {
 	constructor(e) {
-		if (super(e), e.type !== Ne.CHILD) throw Error("repeat() can only be used in text expressions");
+		if (super(e), e.type !== Pe.CHILD) throw Error("repeat() can only be used in text expressions");
 	}
 	dt(e, t, n) {
 		let r;
@@ -589,36 +589,36 @@ var Ne = {
 		return this.dt(e, t, n).values;
 	}
 	update(e, [t, n, r]) {
-		let i = He(e), { values: a, keys: o } = this.dt(t, n, r);
+		let i = Ue(e), { values: a, keys: o } = this.dt(t, n, r);
 		if (!Array.isArray(i)) return this.ut = o, a;
 		let s = this.ut ??= [], c = [], l, u, d = 0, f = i.length - 1, p = 0, m = a.length - 1;
 		for (; d <= f && p <= m;) if (i[d] === null) d++;
 		else if (i[f] === null) f--;
-		else if (s[d] === o[p]) c[p] = I(i[d], a[p]), d++, p++;
-		else if (s[f] === o[m]) c[m] = I(i[f], a[m]), f--, m--;
-		else if (s[d] === o[m]) c[m] = I(i[d], a[m]), ze(e, c[m + 1], i[d]), d++, m--;
-		else if (s[f] === o[p]) c[p] = I(i[f], a[p]), ze(e, i[d], i[f]), f--, p++;
-		else if (l === void 0 && (l = We(o, p, m), u = We(s, d, f)), l.has(s[d])) {
+		else if (s[d] === o[p]) c[p] = F(i[d], a[p]), d++, p++;
+		else if (s[f] === o[m]) c[m] = F(i[f], a[m]), f--, m--;
+		else if (s[d] === o[m]) c[m] = F(i[d], a[m]), Be(e, c[m + 1], i[d]), d++, m--;
+		else if (s[f] === o[p]) c[p] = F(i[f], a[p]), Be(e, i[d], i[f]), f--, p++;
+		else if (l === void 0 && (l = Ge(o, p, m), u = Ge(s, d, f)), l.has(s[d])) {
 			if (l.has(s[f])) {
 				let t = u.get(o[p]), n = t === void 0 ? null : i[t];
 				if (n === null) {
-					let t = ze(e, i[d]);
-					I(t, a[p]), c[p] = t;
-				} else c[p] = I(n, a[p]), ze(e, i[d], n), i[t] = null;
+					let t = Be(e, i[d]);
+					F(t, a[p]), c[p] = t;
+				} else c[p] = F(n, a[p]), Be(e, i[d], n), i[t] = null;
 				p++;
-			} else Ue(i[f]), f--;
-		} else Ue(i[d]), d++;
+			} else We(i[f]), f--;
+		} else We(i[d]), d++;
 		for (; p <= m;) {
-			let t = ze(e, c[m + 1]);
-			I(t, a[p]), c[p++] = t;
+			let t = Be(e, c[m + 1]);
+			F(t, a[p]), c[p++] = t;
 		}
 		for (; d <= f;) {
 			let e = i[d++];
-			e !== null && Ue(e);
+			e !== null && We(e);
 		}
-		return this.ut = o, Ve(e, c), j;
+		return this.ut = o, He(e, c), j;
 	}
-}), Ke = "0.2.0", qe = class {
+}), qe = "0.2.0", Je = class {
 	constructor(e) {
 		this.listeners = /* @__PURE__ */ new Set(), this.subscriptions = [], this.generation = 0, this.requestSequence = 0, this.state = { loading: !0 }, this.hass = e;
 	}
@@ -650,7 +650,7 @@ var Ne = {
 			e === this.generation && this.emit({
 				...this.state,
 				loading: !1,
-				error: L(t)
+				error: I(t)
 			});
 		}
 	}
@@ -675,20 +675,20 @@ var Ne = {
 			e === this.generation && t === this.requestSequence && this.emit({
 				...this.state,
 				loading: !1,
-				error: L(n)
+				error: I(n)
 			});
 		}
 	}
-}, Je = /* @__PURE__ */ new WeakMap();
-function Ye(e) {
-	let t = Je.get(e.connection);
-	return t || (t = new qe(e), Je.set(e.connection, t)), t.updateHass(e), t;
+}, Ye = /* @__PURE__ */ new WeakMap();
+function Xe(e) {
+	let t = Ye.get(e.connection);
+	return t || (t = new Je(e), Ye.set(e.connection, t)), t.updateHass(e), t;
 }
-function L(e) {
+function I(e) {
 	return e instanceof Error ? e : typeof e == "object" && e && "message" in e ? Error(String(e.message)) : Error(String(e));
 }
 // src/domain/creality.ts
-var Xe = /* @__PURE__ */ new Map([
+var Ze = /* @__PURE__ */ new Map([
 	["nozzle_temp", ["nozzle_temperature", "sensor"]],
 	["bed_temp", ["bed_temperature", "sensor"]],
 	["target_nozzle_temp", ["nozzle_target", "number"]],
@@ -696,67 +696,72 @@ var Xe = /* @__PURE__ */ new Map([
 	["remaining_time", ["print_left_time", "sensor"]],
 	["speed_profile", ["feedrate_pct", "sensor"]],
 	["print_length", ["used_material_length", "sensor"]]
-]), Ze = /* @__PURE__ */ new Map([
+]), Qe = /* @__PURE__ */ new Map([
 	["printing", "running"],
 	["paused", "pause"],
 	["completed", "finish"],
 	["off", "offline"]
 ]);
-function Qe(e) {
-	return Ze.get(e) ?? e;
+function $e(e) {
+	return Qe.get(e) ?? e;
 }
 // src/domain/printers.ts
-function $e(e) {
+function et(e) {
 	return e === "bambu_lab" || e === "ha_creality_ws";
 }
-function et(e) {
+function tt(e) {
 	return e.split(".")[0];
 }
-function tt(e, t) {
+function nt(e, t) {
 	if (e.translation_key === t) return !0;
 	if (e.platform === "ha_creality_ws") return !1;
 	let n = e.unique_id?.toLowerCase();
 	return t === "printing_speed" ? n?.endsWith("_speed") === !0 : n?.endsWith(`_${t.toLowerCase()}`) === !0;
 }
-function R(e, t, n = "sensor", r = {}) {
-	return e.find(({ entry: e }) => (r.includeDisabled || !e.disabled_by) && et(e.entity_id) === n && tt(e, t));
+function L(e, t, n = "sensor", r = {}) {
+	return e.find(({ entry: e }) => (r.includeDisabled || !e.disabled_by) && tt(e.entity_id) === n && nt(e, t));
 }
-function nt(e, t, n = "sensor", r = !1) {
-	let i = e.platform === "ha_creality_ws" ? Xe.get(t) : void 0;
-	return R(e.entities, i?.[0] ?? t, i?.[1] ?? n, { includeDisabled: r });
+function rt(e, t, n = "sensor", r = !1) {
+	let i = e.platform === "ha_creality_ws" ? Ze.get(t) : void 0;
+	return L(e.entities, i?.[0] ?? t, i?.[1] ?? n, { includeDisabled: r });
 }
-function rt(e) {
+function it(e) {
+	if (!H(e)) return;
+	let t = new Set(e.entities.filter(({ entry: t }) => t.platform === "bambu_lab" && t.device_id === e.id && !t.disabled_by && tt(t.entity_id) === "sensor" && nt(t, "print_status")).map(({ entry: e }) => e.config_entry_id)), [n] = t;
+	return t.size === 1 && typeof n == "string" && /^[a-zA-Z0-9_-]+$/.test(n) ? n : void 0;
+}
+function at(e) {
 	return e ? e.entry.disabled_by ? "disabled" : e.state ? e.state.state === "unavailable" || e.state.state === "unknown" ? e.state.state : "ready" : "notLoaded" : "unsupported";
 }
-function z(e) {
+function R(e) {
 	return !(!e?.state || e.entry.disabled_by || e.state.state === "unavailable");
 }
-function B(e) {
+function z(e) {
 	let t = e?.state?.state;
 	return t === void 0 || t === "unknown" || t === "unavailable" ? null : t;
 }
-function it(e) {
-	let t = B(e);
+function B(e) {
+	let t = z(e);
 	if (t === null || t.trim() === "") return null;
 	let n = Number(t);
 	return Number.isFinite(n) ? n : null;
 }
-function at(e) {
-	let t = nt(e, "speed_profile");
-	if (!t || B(t) === null) return null;
-	let n = e.platform === "ha_creality_ws" ? it(t) : t.state.attributes.modifier;
+function ot(e) {
+	let t = rt(e, "speed_profile");
+	if (!t || z(t) === null) return null;
+	let n = e.platform === "ha_creality_ws" ? B(t) : t.state.attributes.modifier;
 	return typeof n == "number" && Number.isFinite(n) && n >= 0 ? n : null;
 }
-function ot(e) {
+function st(e) {
 	return e.entry.name || e.entry.original_name || String(e.state?.attributes.friendly_name || e.entry.translation_key || e.entry.entity_id);
 }
-function st(e) {
+function ct(e) {
 	let t = e.entry.unique_id?.match(/_tray_(\d+)$/i);
 	if (t) return Number(t[1]);
 	let n = e.state?.attributes.slot;
 	return typeof n == "number" && Number.isInteger(n) ? n + 1 : void 0;
 }
-function ct(e, t) {
+function lt(e, t) {
 	let n = [e], r = /* @__PURE__ */ new Set([e]), i = [];
 	for (; n.length;) {
 		let e = n.shift();
@@ -764,13 +769,13 @@ function ct(e, t) {
 	}
 	return i;
 }
-function lt(e, t) {
+function ut(e, t) {
 	let n = {
 		bambu_lab: /* @__PURE__ */ new Map(),
 		ha_creality_ws: /* @__PURE__ */ new Map()
 	};
 	for (let r of e.entities) {
-		if (!$e(r.platform) || !r.device_id) continue;
+		if (!et(r.platform) || !r.device_id) continue;
 		let e = n[r.platform], i = e.get(r.device_id) || [];
 		i.push({
 			entry: r,
@@ -779,7 +784,7 @@ function lt(e, t) {
 	}
 	return n;
 }
-function ut(e, t, n) {
+function dt(e, t, n) {
 	let r = e.model === "F027" ? "Ender-3 V3 Mega" : e.model, i = e.name_by_user || e.name || r || "Creality", a = n.state?.attributes.file;
 	return {
 		id: e.id,
@@ -791,26 +796,26 @@ function ut(e, t, n) {
 		entities: t,
 		allEntities: t,
 		ams: [],
-		status: Qe(n.state?.state ?? "unknown"),
-		task: typeof a == "string" && B(n) !== null ? a.trim() : void 0,
-		progress: it(R(t, "print_progress")),
-		camera: R(t, "printer_camera", "camera", { includeDisabled: !0 }),
-		cover: R(t, "current_print_preview", "image")
+		status: $e(n.state?.state ?? "unknown"),
+		task: typeof a == "string" && z(n) !== null ? a.trim() : void 0,
+		progress: B(L(t, "print_progress")),
+		camera: L(t, "printer_camera", "camera", { includeDisabled: !0 }),
+		cover: L(t, "current_print_preview", "image")
 	};
 }
-function dt(e, t, n) {
-	let { bambu_lab: r, ha_creality_ws: i } = lt(e, t), a = n.devices || [];
+function ft(e, t, n) {
+	let { bambu_lab: r, ha_creality_ws: i } = ut(e, t), a = n.devices || [];
 	return e.devices.filter((e) => !e.disabled_by && (n.discovery !== "selected" || a.includes(e.id))).map((t) => {
-		let n = r.get(t.id) || [], a = R(n, "print_status"), o = i.get(t.id) || [], s = R(o, "print_status");
-		if (s) return ut(t, o, s);
+		let n = r.get(t.id) || [], a = L(n, "print_status"), o = i.get(t.id) || [], s = L(o, "print_status");
+		if (s) return dt(t, o, s);
 		if (!a) return;
-		let c = ct(t.id, e.devices), l = c.filter((e) => /ams|external spool/i.test(e.model || "")).map((e) => {
-			let t = r.get(e.id) || [], n = /external spool/i.test(e.model || ""), i = t.filter(({ entry: e }) => et(e.entity_id) === "sensor").map((e) => ({
+		let c = lt(t.id, e.devices), l = c.filter((e) => /ams|external spool/i.test(e.model || "")).map((e) => {
+			let t = r.get(e.id) || [], n = /external spool/i.test(e.model || ""), i = t.filter(({ entry: e }) => tt(e.entity_id) === "sensor").map((e) => ({
 				entity: e,
-				index: st(e)
+				index: ct(e)
 			})).filter((e) => e.index !== void 0).sort((e, t) => e.index - t.index);
 			if (n) {
-				let e = t.find(({ entry: e }) => et(e.entity_id) === "sensor");
+				let e = t.find(({ entry: e }) => tt(e.entity_id) === "sensor");
 				e && i.push({
 					index: 1,
 					entity: e
@@ -827,7 +832,7 @@ function dt(e, t, n) {
 			platform: "bambu_lab",
 			id: t.id,
 			device: t,
-			name: B(R(n, "printer_name"))?.trim() || u,
+			name: z(L(n, "printer_name"))?.trim() || u,
 			haName: u,
 			model: t.model || "Unknown",
 			serial: t.identifiers?.find(([e]) => e === "bambu_lab")?.[1] || t.serial_number || void 0,
@@ -835,16 +840,16 @@ function dt(e, t, n) {
 			allEntities: [...n, ...c.flatMap((e) => r.get(e.id) || [])],
 			ams: l,
 			status: a.state?.state.toLowerCase() || "unknown",
-			task: B(R(n, "subtask_name")) ?? void 0,
-			stage: R(n, "stage"),
-			progress: it(R(n, "print_progress")),
-			camera: R(n, "camera", "camera"),
-			light: R(n, "chamber_light", "light") || R(n, "camera_light", "light"),
-			speed: R(n, "printing_speed", "select"),
-			cover: R(n, "cover_image", "image"),
-			pause: R(n, "pause", "button"),
-			resume: R(n, "resume", "button"),
-			stop: R(n, "stop", "button")
+			task: z(L(n, "subtask_name")) ?? void 0,
+			stage: L(n, "stage"),
+			progress: B(L(n, "print_progress")),
+			camera: L(n, "camera", "camera"),
+			light: L(n, "chamber_light", "light") || L(n, "camera_light", "light"),
+			speed: L(n, "printing_speed", "select"),
+			cover: L(n, "cover_image", "image"),
+			pause: L(n, "pause", "button"),
+			resume: L(n, "resume", "button"),
+			stop: L(n, "stop", "button")
 		};
 	}).filter((e) => e !== void 0).sort((e, t) => {
 		if (a.length) {
@@ -865,33 +870,33 @@ function V(e) {
 function H(e) {
 	return e.platform === "bambu_lab";
 }
-function ft(e) {
-	return H(e) ? B(e.cover) : !z(e.cover) || ![
+function pt(e) {
+	return H(e) ? z(e.cover) : !R(e.cover) || ![
 		"running",
 		"processing",
 		"pause",
 		"finish",
 		"error"
-	].includes(e.status) ? null : B(e.cover) ?? e.task ?? null;
-}
-function pt(e) {
-	return Object.fromEntries(Object.entries(e.state?.attributes || {}).filter(([e]) => !mt(e)).map(([e, t]) => [e, ht(t)]));
+	].includes(e.status) ? null : z(e.cover) ?? e.task ?? null;
 }
 function mt(e) {
-	return /token|password|secret|credential|authorization|api_key/i.test(e);
+	return Object.fromEntries(Object.entries(e.state?.attributes || {}).filter(([e]) => !ht(e)).map(([e, t]) => [e, gt(t)]));
 }
 function ht(e) {
-	return Array.isArray(e) ? e.map(ht) : typeof e == "object" && e ? Object.fromEntries(Object.entries(e).filter(([e]) => !mt(e)).map(([e, t]) => [e, ht(t)])) : typeof e == "string" && /^(https?:\/\/|\/)/i.test(e) ? e.replace(/([?&](?:[^=&]*(?:token|password|secret|credential|authorization|api_key)[^=&]*)=)[^&#]*/gi, "$1[redacted]") : e;
+	return /token|password|secret|credential|authorization|api_key/i.test(e);
 }
 function gt(e) {
-	return typeof e == "string" && /^#[\da-f]{6}([\da-f]{2})?$/i.test(e) ? e : void 0;
+	return Array.isArray(e) ? e.map(gt) : typeof e == "object" && e ? Object.fromEntries(Object.entries(e).filter(([e]) => !ht(e)).map(([e, t]) => [e, gt(t)])) : typeof e == "string" && /^(https?:\/\/|\/)/i.test(e) ? e.replace(/([?&](?:[^=&]*(?:token|password|secret|credential|authorization|api_key)[^=&]*)=)[^&#]*/gi, "$1[redacted]") : e;
 }
 function _t(e) {
+	return typeof e == "string" && /^#[\da-f]{6}([\da-f]{2})?$/i.test(e) ? e : void 0;
+}
+function vt(e) {
 	let t = e.state?.attributes;
 	return !t?.remain_enabled || typeof t.remain != "number" ? null : t.remain >= 0 && t.remain <= 100 ? t.remain : null;
 }
 // node_modules/fflate/esm/browser.js
-var U = Uint8Array, vt = Uint16Array, yt = Int32Array, bt = new U([
+var U = Uint8Array, yt = Uint16Array, bt = Int32Array, xt = new U([
 	0,
 	0,
 	0,
@@ -922,42 +927,42 @@ var U = Uint8Array, vt = Uint16Array, yt = Int32Array, bt = new U([
 	5,
 	0,
 	0,
-	0,
-	0
-]), xt = new U([
-	0,
-	0,
-	0,
-	0,
-	1,
-	1,
-	2,
-	2,
-	3,
-	3,
-	4,
-	4,
-	5,
-	5,
-	6,
-	6,
-	7,
-	7,
-	8,
-	8,
-	9,
-	9,
-	10,
-	10,
-	11,
-	11,
-	12,
-	12,
-	13,
-	13,
 	0,
 	0
 ]), St = new U([
+	0,
+	0,
+	0,
+	0,
+	1,
+	1,
+	2,
+	2,
+	3,
+	3,
+	4,
+	4,
+	5,
+	5,
+	6,
+	6,
+	7,
+	7,
+	8,
+	8,
+	9,
+	9,
+	10,
+	10,
+	11,
+	11,
+	12,
+	12,
+	13,
+	13,
+	0,
+	0
+]), Ct = new U([
 	16,
 	17,
 	18,
@@ -977,51 +982,51 @@ var U = Uint8Array, vt = Uint16Array, yt = Int32Array, bt = new U([
 	14,
 	1,
 	15
-]), Ct = function(e, t) {
-	for (var n = new vt(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
-	for (var i = new yt(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
+]), wt = function(e, t) {
+	for (var n = new yt(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
+	for (var i = new bt(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
 	return {
 		b: n,
 		r: i
 	};
-}, wt = Ct(bt, 2), Tt = wt.b, Et = wt.r;
-Tt[28] = 258, Et[258] = 28;
-var Dt = Ct(xt, 0), Ot = Dt.b;
-Dt.r;
-for (var kt = new vt(32768), W = 0; W < 32768; ++W) {
+}, Tt = wt(xt, 2), Et = Tt.b, Dt = Tt.r;
+Et[28] = 258, Dt[258] = 28;
+var Ot = wt(St, 0), kt = Ot.b;
+Ot.r;
+for (var At = new yt(32768), W = 0; W < 32768; ++W) {
 	var G = (W & 43690) >> 1 | (W & 21845) << 1;
-	G = (G & 52428) >> 2 | (G & 13107) << 2, G = (G & 61680) >> 4 | (G & 3855) << 4, kt[W] = ((G & 65280) >> 8 | (G & 255) << 8) >> 1;
+	G = (G & 52428) >> 2 | (G & 13107) << 2, G = (G & 61680) >> 4 | (G & 3855) << 4, At[W] = ((G & 65280) >> 8 | (G & 255) << 8) >> 1;
 }
-for (var At = (function(e, t, n) {
-	for (var r = e.length, i = 0, a = new vt(t); i < r; ++i) e[i] && ++a[e[i] - 1];
-	var o = new vt(t);
+for (var jt = (function(e, t, n) {
+	for (var r = e.length, i = 0, a = new yt(t); i < r; ++i) e[i] && ++a[e[i] - 1];
+	var o = new yt(t);
 	for (i = 1; i < t; ++i) o[i] = o[i - 1] + a[i - 1] << 1;
 	var s;
 	if (n) {
-		s = new vt(1 << t);
+		s = new yt(1 << t);
 		var c = 15 - t;
-		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[kt[d] >> c] = l;
-	} else for (s = new vt(r), i = 0; i < r; ++i) e[i] && (s[i] = kt[o[e[i] - 1]++] >> 15 - e[i]);
+		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[At[d] >> c] = l;
+	} else for (s = new yt(r), i = 0; i < r; ++i) e[i] && (s[i] = At[o[e[i] - 1]++] >> 15 - e[i]);
 	return s;
-}), jt = new U(288), W = 0; W < 144; ++W) jt[W] = 8;
-for (var W = 144; W < 256; ++W) jt[W] = 9;
-for (var W = 256; W < 280; ++W) jt[W] = 7;
-for (var W = 280; W < 288; ++W) jt[W] = 8;
-for (var Mt = new U(32), W = 0; W < 32; ++W) Mt[W] = 5;
-var Nt = /*#__PURE__*/ At(jt, 9, 1), Pt = /*#__PURE__*/ At(Mt, 5, 1), Ft = function(e) {
+}), Mt = new U(288), W = 0; W < 144; ++W) Mt[W] = 8;
+for (var W = 144; W < 256; ++W) Mt[W] = 9;
+for (var W = 256; W < 280; ++W) Mt[W] = 7;
+for (var W = 280; W < 288; ++W) Mt[W] = 8;
+for (var Nt = new U(32), W = 0; W < 32; ++W) Nt[W] = 5;
+var Pt = /*#__PURE__*/ jt(Mt, 9, 1), Ft = /*#__PURE__*/ jt(Nt, 5, 1), It = function(e) {
 	for (var t = e[0], n = 1; n < e.length; ++n) e[n] > t && (t = e[n]);
 	return t;
 }, K = function(e, t, n) {
 	var r = t / 8 | 0;
 	return (e[r] | e[r + 1] << 8) >> (t & 7) & n;
-}, It = function(e, t) {
+}, Lt = function(e, t) {
 	var n = t / 8 | 0;
 	return (e[n] | e[n + 1] << 8 | e[n + 2] << 16) >> (t & 7);
-}, Lt = function(e) {
+}, Rt = function(e) {
 	return (e + 7) / 8 | 0;
-}, Rt = function(e, t, n) {
+}, zt = function(e, t, n) {
 	return (t == null || t < 0) && (t = 0), (n == null || n > e.length) && (n = e.length), new U(e.subarray(t, n));
-}, zt = [
+}, Bt = [
 	"unexpected EOF",
 	"invalid block type",
 	"invalid length/literal",
@@ -1037,10 +1042,10 @@ var Nt = /*#__PURE__*/ At(jt, 9, 1), Pt = /*#__PURE__*/ At(Mt, 5, 1), Ft = funct
 	"stream finishing",
 	"invalid zip data"
 ], q = function(e, t, n) {
-	var r = Error(t || zt[e]);
+	var r = Error(t || Bt[e]);
 	if (r.code = e, Error.captureStackTrace && Error.captureStackTrace(r, q), !n) throw r;
 	return r;
-}, Bt = function(e, t, n, r) {
+}, Vt = function(e, t, n, r) {
 	var i = e.length, a = r ? r.length : 0;
 	if (!i || t.f && !t.l) return n || new U(0);
 	var o = !n, s = o || t.i != 2, c = t.i;
@@ -1057,7 +1062,7 @@ var Nt = /*#__PURE__*/ At(jt, 9, 1), Pt = /*#__PURE__*/ At(Mt, 5, 1), Ft = funct
 			u = K(e, d, 1);
 			var ee = K(e, d + 1, 3);
 			if (d += 3, !ee) {
-				var v = Lt(d) + 4, te = e[v - 4] | e[v - 3] << 8, ne = v + te;
+				var v = Rt(d) + 4, te = e[v - 4] | e[v - 3] << 8, ne = v + te;
 				if (ne > i) {
 					c && q(0);
 					break;
@@ -1065,24 +1070,24 @@ var Nt = /*#__PURE__*/ At(jt, 9, 1), Pt = /*#__PURE__*/ At(Mt, 5, 1), Ft = funct
 				s && l(f + te), n.set(e.subarray(v, ne), f), t.b = f += te, t.p = d = ne * 8, t.f = u;
 				continue;
 			}
-			if (ee == 1) p = Nt, m = Pt, h = 9, g = 5;
+			if (ee == 1) p = Pt, m = Ft, h = 9, g = 5;
 			else if (ee == 2) {
 				var re = K(e, d, 31) + 257, y = K(e, d + 10, 15) + 4, ie = re + K(e, d + 5, 31) + 1;
 				d += 14;
-				for (var b = new U(ie), x = new U(19), S = 0; S < y; ++S) x[St[S]] = K(e, d + S * 3, 7);
+				for (var b = new U(ie), ae = new U(19), x = 0; x < y; ++x) ae[Ct[x]] = K(e, d + x * 3, 7);
 				d += y * 3;
-				for (var ae = Ft(x), C = (1 << ae) - 1, oe = At(x, ae, 1), S = 0; S < ie;) {
-					var se = oe[K(e, d, C)];
-					d += se & 15;
-					var v = se >> 4;
-					if (v < 16) b[S++] = v;
+				for (var oe = It(ae), S = (1 << oe) - 1, se = jt(ae, oe, 1), x = 0; x < ie;) {
+					var ce = se[K(e, d, S)];
+					d += ce & 15;
+					var v = ce >> 4;
+					if (v < 16) b[x++] = v;
 					else {
-						var w = 0, T = 0;
-						for (v == 16 ? (T = 3 + K(e, d, 3), d += 2, w = b[S - 1]) : v == 17 ? (T = 3 + K(e, d, 7), d += 3) : v == 18 && (T = 11 + K(e, d, 127), d += 7); T--;) b[S++] = w;
+						var C = 0, w = 0;
+						for (v == 16 ? (w = 3 + K(e, d, 3), d += 2, C = b[x - 1]) : v == 17 ? (w = 3 + K(e, d, 7), d += 3) : v == 18 && (w = 11 + K(e, d, 127), d += 7); w--;) b[x++] = C;
 					}
 				}
-				var ce = b.subarray(0, re), E = b.subarray(re);
-				h = Ft(ce), g = Ft(E), p = At(ce, h, 1), m = At(E, g, 1);
+				var T = b.subarray(0, re), E = b.subarray(re);
+				h = It(T), g = It(E), p = jt(T, h, 1), m = jt(E, g, 1);
 			} else q(1);
 			if (d > _) {
 				c && q(0);
@@ -1091,27 +1096,27 @@ var Nt = /*#__PURE__*/ At(jt, 9, 1), Pt = /*#__PURE__*/ At(Mt, 5, 1), Ft = funct
 		}
 		s && l(f + 131072);
 		for (var le = (1 << h) - 1, ue = (1 << g) - 1, D = d;; D = d) {
-			var w = p[It(e, d) & le], O = w >> 4;
-			if (d += w & 15, d > _) {
+			var C = p[Lt(e, d) & le], O = C >> 4;
+			if (d += C & 15, d > _) {
 				c && q(0);
 				break;
 			}
-			if (w || q(2), O < 256) n[f++] = O;
+			if (C || q(2), O < 256) n[f++] = O;
 			else if (O == 256) {
 				D = d, p = null;
 				break;
 			} else {
 				var de = O - 254;
 				if (O > 264) {
-					var S = O - 257, k = bt[S];
-					de = K(e, d, (1 << k) - 1) + Tt[S], d += k;
+					var x = O - 257, k = xt[x];
+					de = K(e, d, (1 << k) - 1) + Et[x], d += k;
 				}
-				var fe = m[It(e, d) & ue], pe = fe >> 4;
+				var fe = m[Lt(e, d) & ue], pe = fe >> 4;
 				fe || q(3), d += fe & 15;
-				var E = Ot[pe];
+				var E = kt[pe];
 				if (pe > 3) {
-					var k = xt[pe];
-					E += It(e, d) & (1 << k) - 1, d += k;
+					var k = St[pe];
+					E += Lt(e, d) & (1 << k) - 1, d += k;
 				}
 				if (d > _) {
 					c && q(0);
@@ -1128,44 +1133,44 @@ var Nt = /*#__PURE__*/ At(jt, 9, 1), Pt = /*#__PURE__*/ At(Mt, 5, 1), Ft = funct
 		}
 		t.l = p, t.p = D, t.b = f, t.f = u, p && (u = 1, t.m = h, t.d = m, t.n = g);
 	} while (!u);
-	return f != n.length && o ? Rt(n, 0, f) : n.subarray(0, f);
-}, Vt = /*#__PURE__*/ new U(0), J = function(e, t) {
+	return f != n.length && o ? zt(n, 0, f) : n.subarray(0, f);
+}, Ht = /*#__PURE__*/ new U(0), J = function(e, t) {
 	return e[t] | e[t + 1] << 8;
 }, Y = function(e, t) {
 	return (e[t] | e[t + 1] << 8 | e[t + 2] << 16 | e[t + 3] << 24) >>> 0;
-}, Ht = function(e, t) {
+}, Ut = function(e, t) {
 	return Y(e, t) + Y(e, t + 4) * 4294967296;
 };
-function Ut(e, t) {
-	return Bt(e, { i: 2 }, t && t.out, t && t.dictionary);
+function Wt(e, t) {
+	return Vt(e, { i: 2 }, t && t.out, t && t.dictionary);
 }
-var Wt = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
+var Gt = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
 try {
-	Wt.decode(Vt, { stream: !0 });
+	Gt.decode(Ht, { stream: !0 });
 } catch {}
-var Gt = function(e) {
+var Kt = function(e) {
 	for (var t = "", n = 0;;) {
 		var r = e[n++], i = (r > 127) + (r > 223) + (r > 239);
 		if (n + i > e.length) return {
 			s: t,
-			r: Rt(e, n - 1)
+			r: zt(e, n - 1)
 		};
 		i ? i == 3 ? (r = ((r & 15) << 18 | (e[n++] & 63) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) - 65536, t += String.fromCharCode(55296 | r >> 10, 56320 | r & 1023)) : i & 1 ? t += String.fromCharCode((r & 31) << 6 | e[n++] & 63) : t += String.fromCharCode((r & 15) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) : t += String.fromCharCode(r);
 	}
 };
-function Kt(e, t) {
+function qt(e, t) {
 	if (t) {
 		for (var n = "", r = 0; r < e.length; r += 16384) n += String.fromCharCode.apply(null, e.subarray(r, r + 16384));
 		return n;
 	}
-	if (Wt) return Wt.decode(e);
-	var i = Gt(e), a = i.s, n = i.r;
+	if (Gt) return Gt.decode(e);
+	var i = Kt(e), a = i.s, n = i.r;
 	return n.length && q(8), a;
 }
-var qt = function(e, t) {
+var Jt = function(e, t) {
 	return t + 30 + J(e, t + 26) + J(e, t + 28);
-}, Jt = function(e, t, n) {
-	var r = J(e, t + 28), i = J(e, t + 30), a = Kt(e.subarray(t + 46, t + 46 + r), !(J(e, t + 8) & 2048)), o = t + 46 + r, s = Yt(e, o, i, n, Y(e, t + 20), Y(e, t + 24), Y(e, t + 42)), c = s[0], l = s[1], u = s[2];
+}, Yt = function(e, t, n) {
+	var r = J(e, t + 28), i = J(e, t + 30), a = qt(e.subarray(t + 46, t + 46 + r), !(J(e, t + 8) & 2048)), o = t + 46 + r, s = Xt(e, o, i, n, Y(e, t + 20), Y(e, t + 24), Y(e, t + 42)), c = s[0], l = s[1], u = s[2];
 	return [
 		J(e, t + 10),
 		c,
@@ -1174,13 +1179,13 @@ var qt = function(e, t) {
 		o + i + J(e, t + 32),
 		u
 	];
-}, Yt = function(e, t, n, r, i, a, o) {
+}, Xt = function(e, t, n, r, i, a, o) {
 	var s = i == 4294967295, c = a == 4294967295, l = o == 4294967295, u = t + n, d = s + c + l;
 	if (r && d) {
 		for (; t + 4 < u; t += 4 + J(e, t + 2)) if (J(e, t) == 1) return [
-			s ? Ht(e, t + 4 + 8 * c) : i,
-			c ? Ht(e, t + 4) : a,
-			l ? Ht(e, t + 4 + 8 * (c + s)) : o,
+			s ? Ut(e, t + 4 + 8 * c) : i,
+			c ? Ut(e, t + 4) : a,
+			l ? Ut(e, t + 4 + 8 * (c + s)) : o,
 			1
 		];
 		r < 2 && q(13);
@@ -1192,7 +1197,7 @@ var qt = function(e, t) {
 		0
 	];
 };
-function Xt(e, t) {
+function Zt(e, t) {
 	for (var n = {}, r = e.length - 22; Y(e, r) != 101010256; --r) (!r || e.length - r > 65558) && q(13);
 	var i = J(e, r + 8);
 	if (!i) return {};
@@ -1202,18 +1207,18 @@ function Xt(e, t) {
 		o = Y(e, s) == 101075792, o && (i = Y(e, s + 32), a = Y(e, s + 48));
 	}
 	for (var c = t && t.filter, l = 0; l < i; ++l) {
-		var u = Jt(e, a, o), d = u[0], f = u[1], p = u[2], m = u[3], h = u[4], g = u[5], _ = qt(e, g);
+		var u = Yt(e, a, o), d = u[0], f = u[1], p = u[2], m = u[3], h = u[4], g = u[5], _ = Jt(e, g);
 		a = h, (!c || c({
 			name: m,
 			size: f,
 			originalSize: p,
 			compression: d
-		})) && (d ? d == 8 ? n[m] = Ut(e.subarray(_, _ + f), { out: new U(p) }) : q(14, "unknown compression type " + d) : n[m] = Rt(e, _, _ + f));
+		})) && (d ? d == 8 ? n[m] = Wt(e.subarray(_, _ + f), { out: new U(p) }) : q(14, "unknown compression type " + d) : n[m] = zt(e, _, _ + f));
 	}
 	return n;
 }
 // src/domain/projects.ts
-function Zt(e) {
+function Qt(e) {
 	let t = e.split("/");
 	if (t.length < 3 || t[1] !== "prints" || t.some((e) => !e || e === "." || e === ".." || /[\\\0]/.test(e))) throw Error("Invalid cached project path.");
 	return {
@@ -1222,16 +1227,16 @@ function Zt(e) {
 		remote: t.slice(2).join("/")
 	};
 }
-function Qt(e) {
+function $t(e) {
 	let t = e.split("/");
 	if (t.length < 2 || t.some((e) => !e || e === "." || e === ".." || /[\\\0]/.test(e))) throw Error("Invalid cached file path.");
 	return `/api/bambu_lab/file_cache/${t.map(encodeURIComponent).join("/")}`;
 }
-function $t(e) {
+function en(e) {
 	if (typeof e != "number" || !Number.isSafeInteger(e) || e < 0) throw Error("Invalid cached-project size.");
 	return e > 0;
 }
-function en(e) {
+function tn(e) {
 	if (typeof e != "object" || !e || !("files" in e) || !Array.isArray(e.files)) throw Error("The cached-project API returned an invalid response.");
 	return e.files.map((e) => {
 		if (typeof e != "object" || !e) throw Error("Invalid cached-project entry.");
@@ -1245,23 +1250,23 @@ function en(e) {
 			"printer_name",
 			"printer_model"
 		]) if (typeof t[e] != "string") throw Error(`Cached project is missing ${e}.`);
-		return $t(t.size), Zt(t.path), t;
+		return en(t.size), Qt(t.path), t;
 	});
 }
-function tn(e) {
+function nn(e) {
 	let t = new DOMParser().parseFromString(e, "application/xml");
 	if (t.querySelector("parsererror")) throw Error("The 3MF contains invalid metadata XML.");
 	return t;
 }
-function nn(e, t) {
+function rn(e, t) {
 	let n = Array.from(e.querySelectorAll("metadata")).find((e) => e.getAttribute("key") === t);
 	return n?.getAttribute("value") || n?.textContent || null;
 }
-function rn(e) {
+function an(e) {
 	return (Array.isArray(e) ? e : typeof e == "string" ? e.split(/[;,]/) : []).map(Number).filter((e) => Number.isFinite(e) && e > 0);
 }
-function an(e) {
-	let t = /* @__PURE__ */ new Set(), n = Xt(e, { filter: (e) => {
+function on(e) {
+	let t = /* @__PURE__ */ new Set(), n = Zt(e, { filter: (e) => {
 		let n = e.name.match(/^Metadata\/plate_(\d+)\.gcode$/i);
 		return n && t.add(Number(n[1])), [
 			"Metadata/project_settings.config",
@@ -1270,17 +1275,17 @@ function an(e) {
 		].includes(e.name);
 	} });
 	if (!t.size) throw Error("This is not a sliced 3MF project: no printable G-code plates were found.");
-	let r = n["Metadata/project_settings.config"] ? JSON.parse(Kt(n["Metadata/project_settings.config"])) : void 0, i = n["Metadata/model_settings.config"] ? tn(Kt(n["Metadata/model_settings.config"])) : void 0, a = n["Metadata/slice_info.config"] ? tn(Kt(n["Metadata/slice_info.config"])) : void 0, o = typeof r?.printer_model == "string" ? r.printer_model : null, s = rn(r?.nozzle_diameter);
-	if (!s.length && a) for (let e of a.querySelectorAll("nozzle")) s.push(...rn(e.getAttribute("nozzle_diameter")));
+	let r = n["Metadata/project_settings.config"] ? JSON.parse(qt(n["Metadata/project_settings.config"])) : void 0, i = n["Metadata/model_settings.config"] ? nn(qt(n["Metadata/model_settings.config"])) : void 0, a = n["Metadata/slice_info.config"] ? nn(qt(n["Metadata/slice_info.config"])) : void 0, o = typeof r?.printer_model == "string" ? r.printer_model : null, s = an(r?.nozzle_diameter);
+	if (!s.length && a) for (let e of a.querySelectorAll("nozzle")) s.push(...an(e.getAttribute("nozzle_diameter")));
 	let c = [...t].sort((e, t) => e - t).map((e) => {
-		let t = Array.from(i?.querySelectorAll("plate") || []).find((t) => Number(nn(t, "plater_id")) === e), n = Array.from(a?.querySelectorAll("plate") || []).find((t) => Number(nn(t, "index") || t.getAttribute("id")) === e), r = Array.from(n?.querySelectorAll("filament") || []).map((e) => ({
+		let t = Array.from(i?.querySelectorAll("plate") || []).find((t) => Number(rn(t, "plater_id")) === e), n = Array.from(a?.querySelectorAll("plate") || []).find((t) => Number(rn(t, "index") || t.getAttribute("id")) === e), r = Array.from(n?.querySelectorAll("filament") || []).map((e) => ({
 			id: Number(e.getAttribute("id")),
 			type: e.getAttribute("type") || "",
 			color: e.getAttribute("color") || ""
 		}));
 		return {
 			id: e,
-			name: t && nn(t, "plater_name") || `Plate ${e}`,
+			name: t && rn(t, "plater_name") || `Plate ${e}`,
 			filaments: r
 		};
 	});
@@ -1290,24 +1295,24 @@ function an(e) {
 		plates: c
 	};
 }
-function on(e) {
+function sn(e) {
 	let t = e.toLowerCase().replace(/bambu\s*lab/g, "").replace(/[^a-z0-9]/g, "");
 	return {
 		x1carbon: "x1c",
 		x1carboncombo: "x1c"
 	}[t] || t;
 }
-function sn(e, t, n) {
+function cn(e, t, n) {
 	let r = [];
-	return e.model ? on(e.model) !== on(t) && r.push(`Project model ${e.model} does not match target ${t}.`) : r.push("Project printer model is missing. Re-slice the project with printer metadata."), e.nozzles.length ? n === null ? r.push("Target printer nozzle diameter is unknown.") : e.nozzles.some((e) => e !== n) && r.push(`Project nozzle ${e.nozzles.join("/")} mm does not match target ${n} mm.`) : r.push("Project nozzle diameter is missing."), r;
+	return e.model ? sn(e.model) !== sn(t) && r.push(`Project model ${e.model} does not match target ${t}.`) : r.push("Project printer model is missing. Re-slice the project with printer metadata."), e.nozzles.length ? n === null ? r.push("Target printer nozzle diameter is unknown.") : e.nozzles.some((e) => e !== n) && r.push(`Project nozzle ${e.nozzles.join("/")} mm does not match target ${n} mm.`) : r.push("Project nozzle diameter is missing."), r;
 }
-function cn(e, t) {
+function ln(e, t) {
 	if (!Number.isInteger(e.plate) || e.plate < 1 || e.plate > 100) throw Error("Plate must be an integer from 1 to 100.");
 	if (t && !t.some((t) => t.id === e.plate)) throw Error("The selected plate has no sliced G-code.");
 	if (e.useAms && !/^-?\d+(,-?\d+)*$/.test(e.amsMapping)) throw Error("Choose the AMS mapping for every project filament.");
 	if (e.useAms && e.amsMapping.split(",").some((e) => !Number.isSafeInteger(Number(e)) || Number(e) < -1)) throw Error("AMS mapping accepts non-negative slot IDs or the -1 sentinel.");
 }
-function ln(e, t) {
+function un(e, t) {
 	if (t.status === "use_legacy_path") {
 		if (!t.detail) throw Error("The integration did not return the legacy project path.");
 		let e = t.detail.replace(/^\//, "");
@@ -1315,44 +1320,44 @@ function ln(e, t) {
 		return e;
 	}
 	if (t.status !== "present" && t.status !== "uploaded") throw Error(t.detail || `Unexpected file-check result: ${t.status}`);
-	return Zt(e.path).remote;
+	return Qt(e.path).remote;
 }
 // src/ha/client.ts
-function un(e) {
-	if (!$t(e)) throw Error("The cached project is empty (0 B).");
+function dn(e) {
+	if (!en(e)) throw Error("The cached project is empty (0 B).");
 }
-var dn = class {
+var fn = class {
 	constructor(e) {
 		this.hass = e;
 	}
 	async files() {
 		try {
-			return en(await this.hass.callApi("GET", "bambu_lab/print_history"));
+			return tn(await this.hass.callApi("GET", "bambu_lab/print_history"));
 		} catch (e) {
-			let t = L(e).message;
+			let t = I(e).message;
 			throw Error(`Cannot load cached projects. This requires the ha-bambulab cached-file API. ${t}`);
 		}
 	}
 	async fileBytes(e) {
-		if (un(e.size), typeof this.hass.fetchWithAuth != "function") throw Error("This HA frontend does not expose authenticated file requests.");
-		let t = await this.hass.fetchWithAuth(Qt(e.path));
+		if (dn(e.size), typeof this.hass.fetchWithAuth != "function") throw Error("This HA frontend does not expose authenticated file requests.");
+		let t = await this.hass.fetchWithAuth($t(e.path));
 		if (!t.ok) throw Error(`Cached file request failed: HTTP ${t.status}.`);
 		let n = new Uint8Array(await t.arrayBuffer());
-		return un(n.byteLength), n;
+		return dn(n.byteLength), n;
 	}
 	async press(e, t) {
 		let n = t === "pause" ? e.status === "running" : t === "resume" ? e.status === "pause" : ["running", "pause"].includes(e.status), r = e[t];
-		if (!n || !z(r)) throw Error(`${t} is not available in the printer's current state.`);
+		if (!n || !R(r)) throw Error(`${t} is not available in the printer's current state.`);
 		this.assertOwner(e, r), await this.hass.callService("button", "press", { entity_id: r.entry.entity_id });
 	}
 	async light(e) {
 		let t = e.light;
-		if (!z(t) || !["on", "off"].includes(t.state.state)) throw Error("Light state is unavailable.");
+		if (!R(t) || !["on", "off"].includes(t.state.state)) throw Error("Light state is unavailable.");
 		this.assertOwner(e, t), await this.hass.callService("light", t.state.state === "on" ? "turn_off" : "turn_on", { entity_id: t.entry.entity_id });
 	}
 	async speed(e, t) {
 		let n = e.speed;
-		if (e.status !== "running" || !z(n)) throw Error("Speed control is available while printing.");
+		if (e.status !== "running" || !R(n)) throw Error("Speed control is available while printing.");
 		let r = n.state.attributes.options;
 		if (!Array.isArray(r) || !r.includes(t)) throw Error("This speed is not offered by the printer.");
 		this.assertOwner(e, n), await this.hass.callService("select", "select_option", {
@@ -1366,7 +1371,7 @@ var dn = class {
 	async ensureFile(e, t, n) {
 		if (!e.serial) throw Error("The target printer serial is missing from the device registry.");
 		if (!V(e)) throw Error("The target printer is not idle.");
-		Zt(t.path), un(t.size);
+		Qt(t.path), dn(t.size);
 		let r = e.serial, i = await this.hass.connection.subscribeEvents((e) => {
 			let t = e.data;
 			t.serial === r && typeof t.bytes_sent == "number" && typeof t.total == "number" && n?.({
@@ -1375,7 +1380,7 @@ var dn = class {
 			});
 		}, "bambu_upload_progress");
 		try {
-			return ln(t, await this.hass.callApi("POST", "bambu_lab/ensure_cache_file", {
+			return un(t, await this.hass.callApi("POST", "bambu_lab/ensure_cache_file", {
 				serial: r,
 				cache_path: t.path,
 				expected_size: t.size
@@ -1388,7 +1393,7 @@ var dn = class {
 		if (!V(e)) throw Error("The target printer is not idle.");
 		if (!t || t.startsWith("/") || t.split("/").some((e) => e === ".." || e === "." || !e) || /[\\\0]/.test(t)) throw Error("Enter a relative path to a sliced 3MF project on the printer SD card.");
 		if (!t.toLowerCase().endsWith(".3mf")) throw Error("Printing requires a sliced .3mf project.");
-		cn(n), await this.hass.callService("bambu_lab", "print_project_file", {
+		ln(n), await this.hass.callService("bambu_lab", "print_project_file", {
 			device_id: e.id,
 			filepath: t,
 			plate: n.plate,
@@ -1401,35 +1406,39 @@ var dn = class {
 			ams_mapping: n.useAms ? n.amsMapping : "0"
 		});
 	}
-}, fn = {
+}, pn = {
 	h: 36e5,
 	min: 6e4,
 	s: 1e3
 };
-function pn(e) {
-	let t = nt(e, "remaining_time"), n = it(t), r = t?.state?.attributes.unit_of_measurement;
-	if (n === null || n < 0 || typeof r != "string" || !Object.hasOwn(fn, r)) return null;
-	let i = n * fn[r];
+function mn(e) {
+	let t = rt(e, "remaining_time"), n = B(t), r = t?.state?.attributes.unit_of_measurement;
+	if (n === null || n < 0 || typeof r != "string" || !Object.hasOwn(pn, r)) return null;
+	let i = n * pn[r];
 	return Number.isFinite(i) ? i : null;
 }
-function mn(e, t) {
+function hn(e, t) {
 	return e.platform === "ha_creality_ws" && e.status === "running" && e.progress === 0 && t === 0;
 }
-function hn(e, t) {
+function gn(e, t) {
 	if (!["running", "prepare"].includes(e.status)) return null;
-	let n = pn(e);
-	if (n === null || mn(e, n)) return null;
+	let n = mn(e);
+	if (n === null || hn(e, n)) return null;
 	let r = t + n;
 	return Number.isNaN(new Date(r).getTime()) ? null : r;
 }
 // src/domain/diagnostics.ts
-function gn(e, t, n = "sensor") {
-	return nt(e, t, n, !0);
-}
-function _n(e) {
-	return rt(e) === "ready" ? e.state.state === "on" || e.state.state !== "off" && null : null;
-}
+var _n = ["hms_errors", "print_error"];
 function vn(e) {
+	return e.platform === "ha_creality_ws" ? "error" : "failed";
+}
+function yn(e, t, n = "sensor") {
+	return rt(e, t, n, !0);
+}
+function bn(e) {
+	return at(e) === "ready" ? e.state.state === "on" || e.state.state !== "off" && null : null;
+}
+function xn(e) {
 	if (typeof e != "string") return;
 	let t;
 	try {
@@ -1439,32 +1448,32 @@ function vn(e) {
 	}
 	return t.origin === "https://wiki.bambulab.com" && !t.username && !t.password ? t.href : void 0;
 }
-function yn(e) {
+function Sn(e) {
 	if (e != null) {
 		if (typeof e != "string") throw Error("Invalid diagnostic text field.");
 		return e || void 0;
 	}
 }
-function bn(e) {
+function Cn(e) {
 	let t = e.Count;
 	if (!Number.isSafeInteger(t) || t < 0) throw Error("Invalid HMS count.");
 	let n = Object.keys(e).map((e) => /^(\d+)-Error$/.exec(e)?.[1]).filter((e) => e !== void 0).sort((e, t) => Number(e) - Number(t));
 	if (n.length !== t) throw Error("HMS count does not match the details.");
 	return n.map((t) => {
-		let n = yn(e[`${t}-Error`]);
+		let n = Sn(e[`${t}-Error`]);
 		if (!n) throw Error("HMS description is missing.");
-		let r = e[`${t}-Wiki`], i = vn(r);
+		let r = e[`${t}-Wiki`], i = xn(r);
 		return {
-			code: yn(e[`${t}-Code`]),
+			code: Sn(e[`${t}-Code`]),
 			description: n,
-			severity: yn(e[`${t}-Severity`]),
+			severity: Sn(e[`${t}-Severity`]),
 			wiki: i,
 			linkRejected: r != null && !i
 		};
 	});
 }
-function xn(e, t) {
-	let n = gn(e, t, "binary_sensor"), r = rt(n), i = _n(n), a = {
+function wn(e, t) {
+	let n = yn(e, t, "binary_sensor"), r = at(n), i = bn(n), a = {
 		kind: t,
 		entity: n,
 		availability: r,
@@ -1474,9 +1483,9 @@ function xn(e, t) {
 	};
 	if (i !== !0) return a;
 	try {
-		if (t === "hms_errors") a.alerts = bn(n.state.attributes);
+		if (t === "hms_errors") a.alerts = Cn(n.state.attributes);
 		else {
-			let e = n.state.attributes, t = yn(e.code), r = yn(e.error);
+			let e = n.state.attributes, t = Sn(e.code), r = Sn(e.error);
 			(t || r) && (a.alerts = [{
 				code: t,
 				description: r,
@@ -1489,7 +1498,7 @@ function xn(e, t) {
 	}
 	return a;
 }
-function Sn(e) {
+function Tn(e) {
 	if (e.platform === "ha_creality_ws") {
 		let t = ["offline", "unavailable"].includes(e.status), n = [
 			"running",
@@ -1499,7 +1508,7 @@ function Sn(e) {
 			"idle",
 			"stopped",
 			"self-testing"
-		].includes(e.status), r = gn(e, "print_status")?.state?.attributes.error_code, i = e.status === "error";
+		].includes(e.status), r = yn(e, "print_status")?.state?.attributes.error_code, i = e.status === vn(e);
 		return {
 			groups: [],
 			online: t ? !1 : n || i ? !0 : null,
@@ -1507,16 +1516,16 @@ function Sn(e) {
 			errorCode: i && (typeof r == "number" || typeof r == "string") ? String(r) : void 0
 		};
 	}
-	let t = [xn(e, "hms_errors"), xn(e, "print_error")], n = _n(gn(e, "online", "binary_sensor"));
+	let t = _n.map((t) => wn(e, t)), n = bn(yn(e, "online", "binary_sensor"));
 	return {
 		groups: t,
 		online: n,
-		status: n === !1 || ["offline", "unavailable"].includes(e.status) ? "offline" : e.status === "failed" || t.some((e) => e.active === !0) ? "alert" : n === !0 && e.status !== "unknown" && t.every((e) => e.active === !1 && !e.invalid) ? "clear" : "unknown"
+		status: n === !1 || ["offline", "unavailable"].includes(e.status) ? "offline" : e.status === vn(e) || t.some((e) => e.active === !0) ? "alert" : n === !0 && e.status !== "unknown" && t.every((e) => e.active === !1 && !e.invalid) ? "clear" : "unknown"
 	};
 }
 // src/domain/fleet.ts
-function Cn(e) {
-	let t = Sn(e), n = t.status === "offline", r = t.status === "alert";
+function En(e) {
+	let t = Tn(e), n = t.status === "offline", r = t.status === "alert";
 	return {
 		diagnostic: t,
 		offline: n,
@@ -1534,12 +1543,12 @@ function Cn(e) {
 		].includes(e.status)
 	};
 }
-function wn(e, t) {
-	return t === "all" || Cn(e)[t];
+function Dn(e, t) {
+	return t === "all" || En(e)[t];
 }
-function Tn(e) {
+function On(e) {
 	return e.reduce((e, t) => {
-		let n = Cn(t);
+		let n = En(t);
 		e.all++;
 		for (let t of [
 			"printing",
@@ -1556,8 +1565,148 @@ function Tn(e) {
 		offline: 0
 	});
 }
-// src/ui/i18n.ts
-var En = {
+// src/domain/cameras.ts
+var kn = [
+	"up",
+	"left",
+	"right",
+	"down"
+], An = /^camera\.[a-z0-9_]+$/;
+function jn(e) {
+	return typeof e == "string" && An.test(e);
+}
+function Mn(e) {
+	if (!e || typeof e != "object" || Array.isArray(e)) throw Error("studio_ptz must map cameras to direction buttons.");
+	let t = /* @__PURE__ */ new Set();
+	for (let [n, r] of Object.entries(e)) {
+		if (!jn(n) || !r || typeof r != "object" || Object.keys(r).length !== kn.length) throw Error("studio_ptz requires one camera.* and four directions per entry.");
+		for (let e of kn) {
+			let n = r[e];
+			if (typeof n != "string" || !/^button\.[a-z0-9_]+$/.test(n) || t.has(n)) throw Error("studio_ptz needs distinct button.* entities for up, down, left and right.");
+			t.add(n);
+		}
+	}
+}
+function Nn(e, t, n) {
+	return kn.every((r) => {
+		let i = e[r], a = n.entities.find((e) => e.entity_id === i);
+		return t[i]?.entity_id === i && t[i].state !== "unavailable" && !a?.disabled_by && !et(a?.platform);
+	});
+}
+function Pn(e) {
+	if (!e || typeof e != "object" || !("version" in e) || e.version !== 1 || !("cameras" in e) || !Array.isArray(e.cameras)) throw Error("Invalid studio camera preferences.");
+	let t = /* @__PURE__ */ new Set();
+	return {
+		version: 1,
+		cameras: e.cameras.map((e) => {
+			if (!e || typeof e != "object" || !("entityId" in e) || !jn(e.entityId) || t.has(e.entityId) || "name" in e && typeof e.name != "string") throw Error("Invalid or duplicate studio camera.");
+			t.add(e.entityId);
+			let n = "name" in e && typeof e.name == "string" ? e.name.trim() : "";
+			return n ? {
+				entityId: e.entityId,
+				name: n
+			} : { entityId: e.entityId };
+		})
+	};
+}
+function Fn(e) {
+	if (e === null) return {
+		version: 1,
+		entityId: null
+	};
+	if (typeof e != "object" || !e || !("version" in e) || e.version !== 1 || !("entityId" in e) || !(e.entityId === null || jn(e.entityId)) || "hidden" in e && (e.hidden !== !0 || e.entityId !== null)) throw Error("HA returned an unsupported camera source preference.");
+	return "hidden" in e ? {
+		version: 1,
+		entityId: null,
+		hidden: !0
+	} : {
+		version: 1,
+		entityId: e.entityId
+	};
+}
+function In(e) {
+	return !!(Number(e?.attributes.supported_features) & 2);
+}
+function Ln(e, t, n, r) {
+	let i = e ? n[e] : void 0, a = r.entities.find((t) => t.entity_id === e), o = i?.attributes.friendly_name;
+	return {
+		entityId: e,
+		name: typeof o == "string" && o.trim() ? o : a?.name || a?.original_name || e || "",
+		external: t,
+		status: a?.disabled_by ? "disabled" : i ? i.state === "unavailable" ? "unavailable" : i.state === "unknown" ? "unknown" : "ready" : "missing",
+		streaming: In(i)
+	};
+}
+function Rn(e, t) {
+	let n = new Set(t.entities.filter((e) => et(e.platform)).map((e) => e.entity_id));
+	return Object.keys(e).filter((e) => jn(e) && !n.has(e)).map((n) => Ln(n, !0, e, t)).filter((e) => e.status !== "disabled").sort((e, t) => e.name.localeCompare(t.name) || e.entityId.localeCompare(t.entityId));
+}
+function zn(e, t, n, r) {
+	return Ln(t.entityId ?? e.camera?.entry.entity_id, t.entityId !== null, n, r);
+}
+// src/ha/user-data.ts
+async function Bn(e, t) {
+	let n = await e.callWS({
+		type: "frontend/get_user_data",
+		key: t
+	});
+	if (typeof n != "object" || !n || !Object.hasOwn(n, "value")) throw Error("HA returned an invalid frontend user-data response.");
+	return n.value;
+}
+async function Vn(e, t, n) {
+	await e.callWS({
+		type: "frontend/set_user_data",
+		key: t,
+		value: n
+	});
+}
+// src/ha/cameras.ts
+async function Hn(e, t, n) {
+	if (!e.user?.is_admin || !jn(t) || !In(e.states[t])) throw Error("Preloading requires an administrator and a streaming camera.");
+	let r = await e.callWS(n === void 0 ? {
+		type: "camera/get_prefs",
+		entity_id: t
+	} : {
+		type: "camera/update_prefs",
+		entity_id: t,
+		preload_stream: n
+	});
+	if (typeof r?.preload_stream != "boolean" || n !== void 0 && r.preload_stream !== n) throw Error("Home Assistant did not confirm the camera preload setting.");
+	return r.preload_stream;
+}
+var Un = class {
+	constructor(e, t) {
+		this.hass = e, this.panel = t;
+	}
+	get key() {
+		if (!this.panel) throw Error("Home Assistant dashboard ID is missing.");
+		return `bambu_dashboard.studio_cameras.v1.${this.panel}`;
+	}
+	async load() {
+		let e = await Bn(this.hass, this.key);
+		return e === null ? null : Pn(e);
+	}
+	async save(e) {
+		let t = Pn({
+			version: 1,
+			cameras: e
+		});
+		return await Vn(this.hass, this.key, t), t;
+	}
+}, Wn = class {
+	constructor(e) {
+		this.hass = e;
+	}
+	async load(e) {
+		return Fn(await Bn(this.hass, this.key(e)));
+	}
+	async save(e, t) {
+		await Vn(this.hass, this.key(e), Fn(t));
+	}
+	key(e) {
+		return `bambu_dashboard.camera_source.v1.${e}`;
+	}
+}, Gn = {
 	af: {
 		name: "Afrikaans",
 		messages: {
@@ -1601,6 +1750,7 @@ var En = {
 			online: "Aanlyn",
 			wifiSignal: "Wi-Fi sein",
 			connectionMode: "Verbindingsmodus",
+			connectionSettings: "Verbindinginstellings",
 			connectionLocal: "Plaaslike LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kaart",
@@ -1738,6 +1888,18 @@ var En = {
 			builtinCamera: "Ingeboude kamera",
 			cameraChange: "Verander kamera",
 			cameraSource: "Video bron",
+			noCamera: "Versteek kamerabeeld",
+			preloadStream: "Laai videostroom vooraf",
+			preloadHelp: "Geld dadelik vir almal. Hou die stroom aktief en gebruik ekstra hulpbronne, selfs wanneer niemand kyk nie.",
+			up: "Op",
+			left: "Links",
+			right: "Regs",
+			down: "Af",
+			studioAdd: "Voeg kamera by",
+			studioEdit: "Wysig kamera",
+			studioRemove: "Verwyder uit oorsig",
+			studioAllAdded: "Alle eksterne kameras is bygevoeg.",
+			studioAccount: "Geld net vir hierdie oorsig in jou HA-rekening.",
 			cameraSave: "Stoor kamera",
 			cameraPickerHelp: "Kies 'n kamera wat reeds aan Home Assistant gekoppel is vir hierdie drukker. Die oorsig en detail gebruik dieselfde bron.",
 			cameraAccountHelp: "Gestoor per drukker in jou HA rekening; ander kliënte herstel dit wanneer hierdie aansig oopgemaak of verfris word.",
@@ -1804,6 +1966,9 @@ var En = {
 			automatic: "Outomatiese",
 			experimental: "Ontwikkelingsvoorskou",
 			completionNotifications: "Druk voltooiingsaanmanings",
+			faultNotifications: "Drukkerfoutwaarskuwings",
+			notifyFaultEnable: "Waarsku my een keer per fout",
+			faultMessage: "{printer} het ’n fout aangemeld.",
 			notifyHelp: "Kies 'n foon en stoor 'n HA-outomatisering vir hierdie drukker. Onthounotas gaan voort wanneer hierdie kontroleskerm gesluit is.",
 			notifyEnable: "Herinner my wanneer hierdie drukker klaar is",
 			notifyRecipient: "Ontvang telefoon / bestemming",
@@ -1901,6 +2066,7 @@ var En = {
 			online: "على الانترنت",
 			wifiSignal: "إشارة Wi-Fi",
 			connectionMode: "وضع الاتصال",
+			connectionSettings: "إعدادات الاتصال",
 			connectionLocal: "LAN المحلي",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "بطاقة SD",
@@ -2038,6 +2204,18 @@ var En = {
 			builtinCamera: "كاميرا مدمجة",
 			cameraChange: "تغيير الكاميرا",
 			cameraSource: "مصدر الفيديو",
+			noCamera: "إخفاء صورة الكاميرا",
+			preloadStream: "التحميل المسبق للبث",
+			preloadHelp: "يسري فورًا على الجميع. يبقى البث نشطًا ويستهلك موارد إضافية حتى عندما لا يشاهده أحد.",
+			up: "لأعلى",
+			left: "لليسار",
+			right: "لليمين",
+			down: "لأسفل",
+			studioAdd: "إضافة كاميرا",
+			studioEdit: "تعديل الكاميرا",
+			studioRemove: "إزالة من النظرة العامة",
+			studioAllAdded: "تمت إضافة جميع الكاميرات الخارجية.",
+			studioAccount: "ينطبق هذا على هذه النظرة العامة في حساب HA الخاص بك فقط.",
 			cameraSave: "حفظ الكاميرا",
 			cameraPickerHelp: "اختر كاميرا متصلة بالفعل بـ Home Assistant لهذه الطابعة. النظرة العامة والتفاصيل تستخدم نفس المصدر.",
 			cameraAccountHelp: "تم الحفظ لكل طابعة في حساب HA الخاص بك؛ يقوم العملاء الآخرون باستعادته عند فتح طريقة العرض هذه أو تحديثها.",
@@ -2104,6 +2282,9 @@ var En = {
 			automatic: "تلقائي",
 			experimental: "معاينة التطوير",
 			completionNotifications: "تذكيرات إكمال الطباعة",
+			faultNotifications: "تنبيهات أعطال الطابعة",
+			notifyFaultEnable: "نبّهني مرة واحدة لكل عطل",
+			faultMessage: "أبلغت الطابعة {printer} عن عطل.",
 			notifyHelp: "اختر هاتفًا واحفظ أتمتة HA لهذه الطابعة. تستمر التذكيرات عند إغلاق لوحة المعلومات هذه.",
 			notifyEnable: "ذكرني عند انتهاء هذه الطابعة",
 			notifyRecipient: "تلقي الهاتف / الوجهة",
@@ -2202,6 +2383,7 @@ var En = {
 			online: "Онлайн",
 			wifiSignal: "Wi-Fi сигнал",
 			connectionMode: "Режим на свързване",
+			connectionSettings: "Настройки на връзката",
 			connectionLocal: "Местен LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD карта",
@@ -2339,6 +2521,18 @@ var En = {
 			builtinCamera: "Вградена камера",
 			cameraChange: "Смени камерата",
 			cameraSource: "Видео източник",
+			noCamera: "Скриване на картината",
+			preloadStream: "Предварително зареждане на видеопотока",
+			preloadHelp: "Важи веднага за всички. Потокът остава активен и използва повече ресурси дори когато никой не гледа.",
+			up: "Нагоре",
+			left: "Наляво",
+			right: "Надясно",
+			down: "Надолу",
+			studioAdd: "Добавяне на камера",
+			studioEdit: "Редактиране на камера",
+			studioRemove: "Премахване от прегледа",
+			studioAllAdded: "Всички външни камери са добавени.",
+			studioAccount: "Промените важат само за този преглед във вашия профил в HA.",
 			cameraSave: "Запазване на камерата",
 			cameraPickerHelp: "Изберете камера, която вече е свързана към Home Assistant за този принтер. Прегледът и подробностите използват един и същ източник.",
 			cameraAccountHelp: "Запазено на принтер във вашия HA акаунт; други клиенти го възстановяват при отваряне или опресняване на този изглед.",
@@ -2405,6 +2599,9 @@ var En = {
 			automatic: "Автоматичен",
 			experimental: "Предварителен преглед на разработката",
 			completionNotifications: "Напомняния за завършване на печат",
+			faultNotifications: "Известия за повреда на принтера",
+			notifyFaultEnable: "Извести ме веднъж при всяка повреда",
+			faultMessage: "{printer} съобщи за повреда.",
 			notifyHelp: "Изберете телефон и запазете автоматика HA за този принтер. Напомнянията продължават, когато това табло е затворено.",
 			notifyEnable: "Напомни ми, когато този принтер приключи",
 			notifyRecipient: "Получаващ телефон / дестинация",
@@ -2502,6 +2699,7 @@ var En = {
 			online: "অনলাইন",
 			wifiSignal: "Wi-Fi সংকেত",
 			connectionMode: "সংযোগ মোড",
+			connectionSettings: "সংযোগ সেটিংস",
 			connectionLocal: "স্থানীয় LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD কার্ড",
@@ -2639,6 +2837,18 @@ var En = {
 			builtinCamera: "অন্তর্নির্মিত ক্যামেরা",
 			cameraChange: "ক্যামেরা বদলান",
 			cameraSource: "ভিডিও উৎস",
+			noCamera: "ক্যামেরার দৃশ্য লুকান",
+			preloadStream: "ভিডিও স্ট্রিম আগেই লোড করুন",
+			preloadHelp: "সবার জন্য সঙ্গে সঙ্গে কার্যকর হয়। কেউ না দেখলেও স্ট্রিম চালু থাকে এবং অতিরিক্ত রিসোর্স ব্যবহার করে।",
+			up: "উপরে",
+			left: "বামে",
+			right: "ডানে",
+			down: "নিচে",
+			studioAdd: "ক্যামেরা যোগ করুন",
+			studioEdit: "ক্যামেরা সম্পাদনা করুন",
+			studioRemove: "ওভারভিউ থেকে সরান",
+			studioAllAdded: "সব বাহ্যিক ক্যামেরা যোগ করা হয়েছে।",
+			studioAccount: "শুধু আপনার HA অ্যাকাউন্টের এই ওভারভিউতে প্রযোজ্য।",
 			cameraSave: "ক্যামেরা সংরক্ষণ করুন",
 			cameraPickerHelp: "এই প্রিন্টারের জন্য Home Assistant এর সাথে ইতিমধ্যে সংযুক্ত একটি ক্যামেরা চয়ন করুন৷ ওভারভিউ এবং বিশদ একই উত্স ব্যবহার করে।",
 			cameraAccountHelp: "আপনার HA অ্যাকাউন্টে প্রিন্টার প্রতি সংরক্ষিত; অন্যান্য ক্লায়েন্টরা এই দৃশ্যটি খোলার বা রিফ্রেশ করার সময় এটি পুনরুদ্ধার করে।",
@@ -2705,6 +2915,9 @@ var En = {
 			automatic: "স্বয়ংক্রিয়",
 			experimental: "উন্নয়ন পূর্বরূপ",
 			completionNotifications: "প্রিন্ট সমাপ্তির অনুস্মারক",
+			faultNotifications: "প্রিন্টারের ত্রুটির সতর্কতা",
+			notifyFaultEnable: "প্রতিটি ত্রুটির জন্য একবার জানাবেন",
+			faultMessage: "{printer} একটি ত্রুটি জানিয়েছে।",
 			notifyHelp: "একটি ফোন চয়ন করুন এবং এই প্রিন্টারের জন্য একটি HA অটোমেশন সংরক্ষণ করুন৷ যখন এই ড্যাশবোর্ড বন্ধ থাকে তখন অনুস্মারক চলতে থাকে।",
 			notifyEnable: "এই প্রিন্টার শেষ হলে আমাকে মনে করিয়ে দিন",
 			notifyRecipient: "ফোন/গন্তব্য রিসিভ করা হচ্ছে",
@@ -2802,6 +3015,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi signal",
 			connectionMode: "Način povezivanja",
+			connectionSettings: "Postavke veze",
 			connectionLocal: "Lokalni LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kartica",
@@ -2939,6 +3153,18 @@ var En = {
 			builtinCamera: "Ugrađena kamera",
 			cameraChange: "Promijeni kameru",
 			cameraSource: "Video izvor",
+			noCamera: "Sakrij sliku kamere",
+			preloadStream: "Unaprijed učitaj video prijenos",
+			preloadHelp: "Odmah vrijedi za sve. Prijenos ostaje aktivan i troši dodatne resurse čak i kad niko ne gleda.",
+			up: "Gore",
+			left: "Lijevo",
+			right: "Desno",
+			down: "Dolje",
+			studioAdd: "Dodaj kameru",
+			studioEdit: "Uredi kameru",
+			studioRemove: "Ukloni iz pregleda",
+			studioAllAdded: "Sve vanjske kamere su dodane.",
+			studioAccount: "Važi samo za ovaj pregled na vašem HA računu.",
 			cameraSave: "Sačuvaj kameru",
 			cameraPickerHelp: "Odaberite kameru koja je već povezana na Home Assistant za ovaj štampač. Pregled i detalji koriste isti izvor.",
 			cameraAccountHelp: "Sačuvano po štampaču na vašem HA nalogu; drugi klijenti ga vraćaju kada otvore ili osvježe ovaj prikaz.",
@@ -3005,6 +3231,9 @@ var En = {
 			automatic: "Automatski",
 			experimental: "Pregled razvoja",
 			completionNotifications: "Štampajte podsjetnike o završetku",
+			faultNotifications: "Obavijesti o kvaru štampača",
+			notifyFaultEnable: "Obavijesti me jednom po kvaru",
+			faultMessage: "{printer} prijavljuje kvar.",
 			notifyHelp: "Odaberite telefon i sačuvajte automatizaciju HA za ovaj štampač. Podsjetnici se nastavljaju kada se ova kontrolna tabla zatvori.",
 			notifyEnable: "Podsjeti me kada ovaj štampač završi",
 			notifyRecipient: "Prijemni telefon / odredište",
@@ -3102,6 +3331,7 @@ var En = {
 			online: "En línia",
 			wifiSignal: "Senyal Wi-Fi",
 			connectionMode: "Mode de connexió",
+			connectionSettings: "Configuració de connexió",
 			connectionLocal: "Local LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Targeta SD",
@@ -3239,6 +3469,18 @@ var En = {
 			builtinCamera: "Càmera incorporada",
 			cameraChange: "Canvia càmera",
 			cameraSource: "Font del vídeo",
+			noCamera: "Amaga la imatge de la càmera",
+			preloadStream: "Precarrega el vídeo",
+			preloadHelp: "S'aplica immediatament a tothom. Manté la transmissió activa i consumeix més recursos encara que ningú no la miri.",
+			up: "Amunt",
+			left: "Esquerra",
+			right: "Dreta",
+			down: "Avall",
+			studioAdd: "Afegeix una càmera",
+			studioEdit: "Edita la càmera",
+			studioRemove: "Treu de la vista general",
+			studioAllAdded: "Ja s'han afegit totes les càmeres externes.",
+			studioAccount: "Només afecta aquesta vista general del teu compte de HA.",
 			cameraSave: "Guarda la càmera",
 			cameraPickerHelp: "Trieu una càmera ja connectada a la Home Assistant per a aquesta impressora. La visió general i el detall utilitzen la mateixa font.",
 			cameraAccountHelp: "Desat per impressora al vostre compte HA; altres clients el restauren en obrir o actualitzar aquesta vista.",
@@ -3305,6 +3547,9 @@ var En = {
 			automatic: "Automàtic",
 			experimental: "Vista prèvia del desenvolupament",
 			completionNotifications: "Imprimeix recordatoris de finalització",
+			faultNotifications: "Avisos d’avaria de la impressora",
+			notifyFaultEnable: "Avisa’m una vegada per avaria",
+			faultMessage: "{printer} ha notificat una avaria.",
 			notifyHelp: "Trieu un telèfon i deseu una automatització HA per a aquesta impressora. Els recordatoris continuen quan aquest tauler està tancat.",
 			notifyEnable: "Recorda'm quan acabi aquesta impressora",
 			notifyRecipient: "Recepció de telèfon/destinació",
@@ -3402,6 +3647,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "signál Wi-Fi",
 			connectionMode: "Režim připojení",
+			connectionSettings: "Nastavení připojení",
 			connectionLocal: "Místní LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "karta SD",
@@ -3539,6 +3785,18 @@ var En = {
 			builtinCamera: "Vestavěná kamera",
 			cameraChange: "Vyměňte fotoaparát",
 			cameraSource: "Zdroj videa",
+			noCamera: "Skrýt obraz kamery",
+			preloadStream: "Přednačítat video",
+			preloadHelp: "Platí okamžitě pro všechny. Přenos zůstává aktivní a využívá další prostředky, i když se nikdo nedívá.",
+			up: "Nahoru",
+			left: "Doleva",
+			right: "Doprava",
+			down: "Dolů",
+			studioAdd: "Přidat kameru",
+			studioEdit: "Upravit kameru",
+			studioRemove: "Odebrat z přehledu",
+			studioAllAdded: "Všechny externí kamery už jsou přidané.",
+			studioAccount: "Platí pouze pro tento přehled ve vašem účtu HA.",
 			cameraSave: "Uložit fotoaparát",
 			cameraPickerHelp: "Vyberte fotoaparát již připojený k Home Assistant pro tuto tiskárnu. Přehled a podrobnosti používají stejný zdroj.",
 			cameraAccountHelp: "Uloženo na tiskárně ve vašem účtu HA; jiní klienti jej obnoví při otevření nebo aktualizaci tohoto pohledu.",
@@ -3605,6 +3863,9 @@ var En = {
 			automatic: "Automaticky",
 			experimental: "Náhled vývoje",
 			completionNotifications: "Připomenutí dokončení tisku",
+			faultNotifications: "Upozornění na poruchu tiskárny",
+			notifyFaultEnable: "Upozornit jednou při každé poruše",
+			faultMessage: "Tiskárna {printer} hlásí poruchu.",
 			notifyHelp: "Vyberte si telefon a uložte automatizaci HA pro tuto tiskárnu. Připomenutí budou pokračovat i po zavření tohoto řídicího panelu.",
 			notifyEnable: "Připomeňte mi, až tato tiskárna skončí",
 			notifyRecipient: "Příjem telefonu / destinace",
@@ -3702,6 +3963,7 @@ var En = {
 			online: "Ar-lein",
 			wifiSignal: "Wi-Fi signal",
 			connectionMode: "Modd cysylltiad",
+			connectionSettings: "Gosodiadau cysylltiad",
 			connectionLocal: "LAN lleol",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Cerdyn SD",
@@ -3839,6 +4101,18 @@ var En = {
 			builtinCamera: "Camera adeiledig",
 			cameraChange: "Newid camera",
 			cameraSource: "Ffynhonnell fideo",
+			noCamera: "Cuddio delwedd y camera",
+			preloadStream: "Rhaglwytho'r ffrwd fideo",
+			preloadHelp: "Mae'n berthnasol i bawb ar unwaith. Mae'r ffrwd yn aros yn weithredol ac yn defnyddio mwy o adnoddau hyd yn oed pan nad oes neb yn gwylio.",
+			up: "I fyny",
+			left: "I’r chwith",
+			right: "I’r dde",
+			down: "I lawr",
+			studioAdd: "Ychwanegu camera",
+			studioEdit: "Golygu camera",
+			studioRemove: "Tynnu o’r trosolwg",
+			studioAllAdded: "Mae pob camera allanol wedi’i ychwanegu.",
+			studioAccount: "Dim ond i’r trosolwg hwn yn eich cyfrif HA y mae hyn yn berthnasol.",
 			cameraSave: "Arbed camera",
 			cameraPickerHelp: "Dewiswch gamera sydd eisoes wedi'i gysylltu â Home Assistant ar gyfer yr argraffydd hwn. Mae'r trosolwg a'r manylion yn defnyddio'r un ffynhonnell.",
 			cameraAccountHelp: "Wedi'i gadw fesul argraffydd yn eich cyfrif HA; cleientiaid eraill yn ei adfer wrth agor neu adnewyddu'r olwg hon.",
@@ -3905,6 +4179,9 @@ var En = {
 			automatic: "Awtomatig",
 			experimental: "Rhagolwg datblygiad",
 			completionNotifications: "Argraffu nodiadau atgoffa cwblhau",
+			faultNotifications: "Rhybuddion nam ar yr argraffydd",
+			notifyFaultEnable: "Rhowch wybod i mi unwaith am bob nam",
+			faultMessage: "Mae {printer} wedi nodi nam.",
 			notifyHelp: "Dewiswch ffôn ac arbedwch awtomeiddio HA ar gyfer yr argraffydd hwn. Mae nodiadau atgoffa yn parhau pan fydd y dangosfwrdd hwn ar gau.",
 			notifyEnable: "Atgoffwch fi pan fydd yr argraffydd hwn yn gorffen",
 			notifyRecipient: "Derbyn ffôn / cyrchfan",
@@ -4002,6 +4279,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi-signal",
 			connectionMode: "Forbindelsestype",
+			connectionSettings: "Forbindelsesindstillinger",
 			connectionLocal: "Lokalt netværk",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD-kort",
@@ -4139,6 +4417,18 @@ var En = {
 			builtinCamera: "Indbygget kamera",
 			cameraChange: "Skift kamera",
 			cameraSource: "Kamerakilde",
+			noCamera: "Skjul kamerabillede",
+			preloadStream: "Forudindlæs videostream",
+			preloadHelp: "Gælder straks for alle. Holder streamen aktiv og bruger flere ressourcer, selv når ingen ser med.",
+			up: "Op",
+			left: "Venstre",
+			right: "Højre",
+			down: "Ned",
+			studioAdd: "Tilføj kamera",
+			studioEdit: "Rediger kamera",
+			studioRemove: "Fjern fra oversigt",
+			studioAllAdded: "Alle eksterne kameraer er tilføjet.",
+			studioAccount: "Gælder kun denne oversigt på din HA-konto.",
 			cameraSave: "Gem kamera",
 			cameraPickerHelp: "Vælg et kamera, der allerede er forbundet til Home Assistant, til denne printer. Oversigt og detaljer bruger samme kilde.",
 			cameraAccountHelp: "Gemmes pr. printer på din HA-konto; andre enheder henter valget, når visningen åbnes eller opdateres.",
@@ -4205,6 +4495,9 @@ var En = {
 			automatic: "Automatisk",
 			experimental: "Udviklingsversion",
 			completionNotifications: "Påmindelser når print er færdigt",
+			faultNotifications: "Advarsler om printerfejl",
+			notifyFaultEnable: "Giv mig besked én gang pr. fejl",
+			faultMessage: "{printer} har meldt en fejl.",
 			notifyHelp: "Vælg en telefon og gem en HA-automatisering for denne printer. Påmindelser virker også, når dette dashboard er lukket.",
 			notifyEnable: "Giv mig besked, når denne printer er færdig",
 			notifyRecipient: "Modtagende telefon/destination",
@@ -4302,6 +4595,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "WLAN-Signal",
 			connectionMode: "Verbindungsart",
+			connectionSettings: "Verbindungseinstellungen",
 			connectionLocal: "Lokales Netzwerk",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD-Karte",
@@ -4439,6 +4733,18 @@ var En = {
 			builtinCamera: "Eingebaute Kamera",
 			cameraChange: "Kamera wechseln",
 			cameraSource: "Kameraquelle",
+			noCamera: "Kamerabild ausblenden",
+			preloadStream: "Videostream vorladen",
+			preloadHelp: "Gilt sofort für alle. Der Stream bleibt aktiv und verbraucht zusätzliche Ressourcen, auch wenn niemand zusieht.",
+			up: "Nach oben",
+			left: "Nach links",
+			right: "Nach rechts",
+			down: "Nach unten",
+			studioAdd: "Kamera hinzufügen",
+			studioEdit: "Kamera bearbeiten",
+			studioRemove: "Aus Übersicht entfernen",
+			studioAllAdded: "Alle externen Kameras sind bereits hinzugefügt.",
+			studioAccount: "Gilt nur für diese Übersicht in deinem HA-Konto.",
 			cameraSave: "Kamera speichern",
 			cameraPickerHelp: "Eine bereits in Home Assistant eingebundene Kamera für diesen Drucker wählen. Übersicht und Detailansicht nutzen dieselbe Quelle.",
 			cameraAccountHelp: "Pro Drucker in deinem HA-Konto gespeichert; andere Geräte übernehmen sie beim Öffnen oder Aktualisieren dieser Ansicht.",
@@ -4505,6 +4811,9 @@ var En = {
 			automatic: "Automatisch",
 			experimental: "Entwicklungsvorschau",
 			completionNotifications: "Erinnerung bei Druckende",
+			faultNotifications: "Druckerfehler melden",
+			notifyFaultEnable: "Bei jedem Fehler einmal benachrichtigen",
+			faultMessage: "{printer} meldet einen Fehler.",
 			notifyHelp: "Ein Telefon wählen und eine HA-Automation für diesen Drucker speichern. Erinnerungen kommen auch bei geschlossenem Dashboard.",
 			notifyEnable: "Erinnern, wenn dieser Drucker fertig ist",
 			notifyRecipient: "Empfangendes Telefon / Ziel",
@@ -4602,6 +4911,7 @@ var En = {
 			online: "Διαδικτυακά",
 			wifiSignal: "Σήμα Wi-Fi",
 			connectionMode: "Λειτουργία σύνδεσης",
+			connectionSettings: "Ρυθμίσεις σύνδεσης",
 			connectionLocal: "Τοπικό LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Κάρτα SD",
@@ -4739,6 +5049,18 @@ var En = {
 			builtinCamera: "Ενσωματωμένη κάμερα",
 			cameraChange: "Αλλαγή κάμερας",
 			cameraSource: "Πηγή βίντεο",
+			noCamera: "Απόκρυψη εικόνας κάμερας",
+			preloadStream: "Προφόρτωση ροής βίντεο",
+			preloadHelp: "Ισχύει αμέσως για όλους. Η ροή παραμένει ενεργή και καταναλώνει επιπλέον πόρους ακόμη και όταν δεν παρακολουθεί κανείς.",
+			up: "Πάνω",
+			left: "Αριστερά",
+			right: "Δεξιά",
+			down: "Κάτω",
+			studioAdd: "Προσθήκη κάμερας",
+			studioEdit: "Επεξεργασία κάμερας",
+			studioRemove: "Αφαίρεση από την επισκόπηση",
+			studioAllAdded: "Έχουν προστεθεί όλες οι εξωτερικές κάμερες.",
+			studioAccount: "Ισχύει μόνο για αυτή την επισκόπηση στον λογαριασμό HA σας.",
 			cameraSave: "Αποθήκευση κάμερας",
 			cameraPickerHelp: "Επιλέξτε μια κάμερα που είναι ήδη συνδεδεμένη στο Home Assistant για αυτόν τον εκτυπωτή. Η επισκόπηση και οι λεπτομέρειες χρησιμοποιούν την ίδια πηγή.",
 			cameraAccountHelp: "Αποθηκεύτηκε ανά εκτυπωτή στον λογαριασμό σας HA. άλλοι πελάτες το επαναφέρουν κατά το άνοιγμα ή την ανανέωση αυτής της προβολής.",
@@ -4805,6 +5127,9 @@ var En = {
 			automatic: "Αυτόματο",
 			experimental: "Προεπισκόπηση ανάπτυξης",
 			completionNotifications: "Εκτύπωση υπενθυμίσεων ολοκλήρωσης",
+			faultNotifications: "Ειδοποιήσεις βλάβης εκτυπωτή",
+			notifyFaultEnable: "Ειδοποίηση μία φορά ανά βλάβη",
+			faultMessage: "Ο εκτυπωτής {printer} ανέφερε βλάβη.",
 			notifyHelp: "Επιλέξτε ένα τηλέφωνο και αποθηκεύστε έναν αυτοματισμό HA για αυτόν τον εκτυπωτή. Οι υπενθυμίσεις συνεχίζονται όταν αυτός ο πίνακας εργαλείων είναι κλειστός.",
 			notifyEnable: "Υπενθύμισέ μου όταν τελειώσει αυτός ο εκτυπωτής",
 			notifyRecipient: "Λήψη τηλεφώνου/προορισμού",
@@ -4902,6 +5227,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi signal",
 			connectionMode: "Connection mode",
+			connectionSettings: "Connection settings",
 			connectionLocal: "Local LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD card",
@@ -5039,6 +5365,18 @@ var En = {
 			builtinCamera: "Built-in camera",
 			cameraChange: "Change camera",
 			cameraSource: "Camera source",
+			noCamera: "Hide camera view",
+			preloadStream: "Preload video stream",
+			preloadHelp: "Applies immediately to everyone. Keeps the stream active and uses extra resources even when no one is watching.",
+			up: "Tilt up",
+			left: "Pan left",
+			right: "Pan right",
+			down: "Tilt down",
+			studioAdd: "Add camera",
+			studioEdit: "Edit camera",
+			studioRemove: "Remove from overview",
+			studioAllAdded: "All external cameras have been added.",
+			studioAccount: "Changes apply only to this overview in your HA account.",
 			cameraSave: "Save camera",
 			cameraPickerHelp: "Choose a camera already connected to Home Assistant for this printer. The overview and detail use the same source.",
 			cameraAccountHelp: "Saved per printer in your HA account; other clients restore it when opening or refreshing this view.",
@@ -5105,6 +5443,9 @@ var En = {
 			automatic: "Automatic",
 			experimental: "Development preview",
 			completionNotifications: "Print completion reminders",
+			faultNotifications: "Printer fault alerts",
+			notifyFaultEnable: "Notify me once per fault",
+			faultMessage: "{printer} reported a fault.",
 			notifyHelp: "Choose a phone and save an HA automation for this printer. Reminders continue when this dashboard is closed.",
 			notifyEnable: "Remind me when this printer finishes",
 			notifyRecipient: "Receiving phone / destination",
@@ -5202,6 +5543,7 @@ var En = {
 			online: "Rete",
 			wifiSignal: "Wi-Fi signalo",
 			connectionMode: "Konekta reĝimo",
+			connectionSettings: "Konektaj agordoj",
 			connectionLocal: "Loka LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD karto",
@@ -5339,6 +5681,18 @@ var En = {
 			builtinCamera: "Enkonstruita fotilo",
 			cameraChange: "Ŝanĝu fotilon",
 			cameraSource: "Videofonto",
+			noCamera: "Kaŝi la kameran bildon",
+			preloadStream: "Antaŭŝargi la videofluon",
+			preloadHelp: "Validas tuj por ĉiuj. La fluo restas aktiva kaj uzas pliajn rimedojn eĉ kiam neniu spektas.",
+			up: "Supren",
+			left: "Maldekstren",
+			right: "Dekstren",
+			down: "Malsupren",
+			studioAdd: "Aldoni kameraon",
+			studioEdit: "Redakti kameraon",
+			studioRemove: "Forigi el la superrigardo",
+			studioAllAdded: "Ĉiuj eksteraj kameraoj estas aldonitaj.",
+			studioAccount: "Validas nur por ĉi tiu superrigardo en via HA-konto.",
 			cameraSave: "Konservu fotilon",
 			cameraPickerHelp: "Elektu fotilon jam konektitan al Home Assistant por ĉi tiu presilo. La superrigardo kaj detalo uzas la saman fonton.",
 			cameraAccountHelp: "Konservite per presilo en via HA-konto; aliaj klientoj restarigas ĝin kiam malfermas aŭ refreŝigas ĉi tiun vidon.",
@@ -5405,6 +5759,9 @@ var En = {
 			automatic: "Aŭtomata",
 			experimental: "Antaŭrigardo pri disvolviĝo",
 			completionNotifications: "Presi kompletigajn memorigilojn",
+			faultNotifications: "Avertoj pri presila eraro",
+			notifyFaultEnable: "Sciigu min unufoje pri ĉiu eraro",
+			faultMessage: "{printer} raportis eraron.",
 			notifyHelp: "Elektu telefonon kaj konservu HA-aŭtomatigon por ĉi tiu presilo. Memorigiloj daŭras kiam ĉi tiu panelo estas fermita.",
 			notifyEnable: "Memoru min kiam ĉi tiu presilo finiĝos",
 			notifyRecipient: "Ricevanta telefonon/cellokon",
@@ -5502,6 +5859,7 @@ var En = {
 			online: "En línea",
 			wifiSignal: "Señal Wi-Fi",
 			connectionMode: "Modo de conexión",
+			connectionSettings: "Ajustes de conexión",
 			connectionLocal: "Locales LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Tarjeta SD",
@@ -5639,6 +5997,18 @@ var En = {
 			builtinCamera: "Cámara incorporada",
 			cameraChange: "Cambiar cámara",
 			cameraSource: "fuente de vídeo",
+			noCamera: "Ocultar imagen de la cámara",
+			preloadStream: "Precargar vídeo",
+			preloadHelp: "Se aplica de inmediato a todos. Mantiene la transmisión activa y consume más recursos aunque nadie esté mirando.",
+			up: "Arriba",
+			left: "Izquierda",
+			right: "Derecha",
+			down: "Abajo",
+			studioAdd: "Añadir cámara",
+			studioEdit: "Editar cámara",
+			studioRemove: "Quitar del resumen",
+			studioAllAdded: "Ya se han añadido todas las cámaras externas.",
+			studioAccount: "Los cambios solo afectan a este resumen de tu cuenta de HA.",
 			cameraSave: "guardar cámara",
 			cameraPickerHelp: "Elija una cámara ya conectada a Home Assistant para esta impresora. La descripción general y los detalles utilizan la misma fuente.",
 			cameraAccountHelp: "Guardado por impresora en su cuenta HA; otros clientes lo restauran al abrir o actualizar esta vista.",
@@ -5705,6 +6075,9 @@ var En = {
 			automatic: "Automático",
 			experimental: "Vista previa del desarrollo",
 			completionNotifications: "Recordatorios de finalización de impresión",
+			faultNotifications: "Avisos de fallo de la impresora",
+			notifyFaultEnable: "Avisarme una vez por cada fallo",
+			faultMessage: "{printer} ha notificado un fallo.",
 			notifyHelp: "Elige un teléfono y guarda una automatización de HA para esta impresora. Los avisos seguirán activos con el panel cerrado.",
 			notifyEnable: "Recuérdame cuando termine esta impresora",
 			notifyRecipient: "Teléfono receptor/destino",
@@ -5802,6 +6175,7 @@ var En = {
 			online: "Internetis",
 			wifiSignal: "Wi-Fi signaal",
 			connectionMode: "Ühendusrežiim",
+			connectionSettings: "Ühenduse seaded",
 			connectionLocal: "Kohalik LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kaart",
@@ -5939,6 +6313,18 @@ var En = {
 			builtinCamera: "Sisseehitatud kaamera",
 			cameraChange: "Vaheta kaamerat",
 			cameraSource: "Video allikas",
+			noCamera: "Peida kaamerapilt",
+			preloadStream: "Eellaadi videovoog",
+			preloadHelp: "Rakendub kohe kõigile. Voog jääb aktiivseks ja kasutab lisaressursse ka siis, kui keegi ei vaata.",
+			up: "Üles",
+			left: "Vasakule",
+			right: "Paremale",
+			down: "Alla",
+			studioAdd: "Lisa kaamera",
+			studioEdit: "Muuda kaamerat",
+			studioRemove: "Eemalda ülevaatest",
+			studioAllAdded: "Kõik välised kaamerad on lisatud.",
+			studioAccount: "Kehtib ainult selle ülevaate kohta sinu HA kontol.",
 			cameraSave: "Salvesta kaamera",
 			cameraPickerHelp: "Valige selle printeri jaoks Home Assistant-ga juba ühendatud kaamera. Ülevaade ja üksikasjad kasutavad sama allikat.",
 			cameraAccountHelp: "Salvestatud iga printeri kohta teie HA kontole; teised kliendid taastavad selle selle vaate avamisel või värskendamisel.",
@@ -6005,6 +6391,9 @@ var En = {
 			automatic: "Automaatne",
 			experimental: "Arenduse eelvaade",
 			completionNotifications: "Prindi lõpetamise meeldetuletused",
+			faultNotifications: "Printeri tõrketeated",
+			notifyFaultEnable: "Teavita mind iga tõrke korral üks kord",
+			faultMessage: "{printer} teatas tõrkest.",
 			notifyHelp: "Valige telefon ja salvestage selle printeri jaoks HA automaatika. Meeldetuletused jätkuvad, kui see armatuurlaud suletakse.",
 			notifyEnable: "Tuleta mulle meelde, kui printer lõpetab",
 			notifyRecipient: "Telefoni vastuvõtmine / sihtkoht",
@@ -6102,6 +6491,7 @@ var En = {
 			online: "Sarean",
 			wifiSignal: "Wi-Fi seinalea",
 			connectionMode: "Konexio modua",
+			connectionSettings: "Konexioaren ezarpenak",
 			connectionLocal: "LAN lokala",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD txartela",
@@ -6239,6 +6629,18 @@ var En = {
 			builtinCamera: "Kamera integratua",
 			cameraChange: "Kamera aldatu",
 			cameraSource: "Bideo iturria",
+			noCamera: "Ezkutatu kameraren irudia",
+			preloadStream: "Aurrekargatu bideo-korrontea",
+			preloadHelp: "Berehala aplikatzen zaie guztiei. Korrontea aktibo mantentzen du eta baliabide gehiago erabiltzen ditu, inor ikusten ari ez bada ere.",
+			up: "Gora",
+			left: "Ezkerrera",
+			right: "Eskuinera",
+			down: "Behera",
+			studioAdd: "Gehitu kamera",
+			studioEdit: "Editatu kamera",
+			studioRemove: "Kendu ikuspegi orokorretik",
+			studioAllAdded: "Kanpoko kamera guztiak gehitu dira.",
+			studioAccount: "Zure HA kontuko ikuspegi orokor honi soilik eragiten dio.",
 			cameraSave: "Gorde kamera",
 			cameraPickerHelp: "Aukeratu inprimagailu honetarako jada Home Assistant-ra konektatuta dagoen kamera. Ikuspegi orokorrak eta xehetasunak iturri bera erabiltzen dute.",
 			cameraAccountHelp: "Inprimagailu bakoitzeko gordeta zure HA kontuan; beste bezero batzuek ikuspegi hau ireki edo freskatzen dutenean leheneratzen dute.",
@@ -6305,6 +6707,9 @@ var En = {
 			automatic: "Automatikoa",
 			experimental: "Garapenaren aurrebista",
 			completionNotifications: "Inprimatu osatzeko abisuak",
+			faultNotifications: "Inprimagailuaren matxura-abisuak",
+			notifyFaultEnable: "Abisatu behin matxura bakoitzeko",
+			faultMessage: "{printer} inprimagailuak matxura bat jakinarazi du.",
 			notifyHelp: "Aukeratu telefono bat eta gorde HA automatizazio bat inprimagailu honetarako. Aginte-panela itxita dagoenean abisuek jarraitzen dute.",
 			notifyEnable: "Gogorarazi inprimagailu hau amaitzen denean",
 			notifyRecipient: "Telefonoa/helmuga jasotzen",
@@ -6402,6 +6807,7 @@ var En = {
 			online: "آنلاین",
 			wifiSignal: "سیگنال Wi-Fi",
 			connectionMode: "حالت اتصال",
+			connectionSettings: "تنظیمات اتصال",
 			connectionLocal: "محلی LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "کارت SD",
@@ -6539,6 +6945,18 @@ var En = {
 			builtinCamera: "دوربین داخلی",
 			cameraChange: "دوربین را عوض کنید",
 			cameraSource: "منبع ویدیو",
+			noCamera: "پنهان کردن تصویر دوربین",
+			preloadStream: "پیش‌بارگذاری جریان ویدیو",
+			preloadHelp: "بلافاصله برای همه اعمال می‌شود. حتی وقتی کسی تماشا نمی‌کند، جریان فعال می‌ماند و منابع بیشتری مصرف می‌کند.",
+			up: "بالا",
+			left: "چپ",
+			right: "راست",
+			down: "پایین",
+			studioAdd: "افزودن دوربین",
+			studioEdit: "ویرایش دوربین",
+			studioRemove: "حذف از نمای کلی",
+			studioAllAdded: "همهٔ دوربین‌های خارجی اضافه شده‌اند.",
+			studioAccount: "تغییرات فقط برای این نمای کلی در حساب HA شما اعمال می‌شوند.",
 			cameraSave: "ذخیره دوربین",
 			cameraPickerHelp: "دوربینی را انتخاب کنید که قبلاً به Home Assistant متصل شده است برای این چاپگر. نمای کلی و جزئیات از یک منبع استفاده می کنند.",
 			cameraAccountHelp: "ذخیره شده در هر چاپگر در حساب HA شما. سایر کلاینت ها هنگام باز کردن یا به روز کردن این نما، آن را بازیابی می کنند.",
@@ -6605,6 +7023,9 @@ var En = {
 			automatic: "خودکار",
 			experimental: "پیش نمایش توسعه",
 			completionNotifications: "یادآوری های تکمیل چاپ",
+			faultNotifications: "هشدارهای خرابی چاپگر",
+			notifyFaultEnable: "برای هر خرابی یک بار اطلاع بده",
+			faultMessage: "چاپگر {printer} خطایی گزارش کرده است.",
 			notifyHelp: "یک تلفن انتخاب کنید و یک اتوماسیون HA را برای این چاپگر ذخیره کنید. وقتی این داشبورد بسته شود، یادآوری‌ها ادامه می‌یابد.",
 			notifyEnable: "وقتی این چاپگر تمام شد به من یادآوری کن",
 			notifyRecipient: "دریافت تلفن / مقصد",
@@ -6703,6 +7124,7 @@ var En = {
 			online: "verkossa",
 			wifiSignal: "Wi-Fi signaali",
 			connectionMode: "Yhteystila",
+			connectionSettings: "Yhteysasetukset",
 			connectionLocal: "Paikallinen LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kortti",
@@ -6840,6 +7262,18 @@ var En = {
 			builtinCamera: "Sisäänrakennettu kamera",
 			cameraChange: "Vaihda kamera",
 			cameraSource: "Videon lähde",
+			noCamera: "Piilota kamerakuva",
+			preloadStream: "Esilataa videovirta",
+			preloadHelp: "Tulee heti voimaan kaikille. Videovirta pysyy aktiivisena ja kuluttaa enemmän resursseja, vaikka kukaan ei katsoisi.",
+			up: "Ylös",
+			left: "Vasemmalle",
+			right: "Oikealle",
+			down: "Alas",
+			studioAdd: "Lisää kamera",
+			studioEdit: "Muokkaa kameraa",
+			studioRemove: "Poista yleisnäkymästä",
+			studioAllAdded: "Kaikki ulkoiset kamerat on lisätty.",
+			studioAccount: "Muutokset koskevat vain tätä HA-tilisi yleisnäkymää.",
 			cameraSave: "Tallenna kamera",
 			cameraPickerHelp: "Valitse tälle tulostimelle kamera, joka on jo kytketty Home Assistant:hen. Yleiskatsaus ja yksityiskohdat käyttävät samaa lähdettä.",
 			cameraAccountHelp: "Tallennettu tulostinta kohden HA-tilillesi; muut asiakkaat palauttavat sen, kun avaat tai päivittävät tämän näkymän.",
@@ -6906,6 +7340,9 @@ var En = {
 			automatic: "Automaattinen",
 			experimental: "Kehityksen esikatselu",
 			completionNotifications: "Tulosta valmistumismuistutukset",
+			faultNotifications: "Tulostimen vikailmoitukset",
+			notifyFaultEnable: "Ilmoita kerran kustakin viasta",
+			faultMessage: "{printer} ilmoitti viasta.",
 			notifyHelp: "Valitse puhelin ja tallenna HA-automaatio tälle tulostimelle. Muistutukset jatkuvat, kun tämä kojelauta suljetaan.",
 			notifyEnable: "Muistuta minua, kun tämä tulostin on valmis",
 			notifyRecipient: "Vastaanotetaan puhelin / kohde",
@@ -7003,6 +7440,7 @@ var En = {
 			online: "En ligne",
 			wifiSignal: "Signal Wi-Fi",
 			connectionMode: "Mode de connexion",
+			connectionSettings: "Paramètres de connexion",
 			connectionLocal: "Locale LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Carte SD",
@@ -7140,6 +7578,18 @@ var En = {
 			builtinCamera: "Caméra intégrée",
 			cameraChange: "Changer de caméra",
 			cameraSource: "Source vidéo",
+			noCamera: "Masquer l’image de la caméra",
+			preloadStream: "Précharger le flux vidéo",
+			preloadHelp: "S’applique immédiatement à tous. Le flux reste actif et consomme des ressources supplémentaires, même si personne ne le regarde.",
+			up: "Vers le haut",
+			left: "Vers la gauche",
+			right: "Vers la droite",
+			down: "Vers le bas",
+			studioAdd: "Ajouter une caméra",
+			studioEdit: "Modifier la caméra",
+			studioRemove: "Retirer de la vue d’ensemble",
+			studioAllAdded: "Toutes les caméras externes ont été ajoutées.",
+			studioAccount: "Les modifications ne concernent que cette vue d’ensemble de votre compte HA.",
 			cameraSave: "Enregistrer la caméra",
 			cameraPickerHelp: "Choisissez un appareil photo déjà connecté au Home Assistant pour cette imprimante. L'aperçu et les détails utilisent la même source.",
 			cameraAccountHelp: "Enregistré par imprimante dans votre compte HA\xA0; d'autres clients le restaurent lors de l'ouverture ou de l'actualisation de cette vue.",
@@ -7206,6 +7656,9 @@ var En = {
 			automatic: "Automatique",
 			experimental: "Aperçu du développement",
 			completionNotifications: "Imprimer les rappels d'achèvement",
+			faultNotifications: "Alertes de panne de l’imprimante",
+			notifyFaultEnable: "Me prévenir une seule fois par incident",
+			faultMessage: "{printer} a signalé une anomalie.",
 			notifyHelp: "Choisissez un téléphone et enregistrez une automatisation HA pour cette imprimante. Les rappels continuent lorsque ce tableau de bord est fermé.",
 			notifyEnable: "Rappelez-moi quand cette imprimante aura fini",
 			notifyRecipient: "Téléphone de réception/destination",
@@ -7303,6 +7756,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi sinjaal",
 			connectionMode: "Ferbining modus",
+			connectionSettings: "Ferbiningsynstellingen",
 			connectionLocal: "Lokale LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kaart",
@@ -7440,6 +7894,18 @@ var En = {
 			builtinCamera: "Ynboude kamera",
 			cameraChange: "Feroarje kamera",
 			cameraSource: "Video boarne",
+			noCamera: "Kamerabyld ferbergje",
+			preloadStream: "Fideostream foarôf lade",
+			preloadHelp: "Jildt fuortendaliks foar elkenien. De stream bliuwt aktyf en brûkt mear boarnen, sels as gjinien sjocht.",
+			up: "Omheech",
+			left: "Lofts",
+			right: "Rjochts",
+			down: "Omleech",
+			studioAdd: "Kamera tafoegje",
+			studioEdit: "Kamera bewurkje",
+			studioRemove: "Ut oersjoch fuortsmite",
+			studioAllAdded: "Alle eksterne kamera’s binne tafoege.",
+			studioAccount: "Jildt allinnich foar dit oersjoch yn jo HA-akkount.",
 			cameraSave: "Bewarje kamera",
 			cameraPickerHelp: "Kies in kamera dy't al ferbûn is mei Home Assistant foar dizze printer. It oersjoch en detail brûke deselde boarne.",
 			cameraAccountHelp: "Opslein per printer yn jo HA akkount; oare kliïnten restaurearje it by it iepenjen of ferfarskje dizze werjefte.",
@@ -7506,6 +7972,9 @@ var En = {
 			automatic: "Automatysk",
 			experimental: "Untwikkelingsfoarbyld",
 			completionNotifications: "Herinneringen foar foltôging printsje",
+			faultNotifications: "Warskôgings foar printerflaters",
+			notifyFaultEnable: "Stjoer my ien melding per flater",
+			faultMessage: "{printer} hat in flater meld.",
 			notifyHelp: "Kies in telefoan en bewarje in HA automatisearring foar dizze printer. Herinneringen geane troch as dit dashboard is sletten.",
 			notifyEnable: "Herinner my as dizze printer klear is",
 			notifyRecipient: "Untfange telefoan / bestimming",
@@ -7603,6 +8072,7 @@ var En = {
 			online: "Ar líne",
 			wifiSignal: "Comhartha Wi-Fi",
 			connectionMode: "Modh ceangail",
+			connectionSettings: "Socruithe ceangail",
 			connectionLocal: "LAN áitiúil",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD cárta",
@@ -7740,6 +8210,18 @@ var En = {
 			builtinCamera: "Ceamara ionsuite",
 			cameraChange: "Athraigh ceamara",
 			cameraSource: "Foinse físeán",
+			noCamera: "Folaigh íomhá an cheamara",
+			preloadStream: "Réamhluchtaigh an sruth físe",
+			preloadHelp: "Cuirtear i bhfeidhm láithreach é do chách. Fanann an sruth gníomhach agus úsáidtear acmhainní breise fiú nuair nach bhfuil aon duine ag féachaint.",
+			up: "Suas",
+			left: "Ar chlé",
+			right: "Ar dheis",
+			down: "Síos",
+			studioAdd: "Cuir ceamara leis",
+			studioEdit: "Cuir ceamara in eagar",
+			studioRemove: "Bain den fhorléargas",
+			studioAllAdded: "Cuireadh gach ceamara seachtrach leis.",
+			studioAccount: "Ní bhaineann na hathruithe ach leis an bhforléargas seo i do chuntas HA.",
 			cameraSave: "Sábháil ceamara",
 			cameraPickerHelp: "Roghnaigh ceamara atá nasctha cheana féin le Home Assistant don phrintéir seo. Úsáideann an forbhreathnú agus na sonraí an fhoinse chéanna.",
 			cameraAccountHelp: "Sábháilte in aghaidh an printéir i do chuntas HA; cuireann cliaint eile ar ais é agus an t-amharc seo á oscailt nó á athnuachan.",
@@ -7806,6 +8288,9 @@ var En = {
 			automatic: "Uathoibríoch",
 			experimental: "Réamhamharc forbartha",
 			completionNotifications: "Priontáil meabhrúcháin críochnaithe",
+			faultNotifications: "Foláirimh faoi locht printéara",
+			notifyFaultEnable: "Cuir ar an eolas mé uair amháin faoi gach locht",
+			faultMessage: "Thuairiscigh {printer} locht.",
 			notifyHelp: "Roghnaigh guthán agus sábháil uathoibriú HA don phrintéir seo. Leantar le meabhrúcháin nuair a dhúntar an painéal seo.",
 			notifyEnable: "Cuir i gcuimhne dom nuair a chríochnaíonn an printéir seo",
 			notifyRecipient: "Fón / ceann scríbe a fháil",
@@ -7903,6 +8388,7 @@ var En = {
 			online: "En liña",
 			wifiSignal: "Sinal Wi-Fi",
 			connectionMode: "Modo de conexión",
+			connectionSettings: "Axustes de conexión",
 			connectionLocal: "Local LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Tarxeta SD",
@@ -8040,6 +8526,18 @@ var En = {
 			builtinCamera: "Cámara incorporada",
 			cameraChange: "Cambiar cámara",
 			cameraSource: "Fonte do vídeo",
+			noCamera: "Agochar a imaxe da cámara",
+			preloadStream: "Precargar o vídeo",
+			preloadHelp: "Aplícase de inmediato a todos. Mantén a emisión activa e consome máis recursos aínda que ninguén a vexa.",
+			up: "Arriba",
+			left: "Esquerda",
+			right: "Dereita",
+			down: "Abaixo",
+			studioAdd: "Engadir cámara",
+			studioEdit: "Editar cámara",
+			studioRemove: "Quitar da vista xeral",
+			studioAllAdded: "Xa se engadiron todas as cámaras externas.",
+			studioAccount: "Os cambios só afectan a esta vista xeral da túa conta de HA.",
 			cameraSave: "Garda a cámara",
 			cameraPickerHelp: "Escolle unha cámara xa conectada a Home Assistant para esta impresora. A visión xeral e o detalle usan a mesma fonte.",
 			cameraAccountHelp: "Gardado por impresora na súa conta HA; outros clientes restauran ao abrir ou actualizar esta vista.",
@@ -8106,6 +8604,9 @@ var En = {
 			automatic: "Automático",
 			experimental: "Vista previa do desenvolvemento",
 			completionNotifications: "Imprimir recordatorios de finalización",
+			faultNotifications: "Avisos de avaría da impresora",
+			notifyFaultEnable: "Avisarme unha vez por avaría",
+			faultMessage: "{printer} notificou unha avaría.",
 			notifyHelp: "Escolle un teléfono e garda unha automatización HA para esta impresora. Os recordatorios continúan cando se pecha este panel.",
 			notifyEnable: "Recórdame cando remate esta impresora",
 			notifyRecipient: "Recepción de teléfono/destino",
@@ -8203,6 +8704,7 @@ var En = {
 			online: "באינטרנט",
 			wifiSignal: "אות Wi-Fi",
 			connectionMode: "מצב חיבור",
+			connectionSettings: "הגדרות חיבור",
 			connectionLocal: "LAN מקומי",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "כרטיס SD",
@@ -8340,6 +8842,18 @@ var En = {
 			builtinCamera: "מצלמה מובנית",
 			cameraChange: "החלף מצלמה",
 			cameraSource: "מקור וידאו",
+			noCamera: "הסתרת תמונת המצלמה",
+			preloadStream: "טעינה מראש של הווידאו",
+			preloadHelp: "השינוי חל מיד על כולם. השידור נשאר פעיל וצורך משאבים נוספים גם כשאיש אינו צופה.",
+			up: "למעלה",
+			left: "שמאלה",
+			right: "ימינה",
+			down: "למטה",
+			studioAdd: "הוספת מצלמה",
+			studioEdit: "עריכת מצלמה",
+			studioRemove: "הסרה מהסקירה",
+			studioAllAdded: "כל המצלמות החיצוניות נוספו.",
+			studioAccount: "השינויים חלים רק על סקירה זו בחשבון HA שלך.",
 			cameraSave: "שמור את המצלמה",
 			cameraPickerHelp: "בחר מצלמה שכבר מחוברת ל-Home Assistant עבור מדפסת זו. הסקירה והפירוט משתמשים באותו מקור.",
 			cameraAccountHelp: "נשמר לכל מדפסת בחשבון HA שלך; לקוחות אחרים משחזרים אותו בעת פתיחה או רענון של תצוגה זו.",
@@ -8406,6 +8920,9 @@ var En = {
 			automatic: "אוטומטי",
 			experimental: "תצוגה מקדימה של פיתוח",
 			completionNotifications: "הדפס תזכורות סיום",
+			faultNotifications: "התראות על תקלות במדפסת",
+			notifyFaultEnable: "הודעה אחת לכל תקלה",
+			faultMessage: "המדפסת {printer} דיווחה על תקלה.",
 			notifyHelp: "בחר טלפון ושמור אוטומציה של HA עבור מדפסת זו. התזכורות נמשכות כאשר לוח המחוונים הזה נסגר.",
 			notifyEnable: "תזכיר לי כשהמדפסת הזו תסיים",
 			notifyRecipient: "מקבל טלפון/יעד",
@@ -8504,6 +9021,7 @@ var En = {
 			online: "ऑनलाइन",
 			wifiSignal: "Wi-Fi सिग्नल",
 			connectionMode: "कनेक्शन मोड",
+			connectionSettings: "कनेक्शन सेटिंग",
 			connectionLocal: "स्थानीय LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD कार्ड",
@@ -8641,6 +9159,18 @@ var En = {
 			builtinCamera: "अंतर्निर्मित कैमरा",
 			cameraChange: "कैमरा बदलें",
 			cameraSource: "वीडियो स्रोत",
+			noCamera: "कैमरे का दृश्य छिपाएँ",
+			preloadStream: "वीडियो स्ट्रीम पहले से लोड करें",
+			preloadHelp: "सभी के लिए तुरंत लागू होता है। जब कोई नहीं देख रहा होता तब भी स्ट्रीम चालू रहती है और अतिरिक्त संसाधन इस्तेमाल करती है।",
+			up: "ऊपर",
+			left: "बाएँ",
+			right: "दाएँ",
+			down: "नीचे",
+			studioAdd: "कैमरा जोड़ें",
+			studioEdit: "कैमरा संपादित करें",
+			studioRemove: "अवलोकन से हटाएँ",
+			studioAllAdded: "सभी बाहरी कैमरे जोड़े जा चुके हैं।",
+			studioAccount: "बदलाव सिर्फ़ आपके HA खाते के इस अवलोकन पर लागू होंगे।",
 			cameraSave: "कैमरा सहेजें",
 			cameraPickerHelp: "इस प्रिंटर के लिए Home Assistant से पहले से कनेक्टेड कैमरा चुनें। सिंहावलोकन और विवरण एक ही स्रोत का उपयोग करते हैं।",
 			cameraAccountHelp: "आपके HA खाते में प्रति प्रिंटर सहेजा गया; अन्य क्लाइंट इस दृश्य को खोलते या ताज़ा करते समय इसे पुनर्स्थापित करते हैं।",
@@ -8707,6 +9237,9 @@ var En = {
 			automatic: "स्वचालित",
 			experimental: "विकास पूर्वावलोकन",
 			completionNotifications: "पूर्णता अनुस्मारक प्रिंट करें",
+			faultNotifications: "प्रिंटर की खराबी की चेतावनी",
+			notifyFaultEnable: "हर खराबी के लिए एक बार सूचित करें",
+			faultMessage: "{printer} ने खराबी की सूचना दी है।",
 			notifyHelp: "एक फ़ोन चुनें और इस प्रिंटर के लिए HA ऑटोमेशन सहेजें। यह डैशबोर्ड बंद होने पर अनुस्मारक जारी रहते हैं।",
 			notifyEnable: "जब यह प्रिंटर ख़त्म हो जाए तो मुझे याद दिलाएँ",
 			notifyRecipient: "फ़ोन/गंतव्य प्राप्त करना",
@@ -8804,6 +9337,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi signal",
 			connectionMode: "Način povezivanja",
+			connectionSettings: "Postavke veze",
 			connectionLocal: "Lokalni LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kartica",
@@ -8941,6 +9475,18 @@ var En = {
 			builtinCamera: "Ugrađena kamera",
 			cameraChange: "Promijeni kameru",
 			cameraSource: "Video izvor",
+			noCamera: "Sakrij sliku kamere",
+			preloadStream: "Unaprijed učitaj videoprijenos",
+			preloadHelp: "Odmah vrijedi za sve. Prijenos ostaje aktivan i troši dodatne resurse čak i kada nitko ne gleda.",
+			up: "Gore",
+			left: "Lijevo",
+			right: "Desno",
+			down: "Dolje",
+			studioAdd: "Dodaj kameru",
+			studioEdit: "Uredi kameru",
+			studioRemove: "Ukloni iz pregleda",
+			studioAllAdded: "Sve vanjske kamere su dodane.",
+			studioAccount: "Promjene vrijede samo za ovaj pregled na vašem HA računu.",
 			cameraSave: "Spremi kameru",
 			cameraPickerHelp: "Odaberite kameru koja je već spojena na Home Assistant za ovaj pisač. Pregled i detalji koriste isti izvor.",
 			cameraAccountHelp: "Spremljeno po pisaču na vašem HA računu; drugi klijenti ga vraćaju prilikom otvaranja ili osvježavanja ovog prikaza.",
@@ -9007,6 +9553,9 @@ var En = {
 			automatic: "Automatski",
 			experimental: "Pregled razvoja",
 			completionNotifications: "Podsjetnici za završetak ispisa",
+			faultNotifications: "Obavijesti o kvaru pisača",
+			notifyFaultEnable: "Obavijesti me jednom po kvaru",
+			faultMessage: "Pisač {printer} prijavio je kvar.",
 			notifyHelp: "Odaberite telefon i spremite HA automatizaciju za ovaj printer. Podsjetnici se nastavljaju kada se ova nadzorna ploča zatvori.",
 			notifyEnable: "Podsjeti me kada ovaj pisač završi",
 			notifyRecipient: "Prijemni telefon / odredište",
@@ -9104,6 +9653,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi jel",
 			connectionMode: "Csatlakozási mód",
+			connectionSettings: "Kapcsolat beállításai",
 			connectionLocal: "Helyi LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kártya",
@@ -9241,6 +9791,18 @@ var En = {
 			builtinCamera: "Beépített kamera",
 			cameraChange: "Cserélje ki a kamerát",
 			cameraSource: "Videó forrása",
+			noCamera: "Kamerakép elrejtése",
+			preloadStream: "Videófolyam előtöltése",
+			preloadHelp: "Azonnal érvényes mindenkire. A közvetítés akkor is aktív marad és több erőforrást használ, ha senki sem nézi.",
+			up: "Fel",
+			left: "Balra",
+			right: "Jobbra",
+			down: "Le",
+			studioAdd: "Kamera hozzáadása",
+			studioEdit: "Kamera szerkesztése",
+			studioRemove: "Eltávolítás az áttekintésből",
+			studioAllAdded: "Már minden külső kamera hozzá van adva.",
+			studioAccount: "A módosítások csak a HA-fiókod ezen áttekintésére érvényesek.",
 			cameraSave: "Mentse a kamerát",
 			cameraPickerHelp: "Válasszon egy olyan kamerát, amely már csatlakoztatva van a Home Assistant-hez ehhez a nyomtatóhoz. Az áttekintés és a részletek ugyanazt a forrást használják.",
 			cameraAccountHelp: "Nyomtatónként mentve a HA fiókjába; más kliensek visszaállítják a nézet megnyitásakor vagy frissítésekor.",
@@ -9307,6 +9869,9 @@ var En = {
 			automatic: "Automatikus",
 			experimental: "Fejlesztési előnézet",
 			completionNotifications: "Nyomtatás befejezéséről szóló emlékeztetők",
+			faultNotifications: "Nyomtatóhiba-értesítések",
+			notifyFaultEnable: "Hibánként egyszer értesítsen",
+			faultMessage: "A következő nyomtató hibát jelzett: {printer}.",
 			notifyHelp: "Válasszon telefont, és mentse el a HA automatikát ehhez a nyomtatóhoz. Az emlékeztetők az irányítópult bezárásakor is folytatódnak.",
 			notifyEnable: "Emlékeztessen, ha a nyomtató befejezi",
 			notifyRecipient: "Fogadó telefon/célállomás",
@@ -9404,6 +9969,7 @@ var En = {
 			online: "Առցանց",
 			wifiSignal: "Wi-Fi ազդանշան",
 			connectionMode: "Միացման ռեժիմ",
+			connectionSettings: "Կապի կարգավորումներ",
 			connectionLocal: "Տեղական LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD քարտ",
@@ -9541,6 +10107,18 @@ var En = {
 			builtinCamera: "Ներկառուցված տեսախցիկ",
 			cameraChange: "Փոխել տեսախցիկը",
 			cameraSource: "Տեսանյութի աղբյուր",
+			noCamera: "Թաքցնել տեսախցիկի պատկերը",
+			preloadStream: "Նախապես բեռնել տեսահոսքը",
+			preloadHelp: "Անմիջապես կիրառվում է բոլորի համար։ Հոսքը մնում է ակտիվ և լրացուցիչ ռեսուրսներ է օգտագործում, նույնիսկ երբ ոչ ոք չի դիտում։",
+			up: "Վերև",
+			left: "Ձախ",
+			right: "Աջ",
+			down: "Ներքև",
+			studioAdd: "Ավելացնել տեսախցիկ",
+			studioEdit: "Խմբագրել տեսախցիկը",
+			studioRemove: "Հեռացնել ընդհանուր տեսքից",
+			studioAllAdded: "Բոլոր արտաքին տեսախցիկներն ավելացված են։",
+			studioAccount: "Փոփոխությունները վերաբերում են միայն ձեր HA հաշվի այս ընդհանուր տեսքին։",
 			cameraSave: "Պահպանել տեսախցիկը",
 			cameraPickerHelp: "Այս տպիչի համար ընտրեք տեսախցիկ, որն արդեն միացված է Home Assistant-ին: Ընդհանուր ակնարկը և մանրամասնությունը օգտագործում են նույն աղբյուրը:",
 			cameraAccountHelp: "Պահպանված մեկ տպիչի վրա ձեր HA հաշվում; այլ հաճախորդներ այն վերականգնում են այս տեսքը բացելիս կամ թարմացնելիս:",
@@ -9607,6 +10185,9 @@ var En = {
 			automatic: "Ավտոմատ",
 			experimental: "Զարգացման նախադիտում",
 			completionNotifications: "Տպել ավարտի հիշեցումներ",
+			faultNotifications: "Տպիչի խափանման ծանուցումներ",
+			notifyFaultEnable: "Յուրաքանչյուր խափանման մասին ծանուցել մեկ անգամ",
+			faultMessage: "{printer} տպիչը խափանում է հաղորդել։",
 			notifyHelp: "Ընտրեք հեռախոս և պահպանեք HA ավտոմատացում այս տպիչի համար: Հիշեցումները շարունակվում են, երբ այս վահանակը փակ է:",
 			notifyEnable: "Հիշեցրեք ինձ, երբ այս տպիչն ավարտվի",
 			notifyRecipient: "Հեռախոսի / նպատակակետի ստացում",
@@ -9704,6 +10285,7 @@ var En = {
 			online: "Daring",
 			wifiSignal: "Sinyal Wi-Fi",
 			connectionMode: "Modus koneksi",
+			connectionSettings: "Pengaturan koneksi",
 			connectionLocal: "LAN lokal",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Kartu SD",
@@ -9841,6 +10423,18 @@ var En = {
 			builtinCamera: "Kamera bawaan",
 			cameraChange: "Ganti kamera",
 			cameraSource: "Sumber video",
+			noCamera: "Sembunyikan tampilan kamera",
+			preloadStream: "Pramuat aliran video",
+			preloadHelp: "Langsung berlaku untuk semua pengguna. Aliran tetap aktif dan memakai sumber daya tambahan meskipun tidak ada yang menonton.",
+			up: "Atas",
+			left: "Kiri",
+			right: "Kanan",
+			down: "Bawah",
+			studioAdd: "Tambah kamera",
+			studioEdit: "Edit kamera",
+			studioRemove: "Hapus dari ringkasan",
+			studioAllAdded: "Semua kamera eksternal sudah ditambahkan.",
+			studioAccount: "Perubahan hanya berlaku untuk ringkasan ini di akun HA Anda.",
 			cameraSave: "Simpan kamera",
 			cameraPickerHelp: "Pilih kamera yang sudah terhubung ke Home Assistant untuk printer ini. Ikhtisar dan detailnya menggunakan sumber yang sama.",
 			cameraAccountHelp: "Disimpan per printer di akun HA Anda; klien lain memulihkannya saat membuka atau menyegarkan tampilan ini.",
@@ -9907,6 +10501,9 @@ var En = {
 			automatic: "Otomatis",
 			experimental: "Pratinjau pengembangan",
 			completionNotifications: "Cetak pengingat penyelesaian",
+			faultNotifications: "Peringatan gangguan printer",
+			notifyFaultEnable: "Beri tahu saya sekali untuk setiap gangguan",
+			faultMessage: "{printer} melaporkan gangguan.",
 			notifyHelp: "Pilih telepon dan simpan otomatisasi HA untuk printer ini. Pengingat berlanjut saat dasbor ini ditutup.",
 			notifyEnable: "Ingatkan saya ketika printer ini selesai",
 			notifyRecipient: "Menerima telepon/tujuan",
@@ -10004,6 +10601,7 @@ var En = {
 			online: "Á netinu",
 			wifiSignal: "Wi-Fi merki",
 			connectionMode: "Tengistilling",
+			connectionSettings: "Tengistillingar",
 			connectionLocal: "Staðbundin LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kort",
@@ -10141,6 +10739,18 @@ var En = {
 			builtinCamera: "Innbyggð myndavél",
 			cameraChange: "Skiptu um myndavél",
 			cameraSource: "Myndbandsuppspretta",
+			noCamera: "Fela mynd úr myndavél",
+			preloadStream: "Forhlaða myndstreymi",
+			preloadHelp: "Tekur strax gildi fyrir alla. Streymið helst virkt og notar aukið vinnsluafl jafnvel þegar enginn horfir.",
+			up: "Upp",
+			left: "Vinstri",
+			right: "Hægri",
+			down: "Niður",
+			studioAdd: "Bæta við myndavél",
+			studioEdit: "Breyta myndavél",
+			studioRemove: "Fjarlægja úr yfirliti",
+			studioAllAdded: "Öllum ytri myndavélum hefur verið bætt við.",
+			studioAccount: "Breytingarnar gilda aðeins um þetta yfirlit á HA-reikningnum þínum.",
 			cameraSave: "Vista myndavél",
 			cameraPickerHelp: "Veldu myndavél sem þegar er tengd við Home Assistant fyrir þennan prentara. Yfirlitið og smáatriðin nota sömu heimild.",
 			cameraAccountHelp: "Vistað á prentara á HA reikningnum þínum; aðrir viðskiptavinir endurheimta það þegar þetta útsýni er opnað eða endurnýjað.",
@@ -10207,6 +10817,9 @@ var En = {
 			automatic: "Sjálfvirk",
 			experimental: "Forskoðun þróunar",
 			completionNotifications: "Prenta áminningar um lokun",
+			faultNotifications: "Viðvaranir um prentaravillur",
+			notifyFaultEnable: "Láta mig vita einu sinni um hverja villu",
+			faultMessage: "{printer} tilkynnti um villu.",
 			notifyHelp: "Veldu síma og vistaðu HA sjálfvirkni fyrir þennan prentara. Áminningar halda áfram þegar þessu mælaborði er lokað.",
 			notifyEnable: "Minntu mig þegar þessi prentari klárast",
 			notifyRecipient: "Móttökusími / áfangastaður",
@@ -10304,6 +10917,7 @@ var En = {
 			online: "In linea",
 			wifiSignal: "Segnale Wi-Fi",
 			connectionMode: "Modalità di connessione",
+			connectionSettings: "Impostazioni di connessione",
 			connectionLocal: "LAN locale",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Scheda SD",
@@ -10441,6 +11055,18 @@ var En = {
 			builtinCamera: "Fotocamera incorporata",
 			cameraChange: "Cambia fotocamera",
 			cameraSource: "Sorgente video",
+			noCamera: "Nascondi immagine della telecamera",
+			preloadStream: "Precarica flusso video",
+			preloadHelp: "Si applica subito a tutti. Il flusso resta attivo e consuma più risorse anche quando nessuno guarda.",
+			up: "Su",
+			left: "Sinistra",
+			right: "Destra",
+			down: "Giù",
+			studioAdd: "Aggiungi videocamera",
+			studioEdit: "Modifica videocamera",
+			studioRemove: "Rimuovi dalla panoramica",
+			studioAllAdded: "Tutte le videocamere esterne sono state aggiunte.",
+			studioAccount: "Le modifiche riguardano solo questa panoramica del tuo account HA.",
 			cameraSave: "Salva fotocamera",
 			cameraPickerHelp: "Scegli una fotocamera già collegata a Home Assistant per questa stampante. La panoramica e i dettagli utilizzano la stessa fonte.",
 			cameraAccountHelp: "Salvato per stampante nel tuo account HA; altri client lo ripristinano quando aprono o aggiornano questa vista.",
@@ -10507,6 +11133,9 @@ var En = {
 			automatic: "Automatico",
 			experimental: "Anteprima dello sviluppo",
 			completionNotifications: "Stampa promemoria di completamento",
+			faultNotifications: "Avvisi di guasto della stampante",
+			notifyFaultEnable: "Avvisami una sola volta per guasto",
+			faultMessage: "{printer} ha segnalato un guasto.",
 			notifyHelp: "Scegli un telefono e salva un'automazione HA per questa stampante. I promemoria continuano quando questa dashboard viene chiusa.",
 			notifyEnable: "Ricordamelo quando questa stampante finisce",
 			notifyRecipient: "Ricezione telefono/destinazione",
@@ -10604,6 +11233,7 @@ var En = {
 			online: "オンライン",
 			wifiSignal: "Wi-Fi信号",
 			connectionMode: "接続モード",
+			connectionSettings: "接続設定",
 			connectionLocal: "ローカル LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SDカード",
@@ -10741,6 +11371,18 @@ var En = {
 			builtinCamera: "内蔵カメラ",
 			cameraChange: "カメラを変更する",
 			cameraSource: "ビデオソース",
+			noCamera: "カメラ映像を非表示",
+			preloadStream: "映像を事前読み込み",
+			preloadHelp: "全員にすぐ反映されます。誰も見ていないときも配信が続き、リソースを余分に消費します。",
+			up: "上に向ける",
+			left: "左に向ける",
+			right: "右に向ける",
+			down: "下に向ける",
+			studioAdd: "カメラを追加",
+			studioEdit: "カメラを編集",
+			studioRemove: "概要から削除",
+			studioAllAdded: "すべての外部カメラを追加済みです。",
+			studioAccount: "変更は自分の HA アカウントのこの概要にのみ適用されます。",
 			cameraSave: "カメラを保存する",
 			cameraPickerHelp: "このプリンターには、すでに Home Assistant に接続されているカメラを選択してください。概要と詳細は同じソースを使用しています。",
 			cameraAccountHelp: "HA アカウントのプリンターごとに保存されます。他のクライアントは、このビューを開いたり更新したりするときにそれを復元します。",
@@ -10807,6 +11449,9 @@ var En = {
 			automatic: "自動",
 			experimental: "開発プレビュー",
 			completionNotifications: "印刷完了リマインダー",
+			faultNotifications: "プリンターの異常通知",
+			notifyFaultEnable: "異常が発生したときに一度だけ通知する",
+			faultMessage: "{printer} で異常が発生しました。",
 			notifyHelp: "電話を選択し、このプリンターの HA オートメーションを保存します。このダッシュボードを閉じてもリマインダーは継続します。",
 			notifyEnable: "このプリンターが終了したら通知する",
 			notifyRecipient: "受信電話番号/宛先",
@@ -10904,6 +11549,7 @@ var En = {
 			online: "ონლაინ",
 			wifiSignal: "Wi-Fi სიგნალი",
 			connectionMode: "კავშირის რეჟიმი",
+			connectionSettings: "კავშირის პარამეტრები",
 			connectionLocal: "ადგილობრივი LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD ბარათი",
@@ -11041,6 +11687,18 @@ var En = {
 			builtinCamera: "ჩამონტაჟებული კამერა",
 			cameraChange: "კამერის შეცვლა",
 			cameraSource: "ვიდეო წყარო",
+			noCamera: "კამერის გამოსახულების დამალვა",
+			preloadStream: "ვიდეონაკადის წინასწარ ჩატვირთვა",
+			preloadHelp: "მაშინვე ვრცელდება ყველაზე. ნაკადი აქტიური რჩება და დამატებით რესურსებს იყენებს მაშინაც კი, როცა არავინ უყურებს.",
+			up: "ზემოთ",
+			left: "მარცხნივ",
+			right: "მარჯვნივ",
+			down: "ქვემოთ",
+			studioAdd: "კამერის დამატება",
+			studioEdit: "კამერის შეცვლა",
+			studioRemove: "მიმოხილვიდან წაშლა",
+			studioAllAdded: "ყველა გარე კამერა დამატებულია.",
+			studioAccount: "ცვლილებები ეხება მხოლოდ ამ მიმოხილვას თქვენს HA ანგარიშში.",
 			cameraSave: "კამერის შენახვა",
 			cameraPickerHelp: "ამ პრინტერისთვის აირჩიეთ Home Assistant-თან უკვე დაკავშირებული კამერა. მიმოხილვა და დეტალი იყენებს იმავე წყაროს.",
 			cameraAccountHelp: "შენახულია თითო პრინტერზე თქვენს HA ანგარიშში; სხვა კლიენტები აღადგენენ მას ამ ხედის გახსნისას ან განახლებისას.",
@@ -11107,6 +11765,9 @@ var En = {
 			automatic: "ავტომატური",
 			experimental: "განვითარების გადახედვა",
 			completionNotifications: "ბეჭდვის დასრულების შეხსენებები",
+			faultNotifications: "პრინტერის ხარვეზის შეტყობინებები",
+			notifyFaultEnable: "შემატყობინე ერთხელ თითოეული ხარვეზის შესახებ",
+			faultMessage: "პრინტერმა {printer} ხარვეზი დააფიქსირა.",
 			notifyHelp: "აირჩიეთ ტელეფონი და შეინახეთ HA ავტომატიზაცია ამ პრინტერისთვის. შეხსენებები გაგრძელდება, როდესაც ეს საინფორმაციო დაფა დახურულია.",
 			notifyEnable: "შემახსენე, როდესაც ეს პრინტერი დასრულდება",
 			notifyRecipient: "ტელეფონის / დანიშნულების ადგილის მიღება",
@@ -11204,6 +11865,7 @@ var En = {
 			online: "온라인",
 			wifiSignal: "Wi-Fi 신호",
 			connectionMode: "연결 모드",
+			connectionSettings: "연결 설정",
 			connectionLocal: "로컬 LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD 카드",
@@ -11341,6 +12003,18 @@ var En = {
 			builtinCamera: "내장 카메라",
 			cameraChange: "카메라 변경",
 			cameraSource: "비디오 소스",
+			noCamera: "카메라 화면 숨기기",
+			preloadStream: "동영상 스트림 미리 불러오기",
+			preloadHelp: "모든 사용자에게 즉시 적용됩니다. 아무도 보지 않을 때도 스트림을 계속 유지하므로 리소스가 더 소모됩니다.",
+			up: "위로",
+			left: "왼쪽으로",
+			right: "오른쪽으로",
+			down: "아래로",
+			studioAdd: "카메라 추가",
+			studioEdit: "카메라 편집",
+			studioRemove: "개요에서 제거",
+			studioAllAdded: "모든 외부 카메라를 추가했습니다.",
+			studioAccount: "변경 사항은 내 HA 계정의 이 개요에만 적용됩니다.",
 			cameraSave: "카메라 저장",
 			cameraPickerHelp: "이 프린터의 Home Assistant에 이미 연결된 카메라를 선택하십시오. 개요와 세부정보는 동일한 소스를 사용합니다.",
 			cameraAccountHelp: "HA 계정에 프린터별로 저장됩니다. 다른 클라이언트는 이 보기를 열거나 새로 고칠 때 이를 복원합니다.",
@@ -11407,6 +12081,9 @@ var En = {
 			automatic: "자동",
 			experimental: "개발 미리보기",
 			completionNotifications: "인쇄 완료 알림",
+			faultNotifications: "프린터 오류 알림",
+			notifyFaultEnable: "오류가 발생할 때마다 한 번만 알림",
+			faultMessage: "{printer}에서 오류가 발생했습니다.",
 			notifyHelp: "전화기를 선택하고 이 프린터에 대한 HA 자동화를 저장하세요. 이 대시보드가 ​​닫혀도 알림이 계속 표시됩니다.",
 			notifyEnable: "이 프린터가 완료되면 알림",
 			notifyRecipient: "전화 수신/대상",
@@ -11504,6 +12181,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi Signal",
 			connectionMode: "Verbindung Modus",
+			connectionSettings: "Verbindungsastellungen",
 			connectionLocal: "Lokal LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD Kaart",
@@ -11641,6 +12319,18 @@ var En = {
 			builtinCamera: "Built-in Kamera",
 			cameraChange: "Kamera änneren",
 			cameraSource: "Video Quell",
+			noCamera: "Kamerabild verstoppen",
+			preloadStream: "Videostream virlueden",
+			preloadHelp: "Gëllt direkt fir jiddereen. De Stream bleift aktiv a verbraucht méi Ressourcen, och wa kee kuckt.",
+			up: "No uewen",
+			left: "No lénks",
+			right: "No riets",
+			down: "No ënnen",
+			studioAdd: "Kamera dobäisetzen",
+			studioEdit: "Kamera änneren",
+			studioRemove: "Aus dem Iwwerbléck ewechhuelen",
+			studioAllAdded: "All extern Kamerae goufen dobäigesat.",
+			studioAccount: "D’Ännerunge gëllen nëmme fir dësen Iwwerbléck an Ärem HA-Kont.",
 			cameraSave: "Kamera späicheren",
 			cameraPickerHelp: "Wielt eng Kamera schonn ugeschloss Home Assistant fir dësen Drécker. Den Iwwerbléck an den Detail benotzen déiselwecht Quell.",
 			cameraAccountHelp: "Gespäichert pro Drécker an Ärem HA Kont; aner Cliente restauréieren et wann Dir dës Vue opmaacht oder erfrëscht.",
@@ -11707,6 +12397,9 @@ var En = {
 			automatic: "Automatesch",
 			experimental: "Entwécklung Virschau",
 			completionNotifications: "Drécken Ofschloss Erënnerungen",
+			faultNotifications: "Warnunge bei Dréckerfeeler",
+			notifyFaultEnable: "Mech eemol pro Feeler informéieren",
+			faultMessage: "{printer} huet e Feeler gemellt.",
 			notifyHelp: "Wielt en Telefon a späichert eng HA Automatisatioun fir dësen Drécker. D'Erënnerung geet weider wann dëst Dashboard zou ass.",
 			notifyEnable: "Erënnert mech wann dësen Drécker fäerdeg ass",
 			notifyRecipient: "Empfang Telefon / Destinatioun",
@@ -11804,6 +12497,7 @@ var En = {
 			online: "Prisijungę",
 			wifiSignal: "Wi-Fi signalas",
 			connectionMode: "Ryšio režimas",
+			connectionSettings: "Ryšio nuostatos",
 			connectionLocal: "Vietinis LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kortelė",
@@ -11941,6 +12635,18 @@ var En = {
 			builtinCamera: "Integruota kamera",
 			cameraChange: "Keisti kamerą",
 			cameraSource: "Vaizdo įrašo šaltinis",
+			noCamera: "Slėpti kameros vaizdą",
+			preloadStream: "Iš anksto įkelti vaizdo srautą",
+			preloadHelp: "Iškart taikoma visiems. Srautas lieka aktyvus ir naudoja daugiau išteklių net tada, kai niekas nežiūri.",
+			up: "Aukštyn",
+			left: "Kairėn",
+			right: "Dešinėn",
+			down: "Žemyn",
+			studioAdd: "Pridėti kamerą",
+			studioEdit: "Redaguoti kamerą",
+			studioRemove: "Pašalinti iš apžvalgos",
+			studioAllAdded: "Visos išorinės kameros jau pridėtos.",
+			studioAccount: "Pakeitimai taikomi tik šiai jūsų HA paskyros apžvalgai.",
 			cameraSave: "Išsaugoti fotoaparatą",
 			cameraPickerHelp: "Šiam spausdintuvui pasirinkite fotoaparatą, kuris jau prijungtas prie Home Assistant. Apžvalga ir detalės naudoja tą patį šaltinį.",
 			cameraAccountHelp: "Išsaugoma kiekvienam spausdintuvui jūsų HA paskyroje; kiti klientai jį atkuria atidarydami arba atnaujindami šį rodinį.",
@@ -12007,6 +12713,9 @@ var En = {
 			automatic: "Automatinis",
 			experimental: "Kūrimo peržiūra",
 			completionNotifications: "Spausdinti užbaigimo priminimus",
+			faultNotifications: "Pranešimai apie spausdintuvo gedimus",
+			notifyFaultEnable: "Pranešti vieną kartą apie kiekvieną gedimą",
+			faultMessage: "Spausdintuvas {printer} pranešė apie gedimą.",
 			notifyHelp: "Pasirinkite telefoną ir išsaugokite šio spausdintuvo HA automatiką. Priminimai tęsiami, kai ši prietaisų skydelis uždaromas.",
 			notifyEnable: "Priminti man, kai šis spausdintuvas baigs",
 			notifyRecipient: "Priimamas telefonas / paskirties vieta",
@@ -12104,6 +12813,7 @@ var En = {
 			online: "Tiešsaistē",
 			wifiSignal: "Wi-Fi signāls",
 			connectionMode: "Savienojuma režīms",
+			connectionSettings: "Savienojuma iestatījumi",
 			connectionLocal: "Vietējais LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD karte",
@@ -12241,6 +12951,18 @@ var En = {
 			builtinCamera: "Iebūvēta kamera",
 			cameraChange: "Mainīt kameru",
 			cameraSource: "Video avots",
+			noCamera: "Paslēpt kameras attēlu",
+			preloadStream: "Iepriekš ielādēt video straumi",
+			preloadHelp: "Uzreiz attiecas uz visiem. Straume paliek aktīva un izmanto papildu resursus pat tad, kad neviens neskatās.",
+			up: "Uz augšu",
+			left: "Pa kreisi",
+			right: "Pa labi",
+			down: "Uz leju",
+			studioAdd: "Pievienot kameru",
+			studioEdit: "Rediģēt kameru",
+			studioRemove: "Noņemt no pārskata",
+			studioAllAdded: "Visas ārējās kameras ir pievienotas.",
+			studioAccount: "Izmaiņas attiecas tikai uz šo pārskatu jūsu HA kontā.",
 			cameraSave: "Saglabājiet kameru",
 			cameraPickerHelp: "Šim printerim izvēlieties kameru, kas jau ir savienota ar Home Assistant. Pārskatā un detaļās tiek izmantots viens un tas pats avots.",
 			cameraAccountHelp: "Saglabāts katram printerim jūsu HA kontā; citi klienti to atjauno, atverot vai atsvaidzinot šo skatu.",
@@ -12307,6 +13029,9 @@ var En = {
 			automatic: "Automātiski",
 			experimental: "Izstrādes priekšskatījums",
 			completionNotifications: "Izdrukājiet atgādinājumus par pabeigšanu",
+			faultNotifications: "Paziņojumi par printera kļūmēm",
+			notifyFaultEnable: "Paziņot vienreiz par katru kļūmi",
+			faultMessage: "Printeris {printer} ziņo par kļūmi.",
 			notifyHelp: "Izvēlieties tālruni un saglabājiet šim printerim HA automatizāciju. Atgādinājumi turpinās, kad šis informācijas panelis tiek aizvērts.",
 			notifyEnable: "Atgādināt man, kad šis printeris ir pabeigts",
 			notifyRecipient: "Tālruņa saņemšana / galamērķis",
@@ -12404,6 +13129,7 @@ var En = {
 			online: "Онлајн",
 			wifiSignal: "Wi-Fi сигнал",
 			connectionMode: "Режим на поврзување",
+			connectionSettings: "Поставки за поврзување",
 			connectionLocal: "Локален LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD картичка",
@@ -12541,6 +13267,18 @@ var En = {
 			builtinCamera: "Вградена камера",
 			cameraChange: "Променете ја камерата",
 			cameraSource: "Извор на видео",
+			noCamera: "Сокриј ја сликата од камерата",
+			preloadStream: "Вчитај го видеопреносот однапред",
+			preloadHelp: "Важи веднаш за сите. Преносот останува активен и троши дополнителни ресурси дури и кога никој не гледа.",
+			up: "Горе",
+			left: "Лево",
+			right: "Десно",
+			down: "Долу",
+			studioAdd: "Додај камера",
+			studioEdit: "Уреди камера",
+			studioRemove: "Отстрани од прегледот",
+			studioAllAdded: "Додадени се сите надворешни камери.",
+			studioAccount: "Промените важат само за овој преглед во вашата сметка на HA.",
 			cameraSave: "Зачувај камера",
 			cameraPickerHelp: "Изберете камера веќе поврзана со Home Assistant за овој печатач. Прегледот и деталите го користат истиот извор.",
 			cameraAccountHelp: "Зачувано по печатач во вашата сметка HA; другите клиенти го обновуваат при отворање или освежување на овој приказ.",
@@ -12607,6 +13345,9 @@ var En = {
 			automatic: "Автоматски",
 			experimental: "Преглед на развој",
 			completionNotifications: "Потсетници за завршување на печатење",
+			faultNotifications: "Известувања за дефект на печатачот",
+			notifyFaultEnable: "Извести ме еднаш за секој дефект",
+			faultMessage: "Печатачот {printer} пријави дефект.",
 			notifyHelp: "Изберете телефон и зачувајте автоматизација HA за овој печатач. Потсетниците продолжуваат кога оваа контролна табла е затворена.",
 			notifyEnable: "Потсети ме кога ќе заврши овој печатач",
 			notifyRecipient: "Примање телефон / дестинација",
@@ -12704,6 +13445,7 @@ var En = {
 			online: "ഓൺലൈൻ",
 			wifiSignal: "Wi-Fi സിഗ്നൽ",
 			connectionMode: "കണക്ഷൻ മോഡ്",
+			connectionSettings: "കണക്ഷൻ ക്രമീകരണങ്ങൾ",
 			connectionLocal: "പ്രാദേശിക LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD കാർഡ്",
@@ -12841,6 +13583,18 @@ var En = {
 			builtinCamera: "അന്തർനിർമ്മിത ക്യാമറ",
 			cameraChange: "ക്യാമറ മാറ്റുക",
 			cameraSource: "വീഡിയോ ഉറവിടം",
+			noCamera: "ക്യാമറ ദൃശ്യം മറയ്ക്കുക",
+			preloadStream: "വീഡിയോ സ്ട്രീം മുൻകൂട്ടി ലോഡ് ചെയ്യുക",
+			preloadHelp: "എല്ലാവർക്കും ഉടൻ ബാധകമാകും. ആരും കാണാത്തപ്പോഴും സ്ട്രീം സജീവമായി തുടരുകയും കൂടുതൽ വിഭവങ്ങൾ ഉപയോഗിക്കുകയും ചെയ്യും.",
+			up: "മുകളിലേക്ക്",
+			left: "ഇടത്തേക്ക്",
+			right: "വലത്തേക്ക്",
+			down: "താഴേക്ക്",
+			studioAdd: "ക്യാമറ ചേർക്കുക",
+			studioEdit: "ക്യാമറ തിരുത്തുക",
+			studioRemove: "അവലോകനത്തിൽ നിന്ന് നീക്കുക",
+			studioAllAdded: "എല്ലാ ബാഹ്യ ക്യാമറകളും ചേർത്തു.",
+			studioAccount: "മാറ്റങ്ങൾ നിങ്ങളുടെ HA അക്കൗണ്ടിലെ ഈ അവലോകനത്തിന് മാത്രം ബാധകമാണ്.",
 			cameraSave: "ക്യാമറ സംരക്ഷിക്കുക",
 			cameraPickerHelp: "ഈ പ്രിൻ്ററിനായി Home Assistant-ലേക്ക് ഇതിനകം കണക്റ്റുചെയ്തിരിക്കുന്ന ഒരു ക്യാമറ തിരഞ്ഞെടുക്കുക. അവലോകനവും വിശദാംശങ്ങളും ഒരേ ഉറവിടം ഉപയോഗിക്കുന്നു.",
 			cameraAccountHelp: "നിങ്ങളുടെ HA അക്കൗണ്ടിൽ ഓരോ പ്രിൻ്ററും സംരക്ഷിച്ചു; ഈ കാഴ്‌ച തുറക്കുമ്പോഴോ പുതുക്കുമ്പോഴോ മറ്റ് ക്ലയൻ്റുകൾ അത് പുനഃസ്ഥാപിക്കുന്നു.",
@@ -12907,6 +13661,9 @@ var En = {
 			automatic: "ഓട്ടോമാറ്റിക്",
 			experimental: "വികസന പ്രിവ്യൂ",
 			completionNotifications: "പൂർത്തിയാക്കൽ ഓർമ്മപ്പെടുത്തലുകൾ അച്ചടിക്കുക",
+			faultNotifications: "പ്രിന്റർ തകരാർ അറിയിപ്പുകൾ",
+			notifyFaultEnable: "ഓരോ തകരാറിനും ഒരു തവണ അറിയിക്കുക",
+			faultMessage: "{printer} തകരാർ റിപ്പോർട്ട് ചെയ്തു.",
 			notifyHelp: "ഒരു ഫോൺ തിരഞ്ഞെടുത്ത് ഈ പ്രിൻ്ററിനായി HA ഓട്ടോമേഷൻ സംരക്ഷിക്കുക. ഈ ഡാഷ്‌ബോർഡ് അടച്ചിരിക്കുമ്പോൾ ഓർമ്മപ്പെടുത്തലുകൾ തുടരും.",
 			notifyEnable: "ഈ പ്രിൻ്റർ പൂർത്തിയാകുമ്പോൾ എന്നെ ഓർമ്മിപ്പിക്കുക",
 			notifyRecipient: "ഫോൺ / ലക്ഷ്യസ്ഥാനം സ്വീകരിക്കുന്നു",
@@ -13004,6 +13761,7 @@ var En = {
 			online: "dalam talian",
 			wifiSignal: "Isyarat Wi-Fi",
 			connectionMode: "Mod sambungan",
+			connectionSettings: "Tetapan sambungan",
 			connectionLocal: "LAN tempatan",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Kad SD",
@@ -13141,6 +13899,18 @@ var En = {
 			builtinCamera: "Kamera terbina dalam",
 			cameraChange: "Tukar kamera",
 			cameraSource: "Sumber video",
+			noCamera: "Sembunyikan paparan kamera",
+			preloadStream: "Pramuat strim video",
+			preloadHelp: "Berkuat kuasa serta-merta untuk semua. Strim kekal aktif dan menggunakan sumber tambahan walaupun tiada sesiapa menonton.",
+			up: "Atas",
+			left: "Kiri",
+			right: "Kanan",
+			down: "Bawah",
+			studioAdd: "Tambah kamera",
+			studioEdit: "Edit kamera",
+			studioRemove: "Alih keluar daripada gambaran keseluruhan",
+			studioAllAdded: "Semua kamera luaran telah ditambahkan.",
+			studioAccount: "Perubahan hanya digunakan pada gambaran keseluruhan ini dalam akaun HA anda.",
 			cameraSave: "Simpan kamera",
 			cameraPickerHelp: "Pilih kamera yang telah disambungkan kepada Home Assistant untuk pencetak ini. Gambaran keseluruhan dan butiran menggunakan sumber yang sama.",
 			cameraAccountHelp: "Disimpan setiap pencetak dalam akaun HA anda; pelanggan lain memulihkannya apabila membuka atau menyegarkan paparan ini.",
@@ -13207,6 +13977,9 @@ var En = {
 			automatic: "Automatik",
 			experimental: "Pratonton pembangunan",
 			completionNotifications: "Peringatan siap cetak",
+			faultNotifications: "Amaran kerosakan pencetak",
+			notifyFaultEnable: "Beritahu saya sekali bagi setiap kerosakan",
+			faultMessage: "{printer} melaporkan kerosakan.",
 			notifyHelp: "Pilih telefon dan simpan automasi HA untuk pencetak ini. Peringatan diteruskan apabila papan pemuka ini ditutup.",
 			notifyEnable: "Ingatkan saya apabila pencetak ini selesai",
 			notifyRecipient: "Menerima telefon / destinasi",
@@ -13304,6 +14077,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi signal",
 			connectionMode: "Tilkoblingsmodus",
+			connectionSettings: "Tilkoblingsinnstillinger",
 			connectionLocal: "Lokal LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD-kort",
@@ -13441,6 +14215,18 @@ var En = {
 			builtinCamera: "Innebygd kamera",
 			cameraChange: "Bytt kamera",
 			cameraSource: "Videokilde",
+			noCamera: "Skjul kamerabilde",
+			preloadStream: "Forhåndslast videostrøm",
+			preloadHelp: "Gjelder umiddelbart for alle. Strømmen holdes aktiv og bruker ekstra ressurser selv når ingen ser på.",
+			up: "Opp",
+			left: "Venstre",
+			right: "Høyre",
+			down: "Ned",
+			studioAdd: "Legg til kamera",
+			studioEdit: "Rediger kamera",
+			studioRemove: "Fjern fra oversikten",
+			studioAllAdded: "Alle eksterne kameraer er lagt til.",
+			studioAccount: "Gjelder bare denne oversikten i HA-kontoen din.",
 			cameraSave: "Lagre kamera",
 			cameraPickerHelp: "Velg et kamera som allerede er koblet til Home Assistant for denne skriveren. Oversikten og detaljene bruker samme kilde.",
 			cameraAccountHelp: "Lagret per skriver i din HA-konto; andre klienter gjenoppretter den når du åpner eller oppdaterer denne visningen.",
@@ -13507,6 +14293,9 @@ var En = {
 			automatic: "Automatisk",
 			experimental: "Forhåndsvisning av utvikling",
 			completionNotifications: "Skriv ut fullføringspåminnelser",
+			faultNotifications: "Varsler om skriverfeil",
+			notifyFaultEnable: "Varsle meg én gang per feil",
+			faultMessage: "{printer} har meldt en feil.",
 			notifyHelp: "Velg en telefon og lagre en HA-automatisering for denne skriveren. Påminnelser fortsetter når dette dashbordet er stengt.",
 			notifyEnable: "Minn meg på når denne skriveren er ferdig",
 			notifyRecipient: "Mottakende telefon/destinasjon",
@@ -13604,6 +14393,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi-signaal",
 			connectionMode: "Verbindingsmodus",
+			connectionSettings: "Verbindingsinstellingen",
 			connectionLocal: "Lokale LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD-kaart",
@@ -13741,6 +14531,18 @@ var En = {
 			builtinCamera: "Ingebouwde camera",
 			cameraChange: "Camera wijzigen",
 			cameraSource: "Videobron",
+			noCamera: "Camerabeeld verbergen",
+			preloadStream: "Videostream vooraf laden",
+			preloadHelp: "Geldt direct voor iedereen. De stream blijft actief en verbruikt extra middelen, ook als niemand kijkt.",
+			up: "Omhoog",
+			left: "Naar links",
+			right: "Naar rechts",
+			down: "Omlaag",
+			studioAdd: "Camera toevoegen",
+			studioEdit: "Camera bewerken",
+			studioRemove: "Uit overzicht verwijderen",
+			studioAllAdded: "Alle externe camera’s zijn toegevoegd.",
+			studioAccount: "Wijzigingen gelden alleen voor dit overzicht in je HA-account.",
 			cameraSave: "Camera opslaan",
 			cameraPickerHelp: "Kies voor deze printer een camera die al is aangesloten op de Home Assistant. Het overzicht en de detaillering gebruiken dezelfde bron.",
 			cameraAccountHelp: "Opgeslagen per printer in uw HA-account; andere clients herstellen het wanneer deze weergave wordt geopend of vernieuwd.",
@@ -13807,6 +14609,9 @@ var En = {
 			automatic: "Automatisch",
 			experimental: "Ontwikkelingsvoorbeeld",
 			completionNotifications: "Voltooiingsherinneringen afdrukken",
+			faultNotifications: "Meldingen over printerstoringen",
+			notifyFaultEnable: "Meld elke storing één keer",
+			faultMessage: "{printer} heeft een storing gemeld.",
 			notifyHelp: "Kies een telefoon en bewaar een HA-automatisering voor deze printer. Herinneringen gaan door als dit dashboard wordt gesloten.",
 			notifyEnable: "Herinner me wanneer deze printer klaar is",
 			notifyRecipient: "Ontvangende telefoon/bestemming",
@@ -13904,6 +14709,7 @@ var En = {
 			online: "W Internecie",
 			wifiSignal: "Sygnał Wi-Fi",
 			connectionMode: "Tryb połączenia",
+			connectionSettings: "Ustawienia połączenia",
 			connectionLocal: "Lokalny LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Karta SD",
@@ -14041,6 +14847,18 @@ var En = {
 			builtinCamera: "Wbudowana kamera",
 			cameraChange: "Zmień aparat",
 			cameraSource: "Źródło wideo",
+			noCamera: "Ukryj obraz z kamery",
+			preloadStream: "Wczytuj strumień wideo z wyprzedzeniem",
+			preloadHelp: "Działa od razu dla wszystkich. Strumień pozostaje aktywny i zużywa dodatkowe zasoby, nawet gdy nikt nie ogląda.",
+			up: "W górę",
+			left: "W lewo",
+			right: "W prawo",
+			down: "W dół",
+			studioAdd: "Dodaj kamerę",
+			studioEdit: "Edytuj kamerę",
+			studioRemove: "Usuń z przeglądu",
+			studioAllAdded: "Wszystkie kamery zewnętrzne zostały dodane.",
+			studioAccount: "Zmiany dotyczą tylko tego przeglądu na Twoim koncie HA.",
 			cameraSave: "Zapisz kamerę",
 			cameraPickerHelp: "Wybierz kamerę już podłączoną do Home Assistant dla tej drukarki. Przegląd i szczegóły pochodzą z tego samego źródła.",
 			cameraAccountHelp: "Zapisane dla każdej drukarki na Twoim koncie HA; inni klienci przywracają go podczas otwierania lub odświeżania tego widoku.",
@@ -14107,6 +14925,9 @@ var En = {
 			automatic: "Automatyczny",
 			experimental: "Podgląd rozwoju",
 			completionNotifications: "Drukuj przypomnienia o zakończeniu",
+			faultNotifications: "Powiadomienia o awarii drukarki",
+			notifyFaultEnable: "Powiadom mnie raz o każdej awarii",
+			faultMessage: "Drukarka {printer} zgłosiła awarię.",
 			notifyHelp: "Wybierz telefon i zapisz automatyzację HA dla tej drukarki. Przypomnienia będą nadal działać, gdy ten pulpit nawigacyjny zostanie zamknięty.",
 			notifyEnable: "Przypomnij mi, kiedy skończy się praca tej drukarki",
 			notifyRecipient: "Odbieram telefon/miejsce docelowe",
@@ -14204,6 +15025,7 @@ var En = {
 			online: "On-line",
 			wifiSignal: "Sinal Wi-Fi",
 			connectionMode: "Modo de conexão",
+			connectionSettings: "Configurações de conexão",
 			connectionLocal: "Local LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Cartão SD",
@@ -14341,6 +15163,18 @@ var En = {
 			builtinCamera: "Câmera embutida",
 			cameraChange: "Mudar câmera",
 			cameraSource: "Fonte de vídeo",
+			noCamera: "Ocultar imagem da câmera",
+			preloadStream: "Pré-carregar vídeo",
+			preloadHelp: "Aplica-se imediatamente a todos. Mantém a transmissão ativa e consome recursos extras mesmo quando ninguém está assistindo.",
+			up: "Para cima",
+			left: "Para a esquerda",
+			right: "Para a direita",
+			down: "Para baixo",
+			studioAdd: "Adicionar câmera",
+			studioEdit: "Editar câmera",
+			studioRemove: "Remover da visão geral",
+			studioAllAdded: "Todas as câmeras externas já foram adicionadas.",
+			studioAccount: "As alterações afetam apenas esta visão geral na sua conta HA.",
 			cameraSave: "Salvar câmera",
 			cameraPickerHelp: "Escolha uma câmera já conectada ao Home Assistant para esta impressora. A visão geral e os detalhes usam a mesma fonte.",
 			cameraAccountHelp: "Salvo por impressora em sua conta HA; outros clientes a restauram ao abrir ou atualizar esta visualização.",
@@ -14407,6 +15241,9 @@ var En = {
 			automatic: "Automático",
 			experimental: "Visualização do desenvolvimento",
 			completionNotifications: "Imprimir lembretes de conclusão",
+			faultNotifications: "Alertas de falha da impressora",
+			notifyFaultEnable: "Notificar uma vez por falha",
+			faultMessage: "{printer} comunicou uma falha.",
 			notifyHelp: "Escolha um telefone e salve uma automação HA para esta impressora. Os lembretes continuam quando este painel é fechado.",
 			notifyEnable: "Lembre-me quando esta impressora terminar",
 			notifyRecipient: "Recebendo telefone/destino",
@@ -14504,6 +15341,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Semnal Wi-Fi",
 			connectionMode: "Modul de conectare",
+			connectionSettings: "Setări de conexiune",
 			connectionLocal: "Local LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Card SD",
@@ -14641,6 +15479,18 @@ var En = {
 			builtinCamera: "Cameră încorporată",
 			cameraChange: "Schimbați camera",
 			cameraSource: "Sursa video",
+			noCamera: "Ascunde imaginea camerei",
+			preloadStream: "Preîncarcă fluxul video",
+			preloadHelp: "Se aplică imediat tuturor. Fluxul rămâne activ și consumă resurse suplimentare chiar și când nu se uită nimeni.",
+			up: "Sus",
+			left: "Stânga",
+			right: "Dreapta",
+			down: "Jos",
+			studioAdd: "Adaugă cameră",
+			studioEdit: "Editează camera",
+			studioRemove: "Elimină din prezentarea generală",
+			studioAllAdded: "Toate camerele externe au fost adăugate.",
+			studioAccount: "Modificările se aplică doar acestei prezentări generale din contul tău HA.",
 			cameraSave: "Salvați camera",
 			cameraPickerHelp: "Alegeți o cameră deja conectată la Home Assistant pentru această imprimantă. Prezentarea generală și detaliile folosesc aceeași sursă.",
 			cameraAccountHelp: "Salvat pentru fiecare imprimantă în contul dvs. HA; alți clienți îl restaurează atunci când deschid sau reîmprospătează această vizualizare.",
@@ -14707,6 +15557,9 @@ var En = {
 			automatic: "automată",
 			experimental: "Previzualizare dezvoltare",
 			completionNotifications: "Tipăriți mementouri de finalizare",
+			faultNotifications: "Alerte de defectare a imprimantei",
+			notifyFaultEnable: "Anunță-mă o singură dată pentru fiecare defecțiune",
+			faultMessage: "{printer} a raportat o defecțiune.",
 			notifyHelp: "Alegeți un telefon și salvați o automatizare HA pentru această imprimantă. Mementourile continuă când acest tablou de bord este închis.",
 			notifyEnable: "Amintește-mi când se termină această imprimantă",
 			notifyRecipient: "Primire telefon/destinație",
@@ -14804,6 +15657,7 @@ var En = {
 			online: "Онлайн",
 			wifiSignal: "Сигнал Wi-Fi",
 			connectionMode: "Режим подключения",
+			connectionSettings: "Настройки подключения",
 			connectionLocal: "Местный LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Карта SD",
@@ -14941,6 +15795,18 @@ var En = {
 			builtinCamera: "Встроенная камера",
 			cameraChange: "Сменить камеру",
 			cameraSource: "Источник видео",
+			noCamera: "Скрыть изображение с камеры",
+			preloadStream: "Предзагрузка видеопотока",
+			preloadHelp: "Сразу применяется ко всем пользователям. Поток остаётся активным и расходует дополнительные ресурсы, даже когда никто не смотрит.",
+			up: "Вверх",
+			left: "Влево",
+			right: "Вправо",
+			down: "Вниз",
+			studioAdd: "Добавить камеру",
+			studioEdit: "Изменить камеру",
+			studioRemove: "Убрать из обзора",
+			studioAllAdded: "Все внешние камеры уже добавлены.",
+			studioAccount: "Изменения касаются только этого обзора в вашей учётной записи HA.",
 			cameraSave: "Сохранить камеру",
 			cameraPickerHelp: "Выберите камеру, уже подключенную к Home Assistant для этого принтера. Обзор и подробности взяты из одного и того же источника.",
 			cameraAccountHelp: "Сохраняется для каждого принтера в вашей учетной записи HA; другие клиенты восстанавливают его при открытии или обновлении этого представления.",
@@ -15007,6 +15873,9 @@ var En = {
 			automatic: "Автоматический",
 			experimental: "Предварительный просмотр разработки",
 			completionNotifications: "Распечатать напоминания о завершении",
+			faultNotifications: "Уведомления о неисправности принтера",
+			notifyFaultEnable: "Уведомлять один раз о каждой неисправности",
+			faultMessage: "Принтер {printer} сообщил о неисправности.",
 			notifyHelp: "Выберите телефон и сохраните автоматику HA для этого принтера. Напоминания продолжаются, когда эта панель закрыта.",
 			notifyEnable: "Напомнить мне, когда принтер закончит работу",
 			notifyRecipient: "Получающий телефон/пункт назначения",
@@ -15104,6 +15973,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "signál Wi-Fi",
 			connectionMode: "Režim pripojenia",
+			connectionSettings: "Nastavenia pripojenia",
 			connectionLocal: "Miestny LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Karta SD",
@@ -15241,6 +16111,18 @@ var En = {
 			builtinCamera: "Vstavaná kamera",
 			cameraChange: "Zmeňte fotoaparát",
 			cameraSource: "Zdroj videa",
+			noCamera: "Skryť obraz kamery",
+			preloadStream: "Vopred načítať videostream",
+			preloadHelp: "Okamžite platí pre všetkých. Prenos zostáva aktívny a využíva ďalšie zdroje, aj keď ho nikto nesleduje.",
+			up: "Hore",
+			left: "Doľava",
+			right: "Doprava",
+			down: "Dole",
+			studioAdd: "Pridať kameru",
+			studioEdit: "Upraviť kameru",
+			studioRemove: "Odstrániť z prehľadu",
+			studioAllAdded: "Všetky externé kamery sú už pridané.",
+			studioAccount: "Zmeny platia iba pre tento prehľad vo vašom účte HA.",
 			cameraSave: "Uložiť fotoaparát",
 			cameraPickerHelp: "Pre túto tlačiareň vyberte fotoaparát, ktorý je už pripojený k Home Assistant. Prehľad a podrobnosti používajú rovnaký zdroj.",
 			cameraAccountHelp: "Uložené na tlačiarni vo vašom účte HA; ostatní klienti ho obnovia pri otvorení alebo obnovení tohto zobrazenia.",
@@ -15307,6 +16189,9 @@ var En = {
 			automatic: "Automaticky",
 			experimental: "Ukážka vývoja",
 			completionNotifications: "Vytlačte pripomenutia dokončenia",
+			faultNotifications: "Upozornenia na poruchu tlačiarne",
+			notifyFaultEnable: "Upozorniť raz na každú poruchu",
+			faultMessage: "Tlačiareň {printer} hlási poruchu.",
 			notifyHelp: "Vyberte si telefón a uložte si automat HA pre túto tlačiareň. Pripomenutia budú pokračovať aj po zatvorení tohto informačného panela.",
 			notifyEnable: "Pripomenúť mi, keď táto tlačiareň skončí",
 			notifyRecipient: "Prijímanie telefónu / cieľa",
@@ -15404,6 +16289,7 @@ var En = {
 			online: "Na spletu",
 			wifiSignal: "Wi-Fi signal",
 			connectionMode: "Način povezave",
+			connectionSettings: "Nastavitve povezave",
 			connectionLocal: "Lokalni LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "kartica SD",
@@ -15541,6 +16427,18 @@ var En = {
 			builtinCamera: "Vgrajena kamera",
 			cameraChange: "Spremeni kamero",
 			cameraSource: "Video vir",
+			noCamera: "Skrij sliko kamere",
+			preloadStream: "Vnaprej naloži video tok",
+			preloadHelp: "Takoj velja za vse. Tok ostane aktiven in porablja dodatne vire, tudi ko nihče ne gleda.",
+			up: "Gor",
+			left: "Levo",
+			right: "Desno",
+			down: "Dol",
+			studioAdd: "Dodaj kamero",
+			studioEdit: "Uredi kamero",
+			studioRemove: "Odstrani iz pregleda",
+			studioAllAdded: "Vse zunanje kamere so dodane.",
+			studioAccount: "Spremembe veljajo samo za ta pregled v vašem računu HA.",
 			cameraSave: "Shrani kamero",
 			cameraPickerHelp: "Za ta tiskalnik izberite kamero, ki je že povezana z Home Assistant. Pregled in podrobnosti uporabljajo isti vir.",
 			cameraAccountHelp: "Shranjeno na tiskalnik v vašem računu HA; drugi odjemalci ga obnovijo, ko odprejo ali osvežijo ta pogled.",
@@ -15607,6 +16505,9 @@ var En = {
 			automatic: "Samodejno",
 			experimental: "Predogled razvoja",
 			completionNotifications: "Opomniki za dokončanje tiskanja",
+			faultNotifications: "Obvestila o napakah tiskalnika",
+			notifyFaultEnable: "Obvesti me enkrat za vsako napako",
+			faultMessage: "Tiskalnik {printer} je sporočil napako.",
 			notifyHelp: "Izberite telefon in shranite avtomatizacijo HA za ta tiskalnik. Opomniki se nadaljujejo, ko je ta nadzorna plošča zaprta.",
 			notifyEnable: "Opomni me, ko bo ta tiskalnik končan",
 			notifyRecipient: "Prejemni telefon / cilj",
@@ -15704,6 +16605,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Sinjali Wi-Fi",
 			connectionMode: "Mënyra e lidhjes",
+			connectionSettings: "Cilësimet e lidhjes",
 			connectionLocal: "LAN lokale",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Karta SD",
@@ -15841,6 +16743,18 @@ var En = {
 			builtinCamera: "Kamera e integruar",
 			cameraChange: "Ndrysho kamerën",
 			cameraSource: "Burimi i videos",
+			noCamera: "Fshih pamjen e kamerës",
+			preloadStream: "Ngarko paraprakisht transmetimin video",
+			preloadHelp: "Zbatohet menjëherë për të gjithë. Transmetimi mbetet aktiv dhe përdor burime shtesë edhe kur askush nuk po shikon.",
+			up: "Lart",
+			left: "Majtas",
+			right: "Djathtas",
+			down: "Poshtë",
+			studioAdd: "Shto kamerë",
+			studioEdit: "Redakto kamerën",
+			studioRemove: "Hiq nga përmbledhja",
+			studioAllAdded: "Të gjitha kamerat e jashtme janë shtuar.",
+			studioAccount: "Ndryshimet vlejnë vetëm për këtë përmbledhje në llogarinë tuaj HA.",
 			cameraSave: "Ruaj kamerën",
 			cameraPickerHelp: "Zgjidhni një kamerë të lidhur tashmë me Home Assistant për këtë printer. Përmbledhja dhe detajet përdorin të njëjtin burim.",
 			cameraAccountHelp: "Ruajtur për printer në llogarinë tuaj HA; klientët e tjerë e rivendosin atë kur hapin ose rifreskojnë këtë pamje.",
@@ -15907,6 +16821,9 @@ var En = {
 			automatic: "Automatik",
 			experimental: "Pamja paraprake e zhvillimit",
 			completionNotifications: "Përkujtuesit e përfundimit të printimit",
+			faultNotifications: "Njoftimet për defektet e printerit",
+			notifyFaultEnable: "Më njofto një herë për çdo defekt",
+			faultMessage: "Printeri {printer} raportoi një defekt.",
 			notifyHelp: "Zgjidhni një telefon dhe ruani një automatizim HA për këtë printer. Alarmet rikujtuese vazhdojnë kur ky panel kontrolli është i mbyllur.",
 			notifyEnable: "Më kujto kur të përfundojë ky printer",
 			notifyRecipient: "Po merr telefonin / destinacionin",
@@ -16004,6 +16921,7 @@ var En = {
 			online: "Онлине",
 			wifiSignal: "Wi-Fi сигнал",
 			connectionMode: "Режим везе",
+			connectionSettings: "Подешавања везе",
 			connectionLocal: "Локални LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD картица",
@@ -16141,6 +17059,18 @@ var En = {
 			builtinCamera: "Уграђена камера",
 			cameraChange: "Промени камеру",
 			cameraSource: "Видео извор",
+			noCamera: "Сакриј слику камере",
+			preloadStream: "Унапред учитај видео-пренос",
+			preloadHelp: "Одмах важи за све. Пренос остаје активан и троши додатне ресурсе чак и кад нико не гледа.",
+			up: "Горе",
+			left: "Лево",
+			right: "Десно",
+			down: "Доле",
+			studioAdd: "Додај камеру",
+			studioEdit: "Уреди камеру",
+			studioRemove: "Уклони из прегледа",
+			studioAllAdded: "Све спољне камере су додате.",
+			studioAccount: "Промене важе само за овај преглед на вашем HA налогу.",
 			cameraSave: "Сачувај камеру",
 			cameraPickerHelp: "Изаберите камеру која је већ повезана на Home Assistant за овај штампач. Преглед и детаљи користе исти извор.",
 			cameraAccountHelp: "Сачувано по штампачу на вашем HA налогу; други клијенти га враћају када отворе или освеже овај приказ.",
@@ -16207,6 +17137,9 @@ var En = {
 			automatic: "Аутоматски",
 			experimental: "Преглед развоја",
 			completionNotifications: "Штампајте подсетнике о завршетку",
+			faultNotifications: "Обавештења о квару штампача",
+			notifyFaultEnable: "Обавести ме једном за сваки квар",
+			faultMessage: "Штампач {printer} је пријавио квар.",
 			notifyHelp: "Изаберите телефон и сачувајте аутоматизацију HA за овај штампач. Подсетници се настављају када се ова контролна табла затвори.",
 			notifyEnable: "Подсети ме када овај штампач заврши",
 			notifyRecipient: "Пријемни телефон / одредиште",
@@ -16304,6 +17237,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi signal",
 			connectionMode: "Režim veze",
+			connectionSettings: "Podešavanja veze",
 			connectionLocal: "Lokalni LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kartica",
@@ -16441,6 +17375,18 @@ var En = {
 			builtinCamera: "Ugrađena kamera",
 			cameraChange: "Promeni kameru",
 			cameraSource: "Video izvor",
+			noCamera: "Sakrij sliku kamere",
+			preloadStream: "Unapred učitaj video-prenos",
+			preloadHelp: "Odmah važi za sve. Prenos ostaje aktivan i troši dodatne resurse čak i kad niko ne gleda.",
+			up: "Gore",
+			left: "Levo",
+			right: "Desno",
+			down: "Dole",
+			studioAdd: "Dodaj kameru",
+			studioEdit: "Uredi kameru",
+			studioRemove: "Ukloni iz pregleda",
+			studioAllAdded: "Sve spoljne kamere su dodate.",
+			studioAccount: "Promene važe samo za ovaj pregled na vašem HA nalogu.",
 			cameraSave: "Sačuvaj kameru",
 			cameraPickerHelp: "Izaberite kameru koja je već povezana na Home Assistant za ovaj štampač. Pregled i detalji koriste isti izvor.",
 			cameraAccountHelp: "Sačuvano po štampaču na vašem HA nalogu; drugi klijenti ga vraćaju kada otvore ili osveže ovaj prikaz.",
@@ -16507,6 +17453,9 @@ var En = {
 			automatic: "Automatski",
 			experimental: "Pregled razvoja",
 			completionNotifications: "Štampajte podsetnike o završetku",
+			faultNotifications: "Obaveštenja o kvaru štampača",
+			notifyFaultEnable: "Obavesti me jednom za svaki kvar",
+			faultMessage: "Štampač {printer} je prijavio kvar.",
 			notifyHelp: "Izaberite telefon i sačuvajte automatizaciju HA za ovaj štampač. Podsetnici se nastavljaju kada se ova kontrolna tabla zatvori.",
 			notifyEnable: "Podseti me kada ovaj štampač završi",
 			notifyRecipient: "Prijemni telefon / odredište",
@@ -16604,6 +17553,7 @@ var En = {
 			online: "Online",
 			wifiSignal: "Wi-Fi-signal",
 			connectionMode: "Anslutningsläge",
+			connectionSettings: "Anslutningsinställningar",
 			connectionLocal: "Lokal LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kort",
@@ -16741,6 +17691,18 @@ var En = {
 			builtinCamera: "Inbyggd kamera",
 			cameraChange: "Byt kamera",
 			cameraSource: "Videokälla",
+			noCamera: "Dölj kamerabild",
+			preloadStream: "Förladda videoström",
+			preloadHelp: "Gäller direkt för alla. Strömmen hålls aktiv och använder extra resurser även när ingen tittar.",
+			up: "Upp",
+			left: "Vänster",
+			right: "Höger",
+			down: "Ner",
+			studioAdd: "Lägg till kamera",
+			studioEdit: "Redigera kamera",
+			studioRemove: "Ta bort från översikten",
+			studioAllAdded: "Alla externa kameror har lagts till.",
+			studioAccount: "Ändringarna gäller bara den här översikten i ditt HA-konto.",
 			cameraSave: "Spara kameran",
 			cameraPickerHelp: "Välj en kamera som redan är ansluten till Home Assistant för den här skrivaren. Översikten och detaljen använder samma källa.",
 			cameraAccountHelp: "Sparad per skrivare i ditt HA-konto; andra klienter återställer det när du öppnar eller uppdaterar den här vyn.",
@@ -16807,6 +17769,9 @@ var En = {
 			automatic: "Automatisk",
 			experimental: "Utvecklingsförhandsvisning",
 			completionNotifications: "Skriv ut påminnelser om slutförande",
+			faultNotifications: "Varningar om skrivarfel",
+			notifyFaultEnable: "Meddela mig en gång per fel",
+			faultMessage: "{printer} har rapporterat ett fel.",
 			notifyHelp: "Välj en telefon och spara en HA-automatisering för den här skrivaren. Påminnelser fortsätter när den här instrumentpanelen är stängd.",
 			notifyEnable: "Påminn mig när den här skrivaren är klar",
 			notifyRecipient: "Mottagande telefon/destination",
@@ -16904,6 +17869,7 @@ var En = {
 			online: "ஆன்லைன்",
 			wifiSignal: "Wi-Fi சமிக்ஞை",
 			connectionMode: "இணைப்பு முறை",
+			connectionSettings: "இணைப்பு அமைப்புகள்",
 			connectionLocal: "உள்ளூர் LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD அட்டை",
@@ -17041,6 +18007,18 @@ var En = {
 			builtinCamera: "உள்ளமைக்கப்பட்ட கேமரா",
 			cameraChange: "கேமராவை மாற்றவும்",
 			cameraSource: "வீடியோ ஆதாரம்",
+			noCamera: "கேமரா காட்சியை மறை",
+			preloadStream: "வீடியோவை முன்கூட்டியே ஏற்று",
+			preloadHelp: "அனைவருக்கும் உடனடியாகப் பொருந்தும். யாரும் பார்க்காதபோதும் ஒளிபரப்பு தொடரும், கூடுதல் வளங்கள் பயன்படுத்தப்படும்.",
+			up: "மேலே",
+			left: "இடதுபுறம்",
+			right: "வலதுபுறம்",
+			down: "கீழே",
+			studioAdd: "கேமராவைச் சேர்",
+			studioEdit: "கேமராவைத் திருத்து",
+			studioRemove: "கண்ணோட்டத்திலிருந்து அகற்று",
+			studioAllAdded: "எல்லா வெளிப்புறக் கேமராக்களும் சேர்க்கப்பட்டுள்ளன.",
+			studioAccount: "மாற்றங்கள் உங்கள் HA கணக்கில் உள்ள இந்தக் கண்ணோட்டத்திற்கு மட்டுமே பொருந்தும்.",
 			cameraSave: "கேமராவைச் சேமிக்கவும்",
 			cameraPickerHelp: "இந்த பிரிண்டருக்கு ஏற்கனவே Home Assistant உடன் இணைக்கப்பட்டுள்ள கேமராவைத் தேர்வு செய்யவும். மேலோட்டமும் விவரமும் ஒரே மூலத்தைப் பயன்படுத்துகின்றன.",
 			cameraAccountHelp: "உங்கள் HA கணக்கில் ஒரு பிரிண்டருக்குச் சேமிக்கப்பட்டது; இந்தக் காட்சியைத் திறக்கும் போது அல்லது புதுப்பிக்கும் போது மற்ற வாடிக்கையாளர்கள் அதை மீட்டெடுக்கின்றனர்.",
@@ -17107,6 +18085,9 @@ var En = {
 			automatic: "தானியங்கி",
 			experimental: "வளர்ச்சி முன்னோட்டம்",
 			completionNotifications: "அச்சு நிறைவு நினைவூட்டல்கள்",
+			faultNotifications: "அச்சுப்பொறி கோளாறு அறிவிப்புகள்",
+			notifyFaultEnable: "ஒவ்வொரு கோளாறுக்கும் ஒருமுறை தெரிவிக்கவும்",
+			faultMessage: "{printer} கோளாறைப் புகாரளித்துள்ளது.",
 			notifyHelp: "ஃபோனைத் தேர்ந்தெடுத்து, இந்த பிரிண்டருக்கான HA ஆட்டோமேஷனைச் சேமிக்கவும். இந்த டாஷ்போர்டு மூடப்பட்டதும் நினைவூட்டல்கள் தொடரும்.",
 			notifyEnable: "இந்த அச்சுப்பொறி முடிந்ததும் எனக்கு நினைவூட்டு",
 			notifyRecipient: "தொலைபேசி / சேருமிடம் பெறுகிறது",
@@ -17204,6 +18185,7 @@ var En = {
 			online: "ఆన్‌లైన్",
 			wifiSignal: "Wi-Fi సిగ్నల్",
 			connectionMode: "కనెక్షన్ మోడ్",
+			connectionSettings: "కనెక్షన్ సెట్టింగ్‌లు",
 			connectionLocal: "స్థానిక LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD కార్డ్",
@@ -17341,6 +18323,18 @@ var En = {
 			builtinCamera: "అంతర్నిర్మిత కెమెరా",
 			cameraChange: "కెమెరా మార్చండి",
 			cameraSource: "వీడియో మూలం",
+			noCamera: "కెమెరా దృశ్యాన్ని దాచు",
+			preloadStream: "వీడియో స్ట్రీమ్‌ను ముందే లోడ్ చేయి",
+			preloadHelp: "అందరికీ వెంటనే వర్తిస్తుంది. ఎవరూ చూడనప్పుడు కూడా స్ట్రీమ్ కొనసాగుతూ అదనపు వనరులను ఉపయోగిస్తుంది.",
+			up: "పైకి",
+			left: "ఎడమవైపు",
+			right: "కుడివైపు",
+			down: "కిందికి",
+			studioAdd: "కెమెరాను జోడించండి",
+			studioEdit: "కెమెరాను సవరించండి",
+			studioRemove: "అవలోకనం నుండి తీసివేయండి",
+			studioAllAdded: "అన్ని బాహ్య కెమెరాలు జోడించబడ్డాయి.",
+			studioAccount: "మార్పులు మీ HA ఖాతాలోని ఈ అవలోకనానికి మాత్రమే వర్తిస్తాయి.",
 			cameraSave: "కెమెరాను సేవ్ చేయండి",
 			cameraPickerHelp: "ఈ ప్రింటర్ కోసం ఇప్పటికే Home Assistantకి కనెక్ట్ చేయబడిన కెమెరాను ఎంచుకోండి. అవలోకనం మరియు వివరాలు ఒకే మూలాన్ని ఉపయోగిస్తాయి.",
 			cameraAccountHelp: "మీ HA ఖాతాలో ఒక్కో ప్రింటర్‌కు సేవ్ చేయబడింది; ఈ వీక్షణను తెరిచినప్పుడు లేదా రిఫ్రెష్ చేస్తున్నప్పుడు ఇతర క్లయింట్లు దానిని పునరుద్ధరిస్తారు.",
@@ -17407,6 +18401,9 @@ var En = {
 			automatic: "ఆటోమేటిక్",
 			experimental: "అభివృద్ధి పరిదృశ్యం",
 			completionNotifications: "పూర్తి రిమైండర్‌లను ముద్రించండి",
+			faultNotifications: "ప్రింటర్ లోపం హెచ్చరికలు",
+			notifyFaultEnable: "ప్రతి లోపానికి ఒకసారి తెలియజేయండి",
+			faultMessage: "{printer} లోపాన్ని నివేదించింది.",
 			notifyHelp: "ఫోన్‌ని ఎంచుకుని, ఈ ప్రింటర్ కోసం HA ఆటోమేషన్‌ను సేవ్ చేయండి. ఈ డ్యాష్‌బోర్డ్ మూసివేయబడినప్పుడు రిమైండర్‌లు కొనసాగుతాయి.",
 			notifyEnable: "ఈ ప్రింటర్ పూర్తయినప్పుడు నాకు గుర్తు చేయండి",
 			notifyRecipient: "ఫోన్ / గమ్యస్థానాన్ని స్వీకరిస్తోంది",
@@ -17504,6 +18501,7 @@ var En = {
 			online: "ออนไลน์",
 			wifiSignal: "สัญญาณ Wi-Fi",
 			connectionMode: "โหมดการเชื่อมต่อ",
+			connectionSettings: "การตั้งค่าการเชื่อมต่อ",
 			connectionLocal: "LAN ท้องถิ่น",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "การ์ด SD",
@@ -17641,6 +18639,18 @@ var En = {
 			builtinCamera: "กล้องในตัว",
 			cameraChange: "เปลี่ยนกล้อง",
 			cameraSource: "แหล่งที่มาของวิดีโอ",
+			noCamera: "ซ่อนภาพจากกล้อง",
+			preloadStream: "โหลดสตรีมวิดีโอล่วงหน้า",
+			preloadHelp: "มีผลกับทุกคนทันที ระบบจะเปิดสตรีมไว้และใช้ทรัพยากรเพิ่มแม้ไม่มีใครดู",
+			up: "ขึ้น",
+			left: "ซ้าย",
+			right: "ขวา",
+			down: "ลง",
+			studioAdd: "เพิ่มกล้อง",
+			studioEdit: "แก้ไขกล้อง",
+			studioRemove: "นำออกจากภาพรวม",
+			studioAllAdded: "เพิ่มกล้องภายนอกทั้งหมดแล้ว",
+			studioAccount: "การเปลี่ยนแปลงมีผลกับภาพรวมนี้ในบัญชี HA ของคุณเท่านั้น",
 			cameraSave: "บันทึกกล้อง",
 			cameraPickerHelp: "เลือกกล้องที่เชื่อมต่อกับ Home Assistant แล้วสำหรับเครื่องพิมพ์นี้ ภาพรวมและรายละเอียดใช้แหล่งเดียวกัน",
 			cameraAccountHelp: "บันทึกต่อเครื่องพิมพ์ในบัญชี HA ของคุณ ไคลเอนต์อื่นคืนค่าเมื่อเปิดหรือรีเฟรชมุมมองนี้",
@@ -17707,6 +18717,9 @@ var En = {
 			automatic: "อัตโนมัติ",
 			experimental: "ตัวอย่างการพัฒนา",
 			completionNotifications: "การแจ้งเตือนการพิมพ์เสร็จสิ้น",
+			faultNotifications: "แจ้งเตือนเครื่องพิมพ์ขัดข้อง",
+			notifyFaultEnable: "แจ้งเตือนครั้งเดียวต่อเหตุขัดข้อง",
+			faultMessage: "{printer} รายงานข้อขัดข้อง",
 			notifyHelp: "เลือกโทรศัพท์และบันทึกการทำงานอัตโนมัติ HA สำหรับเครื่องพิมพ์นี้ การแจ้งเตือนจะดำเนินต่อไปเมื่อปิดแดชบอร์ดนี้",
 			notifyEnable: "เตือนฉันเมื่อเครื่องพิมพ์นี้เสร็จสิ้น",
 			notifyRecipient: "รับโทรศัพท์/ปลายทาง",
@@ -17804,6 +18817,7 @@ var En = {
 			online: "Çevrimiçi",
 			wifiSignal: "Wi-Fi sinyali",
 			connectionMode: "Bağlantı modu",
+			connectionSettings: "Bağlantı ayarları",
 			connectionLocal: "Yerel LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD kartı",
@@ -17941,6 +18955,18 @@ var En = {
 			builtinCamera: "Dahili kamera",
 			cameraChange: "Kamerayı değiştir",
 			cameraSource: "Video kaynağı",
+			noCamera: "Kamera görüntüsünü gizle",
+			preloadStream: "Video akışını önceden yükle",
+			preloadHelp: "Herkes için hemen geçerli olur. Kimse izlemese bile akış etkin kalır ve fazladan kaynak kullanır.",
+			up: "Yukarı",
+			left: "Sola",
+			right: "Sağa",
+			down: "Aşağı",
+			studioAdd: "Kamera ekle",
+			studioEdit: "Kamerayı düzenle",
+			studioRemove: "Genel bakıştan kaldır",
+			studioAllAdded: "Tüm harici kameralar eklendi.",
+			studioAccount: "Değişiklikler yalnızca HA hesabınızdaki bu genel bakış için geçerlidir.",
 			cameraSave: "Kamerayı kaydet",
 			cameraPickerHelp: "Bu yazıcı için halihazırda Home Assistant'ye bağlı bir kamera seçin. Genel bakış ve ayrıntı aynı kaynağı kullanır.",
 			cameraAccountHelp: "HA hesabınızdaki yazıcı başına kaydedilir; diğer istemciler bu görünümü açarken veya yenilerken onu geri yükler.",
@@ -18007,6 +19033,9 @@ var En = {
 			automatic: "Otomatik",
 			experimental: "Geliştirme önizlemesi",
 			completionNotifications: "Tamamlama hatırlatıcılarını yazdır",
+			faultNotifications: "Yazıcı arıza bildirimleri",
+			notifyFaultEnable: "Her arıza için bir kez bildir",
+			faultMessage: "{printer} bir arıza bildirdi.",
 			notifyHelp: "Bir telefon seçin ve bu yazıcı için bir HA otomasyonu kaydedin. Bu kontrol paneli kapatıldığında hatırlatıcılar devam eder.",
 			notifyEnable: "Bu yazıcının işi bittiğinde bana hatırlat",
 			notifyRecipient: "Telefon/hedef alınıyor",
@@ -18104,6 +19133,7 @@ var En = {
 			online: "Онлайн",
 			wifiSignal: "Сигнал Wi-Fi",
 			connectionMode: "Режим підключення",
+			connectionSettings: "Налаштування з’єднання",
 			connectionLocal: "Місцевий LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "Картка SD",
@@ -18241,6 +19271,18 @@ var En = {
 			builtinCamera: "Вбудована камера",
 			cameraChange: "Змінити камеру",
 			cameraSource: "Джерело відео",
+			noCamera: "Приховати зображення з камери",
+			preloadStream: "Попереднє завантаження відеопотоку",
+			preloadHelp: "Зміна одразу діє для всіх. Потік залишається активним і споживає додаткові ресурси, навіть коли ніхто не дивиться.",
+			up: "Угору",
+			left: "Ліворуч",
+			right: "Праворуч",
+			down: "Униз",
+			studioAdd: "Додати камеру",
+			studioEdit: "Редагувати камеру",
+			studioRemove: "Прибрати з огляду",
+			studioAllAdded: "Усі зовнішні камери вже додано.",
+			studioAccount: "Зміни стосуються лише цього огляду у вашому обліковому записі HA.",
 			cameraSave: "Зберегти камеру",
 			cameraPickerHelp: "Виберіть камеру, яка вже підключена до Home Assistant для цього принтера. Для огляду та деталей використано одне джерело.",
 			cameraAccountHelp: "Збережено для кожного принтера у вашому обліковому записі HA; інші клієнти відновлюють його під час відкриття або оновлення цього перегляду.",
@@ -18307,6 +19349,9 @@ var En = {
 			automatic: "Автоматичний",
 			experimental: "Попередній перегляд розробки",
 			completionNotifications: "Нагадування про завершення друку",
+			faultNotifications: "Сповіщення про несправність принтера",
+			notifyFaultEnable: "Сповіщати один раз про кожну несправність",
+			faultMessage: "Принтер {printer} повідомив про несправність.",
 			notifyHelp: "Виберіть телефон і збережіть автоматику HA для цього принтера. Нагадування продовжуватимуться, коли цю інформаційну панель закрито.",
 			notifyEnable: "Нагадати мені, коли цей принтер закінчиться",
 			notifyRecipient: "Телефон отримання/адресат",
@@ -18404,6 +19449,7 @@ var En = {
 			online: "آن لائن",
 			wifiSignal: "Wi-Fi سگنل",
 			connectionMode: "کنکشن موڈ",
+			connectionSettings: "کنکشن کی ترتیبات",
 			connectionLocal: "مقامی LAN",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "SD کارڈ",
@@ -18541,6 +19587,18 @@ var En = {
 			builtinCamera: "بلٹ ان کیمرہ",
 			cameraChange: "کیمرہ تبدیل کریں۔",
 			cameraSource: "ویڈیو ماخذ",
+			noCamera: "کیمرے کی تصویر چھپائیں",
+			preloadStream: "ویڈیو اسٹریم پہلے سے لوڈ کریں",
+			preloadHelp: "سب کے لیے فوراً لاگو ہوتا ہے۔ جب کوئی نہیں دیکھ رہا ہوتا تب بھی اسٹریم فعال رہتی ہے اور اضافی وسائل استعمال کرتی ہے۔",
+			up: "اوپر",
+			left: "بائیں",
+			right: "دائیں",
+			down: "نیچے",
+			studioAdd: "کیمرہ شامل کریں",
+			studioEdit: "کیمرے میں ترمیم کریں",
+			studioRemove: "جائزے سے ہٹائیں",
+			studioAllAdded: "تمام بیرونی کیمرے شامل ہو چکے ہیں۔",
+			studioAccount: "تبدیلیاں صرف آپ کے HA اکاؤنٹ کے اس جائزے پر لاگو ہوتی ہیں۔",
 			cameraSave: "کیمرہ محفوظ کریں۔",
 			cameraPickerHelp: "اس پرنٹر کے لیے Home Assistant سے پہلے سے جڑا ہوا کیمرہ منتخب کریں۔ جائزہ اور تفصیل ایک ہی ماخذ کا استعمال کرتی ہے۔",
 			cameraAccountHelp: "آپ کے HA اکاؤنٹ میں فی پرنٹر محفوظ کردہ؛ دوسرے کلائنٹ اس منظر کو کھولتے یا ریفریش کرتے وقت اسے بحال کرتے ہیں۔",
@@ -18607,6 +19665,9 @@ var En = {
 			automatic: "خودکار",
 			experimental: "ترقی کا پیش نظارہ",
 			completionNotifications: "تکمیلی یاد دہانیوں کو پرنٹ کریں۔",
+			faultNotifications: "پرنٹر کی خرابی کی اطلاعات",
+			notifyFaultEnable: "ہر خرابی پر ایک بار اطلاع دیں",
+			faultMessage: "{printer} نے خرابی کی اطلاع دی ہے۔",
 			notifyHelp: "ایک فون منتخب کریں اور اس پرنٹر کے لیے HA آٹومیشن محفوظ کریں۔ یہ ڈیش بورڈ بند ہونے پر یاد دہانیاں جاری رہتی ہیں۔",
 			notifyEnable: "جب یہ پرنٹر ختم ہو جائے تو مجھے یاد دلائیں۔",
 			notifyRecipient: "فون / منزل وصول کرنا",
@@ -18705,6 +19766,7 @@ var En = {
 			online: "trực tuyến",
 			wifiSignal: "Tín hiệu Wi-Fi",
 			connectionMode: "Chế độ kết nối",
+			connectionSettings: "Cài đặt kết nối",
 			connectionLocal: "LAN cục bộ",
 			connectionCloud: "Bambu Cloud",
 			sdCard: "thẻ SD",
@@ -18842,6 +19904,18 @@ var En = {
 			builtinCamera: "Máy ảnh tích hợp",
 			cameraChange: "Thay đổi máy ảnh",
 			cameraSource: "Nguồn video",
+			noCamera: "Ẩn hình ảnh camera",
+			preloadStream: "Tải trước luồng video",
+			preloadHelp: "Áp dụng ngay cho mọi người. Luồng vẫn hoạt động và tốn thêm tài nguyên ngay cả khi không có ai xem.",
+			up: "Lên",
+			left: "Trái",
+			right: "Phải",
+			down: "Xuống",
+			studioAdd: "Thêm camera",
+			studioEdit: "Chỉnh sửa camera",
+			studioRemove: "Gỡ khỏi tổng quan",
+			studioAllAdded: "Đã thêm tất cả camera ngoài.",
+			studioAccount: "Thay đổi chỉ áp dụng cho trang tổng quan này trong tài khoản HA của bạn.",
 			cameraSave: "Lưu máy ảnh",
 			cameraPickerHelp: "Chọn máy ảnh đã được kết nối với Home Assistant cho máy in này. Tổng quan và chi tiết sử dụng cùng một nguồn.",
 			cameraAccountHelp: "Được lưu trên mỗi máy in trong tài khoản HA của bạn; các khách hàng khác khôi phục nó khi mở hoặc làm mới chế độ xem này.",
@@ -18908,6 +19982,9 @@ var En = {
 			automatic: "tự động",
 			experimental: "Xem trước phát triển",
 			completionNotifications: "Lời nhắc hoàn thành in",
+			faultNotifications: "Cảnh báo lỗi máy in",
+			notifyFaultEnable: "Thông báo một lần cho mỗi sự cố",
+			faultMessage: "{printer} đã báo lỗi.",
 			notifyHelp: "Chọn điện thoại và lưu tự động hóa HA cho máy in này. Lời nhắc vẫn tiếp tục khi trang tổng quan này đóng.",
 			notifyEnable: "Nhắc tôi khi máy in này kết thúc",
 			notifyRecipient: "Nhận điện thoại/điểm đến",
@@ -19005,6 +20082,7 @@ var En = {
 			online: "在线",
 			wifiSignal: "Wi-Fi 信号",
 			connectionMode: "连接模式",
+			connectionSettings: "连接设置",
 			connectionLocal: "本地局域网",
 			connectionCloud: "拓竹云",
 			sdCard: "SD 卡",
@@ -19142,6 +20220,18 @@ var En = {
 			builtinCamera: "自带摄像头",
 			cameraChange: "更换摄像头",
 			cameraSource: "摄像头来源",
+			noCamera: "隐藏摄像头画面",
+			preloadStream: "预加载视频流",
+			preloadHelp: "切换后立即对所有人生效。开启后，即使没人观看，HA 也会持续接收视频，增加处理器和网络用量。",
+			up: "向上转动",
+			left: "向左转动",
+			right: "向右转动",
+			down: "向下转动",
+			studioAdd: "添加监控",
+			studioEdit: "编辑监控",
+			studioRemove: "从总览移除",
+			studioAllAdded: "所有外接摄像头都已添加",
+			studioAccount: "更改只会应用到你 HA 账号下的这个总览。",
 			cameraSave: "保存摄像头",
 			cameraPickerHelp: "为这台打印机选择已接入 Home Assistant 的摄像头，首页和详情使用同一来源。",
 			cameraAccountHelp: "每台打印机独立保存到你的 HA 账号，其他设备打开或刷新后恢复。",
@@ -19208,6 +20298,9 @@ var En = {
 			automatic: "自动",
 			experimental: "开发预览",
 			completionNotifications: "打印完成提醒",
+			faultNotifications: "打印机故障提醒",
+			notifyFaultEnable: "出现故障时提醒我，同一次故障只提醒一次",
+			faultMessage: "{printer} 出现故障，请检查打印机。",
 			notifyHelp: "为这台打印机选择手机并保存 HA 自动化。关闭面板后，提醒仍会生效。",
 			notifyEnable: "这台打印机完成后提醒我",
 			notifyRecipient: "接收手机 / 通知目标",
@@ -19305,6 +20398,7 @@ var En = {
 			online: "線上",
 			wifiSignal: "Wi-Fi 訊號",
 			connectionMode: "連線模式",
+			connectionSettings: "連線設定",
 			connectionLocal: "本地區域網",
 			connectionCloud: "拓竹雲",
 			sdCard: "SD 卡",
@@ -19442,6 +20536,18 @@ var En = {
 			builtinCamera: "自帶攝影機",
 			cameraChange: "更換攝影機",
 			cameraSource: "攝影機來源",
+			noCamera: "隱藏攝影機畫面",
+			preloadStream: "預載視訊串流",
+			preloadHelp: "切換後立即對所有人生效。開啟後，即使沒人觀看，HA 也會持續接收影像，增加處理器與網路用量。",
+			up: "向上轉動",
+			left: "向左轉動",
+			right: "向右轉動",
+			down: "向下轉動",
+			studioAdd: "新增監控",
+			studioEdit: "編輯監控",
+			studioRemove: "從總覽移除",
+			studioAllAdded: "已加入所有外接攝影機",
+			studioAccount: "變更只會套用到你 HA 帳號下的這個總覽。",
 			cameraSave: "儲存攝影機",
 			cameraPickerHelp: "為這臺印表機選擇已接入 Home Assistant 的攝影機，首頁和詳情使用同一來源。",
 			cameraAccountHelp: "每臺印表機獨立儲存到你的 HA 賬號，其他裝置開啟或重新整理後恢復。",
@@ -19508,6 +20614,9 @@ var En = {
 			automatic: "自動",
 			experimental: "開發預覽",
 			completionNotifications: "列印完成提醒",
+			faultNotifications: "印表機故障提醒",
+			notifyFaultEnable: "發生故障時提醒我，同一次故障只提醒一次",
+			faultMessage: "{printer} 發生故障，請檢查印表機。",
 			notifyHelp: "為這臺印表機選擇手機並儲存 HA 自動化。關閉面板後，提醒仍會生效。",
 			notifyEnable: "這臺印表機完成後提醒我",
 			notifyRecipient: "接收手機 / 通知目標",
@@ -19562,24 +20671,24 @@ var En = {
 			targetRemoved: "目標印表機已移除。"
 		}
 	}
-}, Dn = Object.keys(En), On = new Map(Dn.map((e) => [e.toLowerCase(), e]));
-function kn(e) {
-	return "rtl" in En[e] ? "rtl" : "ltr";
+}, Kn = Object.keys(Gn), qn = new Map(Kn.map((e) => [e.toLowerCase(), e]));
+function Jn(e) {
+	return "rtl" in Gn[e] ? "rtl" : "ltr";
 }
 function X(e, t) {
-	return En[e].messages[t];
+	return Gn[e].messages[t];
 }
-function An(e) {
+function Yn(e) {
 	let t = e?.trim().toLowerCase().replaceAll("_", "-") ?? "", [n, r] = t.split("-");
 	return n === "zh" && [
 		"hant",
 		"tw",
 		"hk",
 		"mo"
-	].includes(r) ? "zh-Hant" : n === "sr" && r === "latn" ? "sr-Latn" : n === "nn" || n === "no" ? "nb" : n === "gsw" ? "de" : On.get(t) ?? On.get(n) ?? "en";
+	].includes(r) ? "zh-Hant" : n === "sr" && r === "latn" ? "sr-Latn" : n === "nn" || n === "no" ? "nb" : n === "gsw" ? "de" : qn.get(t) ?? qn.get(n) ?? "en";
 }
 // src/ui/icons.ts
-var jn = {
+var Xn = {
 	printer: "M5 20V4h14v16M3 20h18M7 7h10M12 7v5m-2 0h4m-6 5h8M6 4V2h12v2",
 	grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
 	arrow: "m9 5 7 7-7 7",
@@ -19588,6 +20697,9 @@ var jn = {
 	pause: "M7 4h3v16H7zM14 4h3v16h-3z",
 	stop: "M5 5h14v14H5z",
 	camera: "M3 7h12v12H3zM15 11l6-3v10l-6-3M6 7l2-3h4l2 3",
+	expand: "M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6",
+	cameraAdd: "M3 7h11v12H3zM14 11l6-3v10l-6-3M7 7l2-3h3M17 3h6M20 0v6",
+	edit: "M4 16 16 4l4 4L8 20l-5 1zM13 7l4 4",
 	spool: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 3v6m0 6v6M3 12h6m6 0h6",
 	folder: "M3 6h7l2 3h9v11H3zM3 6V4h7l2 2",
 	tune: "M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-9 0v6",
@@ -19606,115 +20718,205 @@ var jn = {
 	connection: "M3 8a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0m-9 4a5 5 0 0 1 6 0m-3 4h.01"
 };
 function Z(e) {
-	return ge`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${jn[e] || jn.printer}></path></svg>`;
+	return ge`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${Xn[e] || Xn.printer}></path></svg>`;
 }
-// src/ui/select-values.ts
-function Mn(e) {
-	for (let t of e.querySelectorAll("select[data-value]")) {
-		let e = t.dataset.value;
-		t.value !== e && (t.value = e);
-	}
-}
-// src/ui/entity-value.ts
-function Nn(e, t) {
-	let n = rt(t);
-	if (n !== "ready") return X(e, n);
-	let r = t.state.attributes.unit_of_measurement;
-	return `${t.state.state}${r ? ` ${String(r)}` : ""}`;
-}
-var Pn = {
-	running: "running",
-	prepare: "prepare",
-	pause: "pause",
-	finish: "finish",
-	failed: "failed",
-	idle: "idle",
-	offline: "offline",
-	unavailable: "unavailable",
-	unknown: "unknown",
-	error: "reportedFault",
-	processing: "processing",
-	"self-testing": "selfTesting",
-	stopped: "stopped"
-};
-function Fn(e, t) {
-	return Object.hasOwn(Pn, t) ? X(e, Pn[t]) : t;
-}
-var In = {
-	idle: "idle",
-	offline: "offline",
-	printing: "running",
-	paused_user: "pause",
-	auto_bed_leveling: "stageLeveling",
-	heatbed_preheating: "stageBedHeating",
-	heating_hotend: "stageNozzleHeating",
-	changing_filament: "stageChangingFilament",
-	filament_loading: "stageLoading",
-	filament_unloading: "stageUnloading",
-	homing_toolhead: "stageHoming",
-	cleaning_nozzle_tip: "stageCleaning",
-	calibrating_extrusion: "stageFlowCalibration",
-	calibrating_extrusion_flow: "stageFlowCalibration",
-	paused_filament_runout: "stageRunout",
-	cooling_nozzle: "stageNozzleCooling"
-};
-function Ln(e, t) {
-	if (rt(t) !== "ready") return Nn(e, t);
-	let n = t.state.state;
-	return In[n] ? X(e, In[n]) : n;
-}
-// src/ui/styles.css?inline
-var Rn = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd-accent-soft:color-mix(in srgb, var(--bd-accent) 12%, transparent);--bd-bg:var(--primary-background-color,#101716);--bd-panel:var(--card-background-color,#19211f);--bd-raised:var(--secondary-background-color,#202a27);--bd-text:var(--primary-text-color,#e8eeec);--bd-muted:var(--secondary-text-color,#93a49d);--bd-line:color-mix(in srgb, var(--bd-text) 7%, transparent);--bd-surface:color-mix(in srgb, var(--bd-panel) 86%, transparent);--bd-inset:color-mix(in srgb, var(--bd-panel) 62%, var(--bd-raised));--bd-card-radius:22px;--bd-shadow:0 8px 28px #183c3010, 0 1px 3px #183c3006, inset 0 1px 0 #ffffff24;--bd-danger:var(--error-color,#db6e67);font-family:var(--paper-font-body1_-_font-family,Inter, ui-sans-serif, system-ui, sans-serif);font-size:14px;line-height:1.5;display:block}*{box-sizing:border-box}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--bd-accent);outline-offset:3px}button,input,select{-webkit-tap-highlight-color:transparent}a{color:var(--bd-accent)}.shell{background:radial-gradient(ellipse at 0% 0%, #b8dcea40, transparent 55%), radial-gradient(ellipse at 100% 100%, #ffd8b838, transparent 55%), radial-gradient(ellipse at 70% 0%, #c3ead529, transparent 45%), var(--bd-bg);border:1px solid var(--bd-line);border-radius:28px;min-height:460px;overflow:hidden}.topbar{background:color-mix(in srgb, var(--bd-panel) 58%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd-line);justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:17px 28px;display:flex}.brand{align-items:center;gap:12px;display:flex}.brand-mark{background:linear-gradient(145deg, var(--bd-accent), color-mix(in srgb, var(--bd-accent) 80%, #07562b));color:#062b14;border-radius:13px;place-items:center;width:37px;height:37px;display:grid;box-shadow:0 5px 14px #00ae4224}.brand-title{letter-spacing:-.4px;font-size:16px;font-weight:750}.brand-subtitle,.eyebrow{color:var(--bd-muted);letter-spacing:1.6px;text-transform:uppercase;font-size:10px;font-weight:650}.top-actions{align-items:center;gap:12px;display:flex}.connection{color:var(--bd-muted);align-items:center;gap:7px;font-size:11px;display:flex}.dot{background:var(--bd-muted);border-radius:50%;flex-shrink:0;width:7px;height:7px}.dot.running,.dot.ready,.dot.finish{background:var(--bd-accent)}.dot.pause,.dot.prepare,.dot.processing,.dot.self-testing{background:#d8ac5b}.dot.failed,.dot.error{background:var(--bd-danger)}.workspace{grid-template-columns:216px minmax(0,1fr);display:grid}.sidebar{border-inline-end:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 34%, transparent);padding:25px 13px}.sidebar-label{color:var(--bd-muted);letter-spacing:1.6px;text-transform:uppercase;margin:5px 12px 12px;font-size:10px;font-weight:700}.sidebar button{text-align:start;background:0 0;border:1px solid #0000;border-radius:15px;align-items:center;gap:10px;width:100%;padding:11px 12px;display:flex}.sidebar button:hover{background:var(--bd-line)}.sidebar button.selected{background:color-mix(in srgb, var(--bd-accent) 12%, var(--bd-surface));border-color:color-mix(in srgb, var(--bd-accent) 12%, transparent);color:var(--bd-accent);box-shadow:0 3px 10px #183c3005}.sidebar .icon{flex-shrink:0;width:18px;height:18px}.sidebar .printer-link{margin-top:5px}.sidebar .printer-link .dot{margin-inline-start:auto}.sidebar .name{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.sidebar .model{color:var(--bd-muted);font-size:11px;display:block}.sidebar-rule{background:var(--bd-line);height:1px;margin:20px 10px}.sidebar-foot{color:var(--bd-muted);margin:28px 12px 0;font-size:11px}.main{min-width:0;padding:29px 30px 35px}.page-heading{justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px;display:flex}h1{letter-spacing:-1.1px;overflow-wrap:anywhere;margin:7px 0 8px;font-size:28px;font-weight:720;line-height:1.2}h2{letter-spacing:-.3px;margin:0;font-size:16px}h3{margin:0;font-size:13px}p{margin:0}.muted{color:var(--bd-muted)}.description{color:var(--bd-muted);font-size:12px}.ha-name{overflow-wrap:anywhere;margin-bottom:5px}.stats{flex-wrap:wrap;gap:8px;margin-top:4px;display:flex}.stat{border:1px solid var(--bd-line);background:var(--bd-surface);color:var(--bd-muted);white-space:nowrap;border-radius:14px;padding:8px 13px;font-size:11px;box-shadow:0 3px 12px #183c3005}.stat b{color:var(--bd-text);margin-inline-end:4px;font-size:15px}.stat.stat-alert,.stat.stat-alert b{color:var(--bd-danger)}.fleet-filters{flex-wrap:wrap;gap:8px;margin:0 0 18px;display:flex}.fleet-filters b{background:var(--bd-line);border-radius:6px;min-width:18px;padding:0 4px}.button.selected{color:var(--bd-accent);border-color:var(--bd-accent);background:var(--bd-accent-soft)}.tile-diagnostics{border:1px solid var(--bd-line);background:var(--bd-line);width:calc(100% - 40px);color:var(--bd-muted);text-align:start;border-radius:10px;align-items:center;gap:7px;margin:12px 20px 0;padding:7px 9px;font-size:10px;display:flex}.tile-diagnostics .icon{width:14px;height:14px}.tile-diagnostics .icon:last-child{margin-inline-start:auto}.tile-diagnostics.clear{background:var(--bd-accent-soft);color:var(--bd-accent)}.tile-diagnostics.fault{color:var(--bd-danger);background:color-mix(in srgb, var(--bd-danger) 9%, transparent)}.tabs{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 48%, transparent);border-radius:16px;gap:4px;width:-moz-fit-content;width:fit-content;max-width:100%;margin-bottom:22px;padding:5px;display:flex;overflow-x:auto}.tabs button{color:var(--bd-muted);white-space:nowrap;background:0 0;border:0;border-radius:11px;align-items:center;gap:7px;padding:9px 12px;font-size:12px;display:flex}.tabs button.active{background:var(--bd-accent-soft);color:var(--bd-accent)}.icon{vertical-align:middle;flex-shrink:0;width:19px;height:19px;display:inline-block}.icon-button{background:var(--bd-surface);border:1px solid var(--bd-line);border-radius:50%;place-items:center;width:35px;height:35px;display:inline-grid;box-shadow:0 3px 10px #183c3008}.icon-button:hover{background:var(--bd-line)}.button{border:1px solid var(--bd-line);background:var(--bd-inset);border-radius:12px;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:12px;font-weight:600;display:inline-flex;box-shadow:0 2px 6px #183c3005}.button.primary{background:linear-gradient(145deg, var(--bd-accent), color-mix(in srgb, var(--bd-accent) 86%, #087a32));color:#052b12;border-color:#0000;box-shadow:0 4px 12px #00ae421c}.button.danger{color:var(--bd-danger);background:color-mix(in srgb, var(--bd-danger) 8%, transparent);border-color:color-mix(in srgb, var(--bd-danger) 28%, transparent)}.button.small{padding:7px 10px;font-size:11px}.panel{background:var(--bd-surface);border:1px solid var(--bd-line);border-radius:var(--bd-card-radius);box-shadow:var(--bd-shadow);overflow:hidden}.panel-head{background:linear-gradient(110deg, color-mix(in srgb, var(--bd-panel) 36%, transparent), transparent);border-bottom:1px solid var(--bd-line);justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;display:flex}.panel-body{padding:20px}.printer-grid{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px;display:grid}.printer-card{transition:border-color .15s,box-shadow .15s}.printer-card:hover{border-color:color-mix(in srgb, var(--bd-accent) 24%, var(--bd-line));box-shadow:0 12px 32px #183c3016,inset 0 1px #ffffff24}.printer-card .card-heading{text-align:start;background:0 0;border:0;align-items:center;gap:10px;width:100%;padding:18px 20px 0;display:flex}.machine-badge{border:1px solid var(--bd-line);background:var(--bd-inset);width:36px;height:36px;color:var(--bd-muted);border-radius:12px;place-items:center;display:grid}.card-heading .heading-copy{flex:1;min-width:0}.card-heading .heading-copy b{text-overflow:ellipsis;white-space:nowrap;font-size:14px;display:block;overflow:hidden}.card-heading small{color:var(--bd-muted);font-size:10px}.status{border:1px solid var(--bd-line);white-space:nowrap;border-radius:999px;align-items:center;gap:6px;padding:5px 9px;font-size:10px;display:inline-flex}.status.running,.status.finish{color:var(--bd-accent);background:var(--bd-accent-soft);border-color:#0000}.status.pause,.status.prepare,.status.processing,.status.self-testing{color:#d8ac5b}.status.failed,.status.error{color:var(--bd-danger)}.tile-media{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;padding:14px 14px 10px;display:grid}.preview{background:radial-gradient(ellipse at center, var(--bd-accent-soft), transparent 72%);border-radius:16px;place-items:center;height:208px;display:grid;position:relative;overflow:hidden}.preview bambu-dashboard-camera{width:100%;position:absolute;inset:0}bambu-printer-camera{min-width:0;display:block}.camera-source-tile .camera-source-entry{top:9px;z-index:1;background:var(--bd-panel);padding:5px 8px;font-size:10px;position:absolute;inset-inline-end:9px;box-shadow:0 3px 12px #0002}.camera-source-entry .icon{width:14px;height:14px}.camera-source-message{text-align:center;min-height:180px;color:var(--bd-muted);overflow-wrap:anywhere;align-content:center;justify-items:center;gap:8px;padding:48px 14px 28px;font-size:12px;display:grid}.camera-source-message.error{color:var(--bd-danger)}.camera-source-caption{color:var(--bd-muted);border-top:1px solid var(--bd-line);overflow-wrap:anywhere;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 14px;font-size:10px;display:flex}.camera-source-caption b{color:var(--bd-accent)}.camera-source-caption small{margin-inline-start:auto}.project-preview{border:1px solid var(--bd-line);background:linear-gradient(145deg, color-mix(in srgb, var(--bd-accent) 4%, var(--bd-panel)), color-mix(in srgb, #b8dcea 12%, var(--bd-panel)));border-radius:16px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;height:208px;display:grid;position:relative;overflow:hidden}.project-preview bambu-dashboard-file-image{padding:8px 8px 32px}.project-preview bambu-dashboard-file-image[empty]{grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;padding:0;display:grid}.preview-empty{width:100%;min-width:0;color:var(--bd-muted);text-align:center;overflow-wrap:anywhere;justify-items:center;gap:10px;padding:12px 12px 32px;font-size:11px;display:grid}.preview-empty span{max-width:100%}.printer-art{width:90%;max-width:320px;height:100%;color:var(--bd-muted)}.preview-caption{inset-inline-start:10px;text-overflow:ellipsis;white-space:nowrap;background:var(--bd-surface);border:1px solid var(--bd-line);max-width:calc(100% - 20px);color:var(--bd-muted);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:4px 8px;font-size:9px;position:absolute;bottom:9px;overflow:hidden}.tile-content{padding:4px 20px 20px}.task-line{align-items:center;gap:9px;margin-bottom:15px;display:flex}.task-line .icon{color:var(--bd-muted);width:15px;height:15px}.task-line span{text-overflow:ellipsis;white-space:nowrap;font-size:12px;overflow:hidden}.progress-label{color:var(--bd-muted);justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:11px;display:flex}.progress-label strong{color:var(--bd-accent);font-size:13px}.progress-track{background:var(--bd-line);border-radius:4px;height:5px;overflow:hidden}.progress-fill{height:100%;width:var(--progress,0%);background:var(--bd-accent);border-radius:inherit;transition:width .3s}.tile-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr));gap:10px;margin:18px 0 14px;display:grid}.tile-metrics span{color:var(--bd-muted);font-size:10px;display:block}.tile-metrics strong{margin-top:3px;font-size:13px;font-weight:600;display:block}.tile-footer{border-top:1px solid var(--bd-line);justify-content:space-between;align-items:flex-end;gap:12px;padding-top:14px;display:flex}.tile-footer>.button{flex-shrink:0}.filament-groups{flex-wrap:wrap;flex:1;gap:8px;min-width:0;display:flex}.filament-group{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 54%, transparent);border-radius:14px;flex-direction:column;gap:8px;max-width:100%;padding:9px 11px;display:flex}.filament-source{color:var(--bd-muted);overflow-wrap:anywhere;align-items:center;gap:5px;font-size:10px;font-weight:600;display:inline-flex}.filament-source .icon{width:13px;height:13px}.filament-dots{align-items:center;gap:5px;display:flex}.filament-dot{border:2px solid var(--bd-line);background:var(--filament,transparent);border-radius:50%;width:15px;height:15px;box-shadow:0 1px 3px #183c3012}.filament-dot.active{outline:1px solid var(--bd-accent);outline-offset:2px}.detail-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));grid-auto-rows:1px;grid-auto-flow:dense;align-items:start;gap:14px;display:grid}.detail-grid>*{align-self:start;min-width:0;margin:0}bambu-detail-layout{display:block;container:detail-layout/inline-size}@container detail-layout (width>=654px){.layout-wide{grid-column:span 2}}.layout-revealed{border-radius:var(--bd-card-radius);outline:2px solid var(--bd-accent);outline-offset:3px}.layout-options{flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 7px 10px;font-size:10px;display:flex}.layout-options label{align-items:center;gap:5px;display:inline-flex}.layout-options select{border-radius:8px;width:auto;margin-inline-start:auto;padding:5px 7px;font-size:10px}.layout-summary{background:var(--bd-surface);color:var(--bd-muted);border-radius:12px;padding:15px;font-size:11px}.layout-fold-toggle{border:1px solid var(--bd-line);background:var(--bd-surface);width:100%;box-shadow:var(--bd-shadow);text-align:start;border-radius:16px;justify-content:space-between;align-items:center;gap:8px;padding:14px;font-size:12px;display:flex}.layout-fold-toggle span{color:var(--bd-accent);white-space:nowrap;font-size:10px}.layout-toolbar{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;display:flex}.layout-caption{gap:3px;min-width:0;font-size:12px;font-weight:600;display:grid}.layout-caption small{color:var(--bd-muted);font-size:10px;font-weight:400}.layout-actions{flex-wrap:wrap;gap:8px;display:flex}.layout-help{color:var(--bd-muted);margin:0 0 14px;font-size:12px}.layout-item{position:relative}.layout-card-content{min-width:0}.layout-card-content>bambu-completion-notifications{margin:0}.layout-editing .layout-card{border:1px dashed color-mix(in srgb, var(--bd-accent) 40%, transparent);border-radius:calc(var(--bd-card-radius) + 6px);background:var(--bd-accent-soft);padding:6px}.layout-handlebar{align-items:center;gap:4px;margin:0 0 6px;display:flex}.layout-grip{min-width:0;color:var(--bd-text);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:start;background:0 0;border:0;flex:1;align-items:center;gap:7px;padding:7px;font-size:12px;display:flex}.layout-grip span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.layout-step{background:var(--bd-surface);border:0;border-radius:9px;flex-shrink:0;width:30px;height:30px}.layout-editing .layout-card-content{pointer-events:none}.layout-item[data-layout-dragging]{border-radius:calc(var(--bd-card-radius) + 6px);outline:2px dashed var(--bd-accent);outline-offset:-2px;background:var(--bd-accent-soft)}.layout-card:popover-open{pointer-events:none;max-width:none;max-height:none;color:var(--bd-text);background:var(--bd-panel);margin:0;position:fixed;inset:auto;overflow:visible;box-shadow:0 18px 48px #183c3038}.layout-card:popover-open .layout-grip{cursor:grabbing}.detail-grid .panel-head{padding:12px 14px}.detail-grid .panel-head h2{align-items:center;gap:7px;font-size:13px;display:flex}.detail-grid .panel-body{padding:14px}bambu-printer-diagnostics,bambu-printer-history{min-width:0;display:block}.job-stage{background:var(--bd-accent-soft);border-radius:10px;justify-content:space-between;gap:10px;margin-bottom:12px;padding:8px 10px;font-size:11px;display:flex}.job-stage span{color:var(--bd-muted)}.job-stage b{color:var(--bd-accent);overflow-wrap:anywhere}.panel-note{color:var(--bd-muted);border-top:1px solid var(--bd-line);overflow-wrap:anywhere;margin:0;padding:10px 14px;font-size:10px}.diagnostic-state{background:var(--bd-line);color:var(--bd-muted);border-radius:999px;padding:4px 8px;font-size:10px}.diagnostic-state.clear{color:var(--bd-accent);background:var(--bd-accent-soft)}.diagnostic-state.alert,.diagnostic-warning{color:var(--bd-danger)}.diagnostic-body{padding:2px 14px;font-size:12px}.diagnostic-group{padding:12px 0}.diagnostic-group+.diagnostic-group{border-top:1px solid var(--bd-line)}.diagnostic-group-title{flex-wrap:wrap;justify-content:space-between;gap:8px;display:flex}.printer-alert{background:color-mix(in srgb, var(--bd-danger) 6%, var(--bd-panel));border:1px solid color-mix(in srgb, var(--bd-danger) 20%, transparent);overflow-wrap:anywhere;border-radius:12px;margin-top:10px;padding:10px}.printer-alert p{margin:7px 0}.printer-alert a,.printer-alert small{font-size:11px}.alert-severity{color:var(--bd-muted);margin-inline-start:8px;font-size:10px}.device-readings{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:14px;display:grid}.device-readings div{min-width:0}.device-readings dt{color:var(--bd-muted);font-size:10px}.device-readings dd{overflow-wrap:anywhere;margin:4px 0 0;font-size:12px;font-weight:600}.history-meta{color:var(--bd-muted);padding:9px 14px 0;font-size:10px}.history-empty{text-align:center;min-height:140px;color:var(--bd-muted);place-content:center;gap:10px;padding:22px 14px;font-size:12px;display:grid}.history-empty small{font-size:10px}.history-error{color:var(--bd-danger);overflow-wrap:anywhere;gap:7px;padding:12px 14px;font-size:11px;display:grid}.history-error .button{justify-self:start}.temperature-chart{padding:5px 10px 0}.temperature-chart svg{width:100%;height:174px;display:block}.chart-axis{fill:var(--bd-muted);font-family:inherit;font-size:9px}.chart-grid{stroke:var(--bd-line);stroke-width:1px}.chart-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;padding:4px 14px 14px;display:grid}.chart-legend button{text-align:start;background:0 0;border:1px solid #0000;border-radius:8px;grid-template-columns:14px minmax(0,1fr);align-items:center;gap:2px 6px;padding:4px;font-size:10px;display:grid}.chart-legend button:hover{background:var(--bd-line)}.chart-legend .series-hidden{opacity:.5}.chart-legend .series-hidden>span:nth-child(2){text-decoration:line-through}.history-ranges{flex-wrap:wrap;gap:6px;padding:10px 14px 0;display:flex}.temperature-chart svg{touch-action:pan-y}.temperature-chart svg:focus-visible{outline:2px solid var(--bd-accent);border-radius:8px}.chart-cursor{stroke:var(--bd-muted);stroke-width:1px;stroke-dasharray:3 2}.temperature-plot{position:relative}.chart-inspection{z-index:1;pointer-events:none;border:1px solid var(--bd-line);background:var(--bd-panel);width:min(320px,100% - 24px);box-shadow:var(--bd-shadow);border-radius:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:10px 12px;font-size:10px;display:grid;position:absolute;top:10px;right:12px}.chart-inspection>b{grid-column:1/-1}.chart-inspection>div{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;display:grid}.chart-inspection small{color:var(--bd-muted);grid-column:1/-1}.chart-legend b{overflow-wrap:anywhere;grid-column:2;font-size:11px}.legend-swatch{border-top:2px solid var(--series-color);height:0}.legend-swatch.target{border-top-style:dashed}.printer-event-list{max-height:320px;margin:0;padding:14px;list-style:none;overflow-y:auto}.printer-event-list li{gap:11px;padding:0 0 17px;font-size:11px;display:flex;position:relative}.printer-event-list li:not(:last-child):after{content:\"\";inset-inline-start:3px;background:var(--bd-line);width:1px;position:absolute;top:9px;bottom:0}.event-dot{z-index:1;background:var(--bd-accent);border-radius:50%;flex-shrink:0;width:7px;height:7px;margin-top:4px;position:relative}.printer-event-list .fault .event-dot{background:var(--bd-danger)}.printer-event-list b,.printer-event-list time{overflow-wrap:anywhere;display:block}.printer-event-list time{color:var(--bd-muted);margin-top:4px;font-size:10px}.camera-large{background:radial-gradient(ellipse at center, var(--bd-accent-soft), transparent);position:relative}.camera-large bambu-dashboard-camera{width:100%;height:auto;min-height:120px}.camera-large>.printer-art{max-width:320px;height:200px;margin:auto;display:block}.detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;display:grid}.detail-metrics .metric{background:color-mix(in srgb, var(--bd-panel) 52%, transparent);border-radius:14px;margin:3px;padding:12px 10px}.detail-metrics .metric strong{font-size:20px}.detail-grid .control-divider{margin:12px 0}.detail-grid .control-row{margin:8px 0}.detail-grid .field{margin:10px 0}.detail-grid .ams-grid{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;padding:12px}.detail-grid .spool{padding:12px 10px}.detail-grid .spool-visual{width:52px;height:52px;margin:10px auto}.detail-grid .spool-visual:after{inset:12px}.detail-grid .ams-extra{padding:0 12px 12px}.layout-card-content>.ams-section{margin:0}.metric{padding:16px 18px}.metric .metric-top{color:var(--bd-muted);align-items:center;gap:7px;font-size:11px;display:flex}.metric strong{letter-spacing:-.6px;margin-top:7px;font-size:22px;font-weight:650;display:block}.metric small{color:var(--bd-muted);font-size:11px}.job-name{overflow-wrap:anywhere;margin:8px 0 18px;font-size:19px;font-weight:650;line-height:1.4}.job-top{justify-items:center;gap:12px;margin:0 0 14px;display:grid}.job-cover{aspect-ratio:1;border:1px solid var(--bd-line);background:linear-gradient(145deg, var(--bd-panel), color-mix(in srgb, #b8dcea 10%, var(--bd-panel)));border-radius:18px;flex-shrink:0;width:256px;max-width:100%;height:auto;overflow:hidden}.job-cover[empty]{display:none}.current-job .job-name{width:100%;margin:0;font-size:17px}.current-job .job-summary{margin:12px 0 0}.current-job .job-summary b{overflow-wrap:anywhere}.job-summary{grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;display:grid}.job-summary span{color:var(--bd-muted);font-size:11px;display:block}.job-summary b{margin-top:4px;font-size:15px;display:block}.completion-estimate{gap:4px;margin-top:10px;display:grid}.completion-estimate time{font-size:12px;font-weight:600}.completion-estimate small{color:var(--bd-muted);font-size:11px}.control-row{gap:8px;margin:12px 0;display:flex}.control-row .button{flex:1}.control-divider{background:var(--bd-line);height:1px;margin:19px 0}.field{flex-direction:column;gap:7px;margin:12px 0;font-size:12px;display:flex}.field label,.field>span{color:var(--bd-muted);font-size:11px}input,select{border:1px solid var(--bd-line);background:var(--bd-inset);width:100%;min-width:0;color:var(--bd-text);border-radius:12px;padding:10px 12px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--bd-accent)}.check{align-items:flex-start;gap:9px;margin:12px 0;font-size:12px;display:flex}.check input{flex-shrink:0;margin-top:2px}.light-control{justify-content:space-between;align-items:center;gap:12px;font-size:12px;display:flex}.light-control .button.on{color:var(--bd-accent);border-color:var(--bd-accent)}.helper{color:var(--bd-muted);margin-top:8px;font-size:11px;line-height:1.6}.ams-section{margin-top:18px}.ams-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;padding:20px;display:grid}.spool{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 64%, var(--bd-raised));border-radius:16px;min-width:0;padding:16px 13px 13px;position:relative;box-shadow:inset 0 1px #ffffff20}.spool.active{border-color:color-mix(in srgb, var(--bd-accent) 65%, transparent);background:var(--bd-accent-soft)}.spool-index{color:var(--bd-muted);font-size:10px}.spool-visual{background:repeating-radial-gradient(circle at center, transparent 0 3px, #0002 4px 5px),var(--filament,var(--bd-raised));border:5px solid color-mix(in srgb, var(--filament,var(--bd-muted)) 65%, var(--bd-line));border-radius:50%;width:64px;height:64px;margin:15px auto;position:relative;box-shadow:inset 0 0 0 1px #fff3}.spool-visual:after{content:\"\";background:var(--bd-bg);border:2px solid var(--bd-line);border-radius:50%;position:absolute;inset:18px}.spool h3{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.spool .material{color:var(--bd-muted);margin-top:4px;font-size:10px}.spool .remain{color:var(--bd-muted);margin-top:11px;font-size:11px}.spool .active-label{inset-inline-end:9px;color:var(--bd-accent);font-size:9px;position:absolute;top:12px}.ams-extra{color:var(--bd-muted);flex-wrap:wrap;gap:15px;padding:0 20px 17px;font-size:11px;display:flex}.file-list{margin-top:18px}.file-row{grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:17px;padding:18px 20px;display:grid}.file-row+.file-row{border-top:1px solid var(--bd-line)}.file-preview{border:1px solid var(--bd-line);background:var(--bd-inset);width:64px;height:64px;color:var(--bd-muted);border-radius:16px;place-items:center;display:grid;overflow:hidden}.file-title{overflow-wrap:anywhere;font-size:13px;font-weight:600}.file-meta{color:var(--bd-muted);flex-wrap:wrap;gap:12px;margin-top:5px;font-size:10px;display:flex}.file-actions{flex-wrap:wrap;gap:8px;display:flex}.file-meta .diagnostic-warning{overflow-wrap:anywhere;font-weight:600}[dir=rtl] .temperature-chart svg{direction:ltr}.section-heading{justify-content:space-between;align-items:flex-start;gap:20px;display:flex}.section-heading .description{max-width:700px;margin-top:6px}.search-box{border:1px solid var(--bd-line);background:var(--bd-surface);color:var(--bd-muted);border-radius:16px;align-items:center;gap:10px;margin:18px 0 13px;padding-inline-start:12px;display:flex;box-shadow:0 3px 12px #183c3005}.search-box input{background:0 0;border:0}.parameter-table{border-collapse:collapse;width:100%;font-size:12px}.parameter-table th{text-align:start;color:var(--bd-muted);border-bottom:1px solid var(--bd-line);padding:13px 18px;font-size:10px;font-weight:500}.parameter-table td{vertical-align:top;border-bottom:1px solid var(--bd-line);padding:12px 18px}.parameter-table tr:last-child td{border-bottom:0}.entity-name{font-size:12px;font-weight:550}.entity-id{color:var(--bd-muted);overflow-wrap:anywhere;margin-top:4px;font-size:9px}.entity-value{word-break:break-word;font-weight:650}.parameter-table summary{cursor:pointer;color:var(--bd-muted);font-size:10px}.attribute-grid{grid-template-columns:minmax(80px,auto) minmax(0,1fr);gap:7px 12px;padding:12px 0 0;font-size:10px;display:grid}.attribute-grid dt{color:var(--bd-muted);overflow-wrap:anywhere}.attribute-grid dd{word-break:break-word;white-space:pre-wrap;margin:0}.banner{border:1px solid var(--bd-line);background:var(--bd-surface);border-radius:16px;align-items:flex-start;gap:10px;margin-bottom:18px;padding:13px 15px;font-size:12px;display:flex;box-shadow:0 3px 12px #183c3005}.banner.error{border-color:color-mix(in srgb,var(--bd-danger) 35%,transparent);color:var(--bd-danger)}.banner.notice{border-color:color-mix(in srgb,var(--bd-accent) 35%,transparent)}.banner .copy{overflow-wrap:anywhere;flex:1}.empty{text-align:center;color:var(--bd-muted);padding:48px 25px}.empty .icon{opacity:.7;width:30px;height:30px;margin-bottom:12px}.empty p{margin-bottom:15px;font-size:12px}.overlay{z-index:7;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#0008;place-items:center;padding:20px;display:grid;position:fixed;inset:0}.dialog{background:var(--bd-panel);border:1px solid var(--bd-line);border-radius:24px;width:min(620px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 90px #0005}.dialog .dialog-body{padding:22px}.dialog-target{background:var(--bd-accent-soft);border:1px solid color-mix(in srgb,var(--bd-accent) 25%,transparent);border-radius:10px;justify-content:space-between;gap:16px;margin-bottom:17px;padding:13px 15px;display:flex}.dialog-target span{color:var(--bd-muted);font-size:10px}.dialog-target b{margin-top:3px;font-size:13px;display:block}.dialog-footer{border-top:1px solid var(--bd-line);justify-content:flex-end;gap:10px;padding:16px 22px;display:flex}.camera-picker{width:min(620px,100vw - 24px);max-height:calc(100dvh - 24px);color:var(--bd-text);padding:0}.camera-picker::backdrop{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#0008}.camera-picker .description{margin-bottom:15px}.camera-picker .panel-head h2{align-items:center;gap:8px;display:flex}.camera-picker .field select{width:100%}.camera-setup-empty{border:1px dashed var(--bd-line);color:var(--bd-muted);border-radius:14px;margin:14px 0;padding:15px;font-size:12px}.camera-setup-empty p{margin:7px 0 10px}.two-fields{grid-template-columns:1fr 1fr;gap:15px;display:grid}.progress-caption{color:var(--bd-accent);margin-top:12px;font-size:11px}.mobile-picker{display:none}@media (max-width:1100px){.workspace{grid-template-columns:180px minmax(0,1fr)}.main{padding:24px 20px}.stats{display:none}}@media (max-width:700px){.shell{border-radius:12px}.topbar{padding:14px 17px}.brand-subtitle{font-size:8px}.connection{display:none}.workspace{display:block}.sidebar{display:none}.main{padding:20px 15px}h1{font-size:24px}.page-heading{margin-bottom:16px}.mobile-picker{margin-bottom:15px;display:block}.tabs button{padding:8px;font-size:11px}.tabs .icon{width:15px;height:15px}.file-row{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:15px}.file-preview{width:48px;height:48px}.file-actions{grid-column:2}.parameter-table th,.parameter-table td{padding:11px 10px}.overlay{padding:10px}.two-fields{grid-template-columns:1fr;gap:0}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}@media (max-width:700px){.tabs .icon{display:none}.tabs{gap:2px}}", zn = class extends F {
+// src/ui/pan-tilt.ts
+var Zn = class extends P {
 	constructor(...e) {
-		super(...e), this.entity = "", this._error = "", this._visible = !1, this.generation = 0;
+		super(...e), this.language = "en", this._error = "";
+	}
+	static {
+		this.properties = {
+			hass: { attribute: !1 },
+			registry: { attribute: !1 },
+			source: { attribute: !1 },
+			buttons: { attribute: !1 },
+			language: {},
+			_busy: { state: !0 },
+			_error: { state: !0 }
+		};
+	}
+	createRenderRoot() {
+		return this;
+	}
+	get available() {
+		return this.source.status === "ready" && Nn(this.buttons, this.hass.states, this.registry);
+	}
+	async step(e) {
+		if (this._busy || !this.available) return;
+		let t = this.buttons[e];
+		this._busy = e, this._error = "";
+		try {
+			await this.hass.callService("button", "press", { entity_id: t });
+		} catch (e) {
+			this._error = I(e).message;
+		} finally {
+			this._busy = void 0;
+		}
+	}
+	render() {
+		let e = this.available;
+		return A`<div role="group" class="pan-tilt" dir="ltr" aria-label=${this.source.name} aria-busy=${!!this._busy}>
+      ${kn.map((t) => A`<button type="button" class="icon-button" data-step=${t}
+        aria-label=${X(this.language, t)} title=${X(this.language, t)}
+        ?disabled=${!e || !!this._busy}
+        @keydown=${(e) => {
+			e.repeat && e.preventDefault();
+		}}
+        @click=${() => void this.step(t)}>${Z("arrow")}</button>`)}
+    </div>
+    ${this._error ? A`<div class="ptz-error" role="alert">${X(this.language, "commandFailed")}: ${this._error}</div>` : e ? M : A`<small role="status">${X(this.language, "controls")} · ${X(this.language, "unavailable")}</small>`}`;
+	}
+};
+customElements.define("bambu-pan-tilt", Zn);
+// src/ui/camera-preload.ts
+var Qn = class extends P {
+	constructor(...e) {
+		super(...e), this.entity = "", this.language = "en", this._busy = !1, this._error = "";
 	}
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
 			entity: {},
+			language: {},
+			_enabled: { state: !0 },
+			_busy: { state: !0 },
+			_error: { state: !0 }
+		};
+	}
+	createRenderRoot() {
+		return this;
+	}
+	connectedCallback() {
+		super.connectedCallback(), this.requestUpdate();
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this.session = void 0;
+	}
+	willUpdate() {
+		this.isConnected && this.hass && this.entity && (this.session?.connection !== this.hass.connection || this.session.entity !== this.entity) && (this.session = {
+			connection: this.hass.connection,
+			entity: this.entity
+		}, this._enabled = void 0, this._busy = !1, this.sync());
+	}
+	async sync(e) {
+		if (!this.session || this._busy) return;
+		let t = this.session;
+		this._busy = !0, this._error = "";
+		try {
+			let n = await Hn(this.hass, t.entity, e);
+			this.session === t && (this._enabled = n);
+		} catch (e) {
+			this.session === t && (this._error = I(e).message);
+		} finally {
+			this.session === t && (this._busy = !1);
+		}
+	}
+	render() {
+		let e = X(this.language, "preloadStream");
+		return A`<div class="preload-row">
+        <b>${e}</b>
+        ${this._busy ? A`<span role="status">${X(this.language, this._enabled === void 0 ? "loading" : "saving")}</span>` : M}
+        ${this._enabled === void 0 ? M : A`<button type="button" role="switch" aria-label=${e}
+          aria-checked=${String(this._enabled)} ?disabled=${this._busy || !!this._error}
+          @click=${() => void this.sync(!this._enabled)}></button>`}
+      </div>
+      <p class="helper">${X(this.language, "preloadHelp")}</p>
+      ${this._error ? A`<div role="alert" class="banner error">
+        <span class="copy">${this._error}</span>
+        <button class="button small" type="button" @click=${() => void this.sync()}>${X(this.language, "retry")}</button>
+      </div>` : M}`;
+	}
+};
+customElements.define("bambu-camera-preload", Qn);
+// src/ui/media.ts
+var $n = class extends P {
+	constructor(...e) {
+		super(...e), this.entity = "", this.language = "en", this._error = "", this._visible = !1, this._status = "ready", this.streaming = !1;
+	}
+	static {
+		this.properties = {
+			hass: { attribute: !1 },
+			entity: {},
+			language: {},
 			_error: { state: !0 },
-			_visible: { state: !0 }
+			_visible: { state: !0 },
+			_status: { state: !0 }
 		};
 	}
 	static {
-		this.styles = o`:host{display:block;height:100%;min-height:180px;overflow:hidden} .message{display:grid;place-content:center;height:100%;padding:24px;text-align:center;color:var(--secondary-text-color);font-size:13px} .error{color:var(--error-color,#d25454)} hui-picture-entity-card{height:100%;--ha-card-border-width:0;--ha-card-border-radius:0}`;
+		this.styles = o`
+    :host { display: block; position: relative; height: 100%; min-height: 180px; overflow: hidden;
+      background: #111c1b; --ha-card-background: #111c1b; --card-background-color: #111c1b; }
+    hui-picture-entity-card { height: 100%; --ha-card-border-width: 0; --ha-card-border-radius: 0; }
+    .message { display: grid; place-content: center; height: 100%; padding: 24px; text-align: center; font-size: 13px; }
+    .error { color: var(--error-color, #d25454); overflow-wrap: anywhere; }
+    .loading { pointer-events: none; position: absolute; inset: 0; display: grid; place-items: center; }
+    .loading span { display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; font-size: 12px;
+      border-radius: 18px; background: #0b181ccc; color: white; }
+    .corner { inset: 8px auto auto 8px; }
+    .loading:not(.failed) span::before { content: ''; width: 12px; height: 12px; border: 2px solid #ffffff55;
+      border-top-color: white; border-radius: 50%; animation: rotate 1s linear infinite; }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .loading span::before { animation: none; } }
+  `;
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.observer = new IntersectionObserver(([e]) => {
-			if (this._visible = e.isIntersecting, !e.isIntersecting) {
+			if (this.isConnected && (this._visible = e.isIntersecting, !e.isIntersecting)) {
 				let { width: t, height: n } = e.boundingClientRect;
-				this.card && t > 0 && n > 0 && (this.style.aspectRatio = `${t} / ${n}`), this.card = void 0;
+				this.card && t > 0 && n > 0 && (this.style.aspectRatio = `${t} / ${n}`), this.reset();
 			}
 		}), this.observer.observe(this);
 	}
 	disconnectedCallback() {
-		super.disconnectedCallback(), this.generation++, this.observer?.disconnect(), this.card = void 0, this._visible = !1;
+		super.disconnectedCallback(), this.observer?.disconnect(), this._visible = !1, this.reset();
 	}
-	updated(e) {
-		e.has("entity") && (this.card = void 0, this._error = "", this.style.aspectRatio = ""), this._visible && (this.card ? this.card.hass = this.hass : this.entity && this.hass && !this._error && this.load());
+	reset() {
+		this.session?.abort(), this.session = void 0, this.card = void 0, this._error = "", this._status = "ready";
+	}
+	willUpdate(e) {
+		let t = e.get("hass"), n = In(this.hass?.states[this.entity]);
+		(e.has("entity") || n !== this.streaming || e.has("hass") && t?.connection !== this.hass?.connection) && (this.reset(), this.style.aspectRatio = "", this.streaming = n);
+	}
+	updated() {
+		this._visible && this.isConnected && (this.card ? this.card.hass = this.hass : !this.session && this.entity && this.hass && !this._error && this.load());
 	}
 	async load() {
-		let e = ++this.generation;
+		this.session = new AbortController();
+		let { signal: e } = this.session;
 		try {
 			if (!window.loadCardHelpers) throw Error("Home Assistant card helpers are unavailable.");
 			let t = await window.loadCardHelpers();
-			if (e !== this.generation || !this._visible) return;
-			let n = !!(Number(this.hass?.states[this.entity]?.attributes.supported_features) & 2);
-			this.card = t.createCardElement({
+			if (e.aborted) return;
+			let n = t.createCardElement({
 				type: "picture-entity",
 				entity: this.entity,
-				camera_view: n ? "live" : "auto",
+				camera_view: this.streaming ? "live" : "auto",
 				show_name: !1,
 				show_state: !1
-			}), this.card.hass = this.hass, this.requestUpdate();
+			});
+			this.streaming && (this._status = "connecting", n.addEventListener("camera-stream-status-changed", (e) => {
+				let t = e.detail;
+				this._status = t.unavailable || t.disconnected ? "unavailable" : t.connecting ? "connecting" : "ready";
+			}, { signal: e }), n.addEventListener("load", () => {
+				this._status = "ready";
+			}, { signal: e })), n.hass = this.hass, this.card = n, this.requestUpdate();
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e.aborted || (this._error = I(t).message);
 		}
 	}
 	render() {
-		return this._error ? A`<div class="message error">${this._error}</div>` : this._visible ? this.card || A`<div class="message">Camera · …</div>` : M;
+		if (!this._visible) return M;
+		if (this._error) return A`<div class="message error" role="alert">${this._error}</div>`;
+		let e = this._status === "unavailable";
+		return A`${this.card ?? M}
+      ${this.card && this._status === "ready" ? M : A`
+        <div class="loading ${this.card ? "corner" : ""} ${e ? "failed" : ""}" role="status">
+          <span>${X(this.language, e ? "unavailable" : "loading")}</span>
+        </div>`}`;
 	}
-}, Bn = class extends F {
+}, er = class extends P {
 	constructor(...e) {
 		super(...e), this.path = "", this.entity = "", this.version = "", this.empty = !1, this._url = "", this._error = "";
 	}
@@ -19750,7 +20952,7 @@ var Rn = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd
 		let e = this.request = new AbortController();
 		try {
 			if (this.entity && !/^image\.[a-z0-9_]+$/.test(this.entity)) throw Error("Expected an HA image entity.");
-			let t = this.entity ? `/api/image_proxy/${encodeURIComponent(this.entity)}` : Qt(this.path), n = this.version ? `${t}?v=${encodeURIComponent(this.version)}` : t, r = await this.hass.fetchWithAuth(n, { signal: e.signal });
+			let t = this.entity ? `/api/image_proxy/${encodeURIComponent(this.entity)}` : $t(this.path), n = this.version ? `${t}?v=${encodeURIComponent(this.version)}` : t, r = await this.hass.fetchWithAuth(n, { signal: e.signal });
 			if (!r.ok) {
 				if (this.entity && (r.status === 500 || r.status === 404)) {
 					e.signal.aborted || (this.empty = !0);
@@ -19765,75 +20967,235 @@ var Rn = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd
 			}
 			e.signal.aborted || (this._url = URL.createObjectURL(i));
 		} catch (t) {
-			e.signal.aborted || (this._error = L(t).message);
+			e.signal.aborted || (this._error = I(t).message);
 		}
 	}
 	render() {
 		return this._url ? A`<img src=${this._url} alt="Project preview"/>` : this._error ? A`<span class="error">${this._error}</span>` : this.empty ? A`<slot></slot>` : M;
 	}
 };
-customElements.define("bambu-dashboard-camera", zn), customElements.define("bambu-dashboard-file-image", Bn);
-// src/domain/cameras.ts
-var Vn = /^camera\.[a-z0-9_]+$/;
-function Hn(e) {
-	if (e === null) return {
-		version: 1,
-		entityId: null
-	};
-	if (typeof e != "object" || !e || !("version" in e) || e.version !== 1 || !("entityId" in e) || !(e.entityId === null || typeof e.entityId == "string" && Vn.test(e.entityId))) throw Error("HA returned an unsupported camera source preference.");
-	return {
-		version: 1,
-		entityId: e.entityId
-	};
+customElements.define("bambu-dashboard-camera", $n), customElements.define("bambu-dashboard-file-image", er);
+// src/ui/camera-view.ts
+function tr(e, t) {
+	return X(e, t.status === "missing" ? t.external ? "cameraMissing" : "cameraBuiltinMissing" : t.status);
 }
-function Un(e, t, n, r) {
-	let i = e ? n[e] : void 0, a = r.entities.find((t) => t.entity_id === e), o = i?.attributes.friendly_name;
-	return {
-		entityId: e,
-		name: typeof o == "string" && o.trim() ? o : a?.name || a?.original_name || e || "",
-		external: t,
-		status: a?.disabled_by ? "disabled" : i ? i.state === "unavailable" ? "unavailable" : i.state === "unknown" ? "unknown" : "ready" : "missing",
-		streaming: !!(Number(i?.attributes.supported_features) & 2)
-	};
+function nr(e, t, n) {
+	return t.status === "ready" ? A`<bambu-dashboard-camera .hass=${e} .entity=${t.entityId} .language=${n}></bambu-dashboard-camera>` : A`<div class="camera-source-message" role="status">${Z("camera")}<span>${tr(n, t)}</span><small>${t.name}</small></div>`;
 }
-function Wn(e, t) {
-	let n = new Set(t.entities.filter((e) => $e(e.platform)).map((e) => e.entity_id));
-	return Object.keys(e).filter((e) => Vn.test(e) && !n.has(e)).map((n) => Un(n, !0, e, t)).filter((e) => e.status !== "disabled").sort((e, t) => e.name.localeCompare(t.name) || e.entityId.localeCompare(t.entityId));
+function rr(e, t = !1) {
+	return A`<div class="camera-setup-empty">
+    <b>${X(e, t ? "studioAllAdded" : "cameraNone")}</b>
+    <p>${X(e, "cameraSetupHelp")}</p>
+    <a href="/config/integrations/dashboard" target="_blank" rel="noopener">${X(e, "cameraSetupLink")} ↗</a>
+  </div>`;
 }
-function Gn(e, t, n, r) {
-	return Un(t.entityId ?? e.camera?.entry.entity_id, t.entityId !== null, n, r);
-}
-// src/ha/user-data.ts
-async function Kn(e, t) {
-	let n = await e.callWS({
-		type: "frontend/get_user_data",
-		key: t
-	});
-	if (typeof n != "object" || !n || !Object.hasOwn(n, "value")) throw Error("HA returned an invalid frontend user-data response.");
-	return n.value;
-}
-async function qn(e, t, n) {
-	await e.callWS({
-		type: "frontend/set_user_data",
-		key: t,
-		value: n
-	});
-}
-// src/ha/cameras.ts
-var Jn = class {
+// src/ui/studio-cameras.ts
+var ir = class {
 	constructor(e) {
-		this.hass = e;
+		this.host = e, this.error = "", this.saving = !1, e.addController(this);
+	}
+	hostDisconnected() {
+		this.session = void 0;
+	}
+	hostUpdate() {
+		let e = this.host.hass;
+		!e || this.session?.connection === e.connection && this.session.panel === e.panelUrl || (this.session = {
+			connection: e.connection,
+			panel: e.panelUrl,
+			client: new Un(e, e.panelUrl)
+		}, this.preference = void 0, this.draft = void 0, this.saving = !1, this.load(this.session));
+	}
+	hostUpdated() {
+		let e = this.host.renderRoot.querySelector(".studio-picker");
+		e && !e.open && e.showModal(), e || (this.draft = void 0);
 	}
 	async load(e) {
-		return Hn(await Kn(this.hass, this.key(e)));
+		this.error = "", this.host.requestUpdate();
+		try {
+			let t = await e.client.load();
+			this.session === e && (this.preference = t);
+		} catch (t) {
+			this.session === e && (this.error = I(t).message);
+		} finally {
+			this.session === e && this.host.requestUpdate();
+		}
 	}
-	async save(e, t) {
-		await qn(this.hass, this.key(e), Hn(t));
+	edit(e) {
+		this.saving || (this.draft = e, this.error = "", this.host.requestUpdate());
 	}
-	key(e) {
-		return `bambu_dashboard.camera_source.v1.${e}`;
+	async save(e) {
+		if (this.saving || !this.session) return;
+		let t = this.session;
+		this.saving = !0, this.error = "", this.host.requestUpdate();
+		try {
+			let n = await t.client.save(e);
+			if (this.session !== t) return;
+			this.preference = n, this.draft = void 0;
+		} catch (e) {
+			this.session === t && (this.error = I(e).message);
+		} finally {
+			this.session === t && (this.saving = !1, this.host.requestUpdate());
+		}
 	}
-}, Yn = class extends F {
+	render(e, t, n) {
+		let r = n.studio_camera, i = (t) => X(e, t), a = this.host.hass, o = this.preference === null ? r ? [{ entityId: r }] : [] : this.preference?.cameras;
+		return {
+			actions: A`
+      ${this.error && !this.draft ? A`<div class="banner error" role="alert">
+        <span class="copy">${i("cameraLoadError")}: ${this.error}</span>
+        <button class="button small" @click=${() => void this.load(this.session)}>${i("retry")}</button>
+      </div>` : M}
+      <button class="button small studio-add" ?disabled=${!o || this.saving}
+        @click=${() => this.edit({
+				editing: !1,
+				entityId: "",
+				name: ""
+			})}>${Z("cameraAdd")}${i("studioAdd")}</button>
+      ${this.draft && o ? this.picker(this.draft, o, t, e) : M}`,
+			tiles: o ? Ke(o, (e) => e.entityId, (r) => {
+				let o = Ln(r.entityId, !0, a.states, t), s = r.name || o.name, c = `studio-${r.entityId}`, l = n.studio_ptz?.[r.entityId];
+				return A`<article class="panel studio-camera">
+        <div class="studio-view" id=${c} popover="auto">
+          <div class="panel-head"><h2>${Z("camera")} ${s}</h2>
+            <button class="icon-button studio-edit" aria-label=${i("studioEdit") + " · " + s} title=${i("studioEdit")}
+              ?disabled=${this.saving} @click=${() => this.edit({
+					editing: !0,
+					entityId: r.entityId,
+					name: r.name || ""
+				})}>${Z("edit")}</button>
+            <button class="button small studio-toggle" popovertarget=${c}>
+              <span class="studio-expand">${Z("expand")}${i("layoutExpand")}</span>
+              <span class="studio-close">${Z("close")}${i("close")}</span>
+            </button>
+          </div>
+          <div class="camera-large" inert>${nr(a, o, e)}</div>
+          ${l ? A`<bambu-pan-tilt .hass=${a} .registry=${t} .language=${e}
+            .source=${o} .buttons=${l}></bambu-pan-tilt>` : M}
+        </div>
+      </article>`;
+			}) : M
+		};
+	}
+	picker(e, t, n, r) {
+		let i = (e) => X(r, e), a = this.host.hass, o = Rn(a.states, n), s = new Set(t.map((e) => e.entityId)), c = o.filter((e) => !s.has(e.entityId)), l = e.entityId ? Ln(e.entityId, !0, a.states, n) : void 0, u = c.some((t) => t.entityId === e.entityId), d = i(e.editing ? "studioEdit" : "studioAdd");
+		return A`<dialog class="dialog camera-picker studio-picker" aria-label=${d}
+      @cancel=${(e) => {
+			e.preventDefault(), this.edit();
+		}}
+      @click=${(e) => {
+			e.target === e.currentTarget && this.edit();
+		}}>
+      <form @submit=${(n) => {
+			if (n.preventDefault(), e.removing) {
+				this.save(t.filter((t) => t.entityId !== e.entityId));
+				return;
+			}
+			if (!e.editing && !u) return;
+			let r = {
+				entityId: e.entityId,
+				name: e.name.trim()
+			};
+			this.save(e.editing ? t.map((t) => t.entityId === e.entityId ? r : t) : [...t, r]);
+		}}>
+        <div class="panel-head"><h2>${Z("camera")}${d}</h2>
+          <button type="button" class="icon-button" aria-label=${i("close")} ?disabled=${this.saving} @click=${() => this.edit()}>${Z("close")}</button>
+        </div>
+        <div class="dialog-body">
+          ${e.editing ? A`<div class="dialog-target"><div><span>${e.removing ? i("studioRemove") : i("cameraSource")}</span>
+            <b>${l?.name}</b><small>${e.entityId}</small></div></div>` : c.length ? A`<label class="field"><span>${i("cameraSource")}</span>
+              <select data-value=${e.entityId} ?disabled=${this.saving} @change=${(t) => this.edit({
+			...e,
+			entityId: t.target.value,
+			name: ""
+		})}>
+                <option value="" disabled>—</option>
+                ${l && !u ? A`<option disabled value=${e.entityId}>${e.entityId}</option>` : M}
+                ${c.map((e) => A`<option value=${e.entityId}>${e.name} · ${e.entityId}${e.status === "ready" ? "" : " · " + tr(r, e)}</option>`)}
+              </select></label>` : rr(r, o.length > 0)}
+          ${!e.editing && l ? A`<div class="camera-large studio-preview" inert>
+            ${u ? nr(a, l, r) : A`<p role="alert">${i("cameraMissing")}</p>`}
+          </div>` : M}
+          ${!e.removing && (e.editing || u) ? A`<label class="field"><span>${i("title")}</span>
+            <input type="text" placeholder=${l?.name || ""} .value=${e.name} ?disabled=${this.saving}
+              @input=${(t) => {
+			e.name = t.target.value;
+		}}>
+          </label>` : M}
+          <p class="helper">${i("studioAccount")}</p>
+          ${e.editing && !e.removing && l?.streaming && a.user?.is_admin ? A`<bambu-camera-preload .hass=${a} .entity=${e.entityId} .language=${r}></bambu-camera-preload>` : M}
+          ${this.error ? A`<div role="alert" class="banner error"><span class="copy">${this.error}</span></div>` : M}
+        </div>
+        <div class="dialog-footer">
+          ${e.editing && !e.removing ? A`<button type="button" class="button danger studio-remove" ?disabled=${this.saving}
+            @click=${() => this.edit({
+			...e,
+			removing: !0
+		})}>${i("studioRemove")}</button>` : M}
+          <button type="button" class="button" ?disabled=${this.saving} @click=${() => this.edit()}>${i("cancel")}</button>
+          ${e.editing || c.length ? A`<button type="submit" class="button ${e.removing ? "danger" : "primary"}"
+            ?disabled=${this.saving || !e.editing && !u}>${i(this.saving ? "saving" : e.removing ? "studioRemove" : "cameraSave")}</button>` : M}
+        </div>
+      </form>
+    </dialog>`;
+	}
+};
+// src/ui/select-values.ts
+function ar(e) {
+	for (let t of e.querySelectorAll("select[data-value]")) {
+		let e = t.dataset.value;
+		t.value !== e && (t.value = e);
+	}
+}
+// src/ui/entity-value.ts
+function or(e, t) {
+	let n = at(t);
+	if (n !== "ready") return X(e, n);
+	let r = t.state.attributes.unit_of_measurement;
+	return `${t.state.state}${r ? ` ${String(r)}` : ""}`;
+}
+var sr = {
+	running: "running",
+	prepare: "prepare",
+	pause: "pause",
+	finish: "finish",
+	failed: "failed",
+	idle: "idle",
+	offline: "offline",
+	unavailable: "unavailable",
+	unknown: "unknown",
+	error: "reportedFault",
+	processing: "processing",
+	"self-testing": "selfTesting",
+	stopped: "stopped"
+};
+function cr(e, t) {
+	return Object.hasOwn(sr, t) ? X(e, sr[t]) : t;
+}
+var lr = {
+	idle: "idle",
+	offline: "offline",
+	printing: "running",
+	paused_user: "pause",
+	auto_bed_leveling: "stageLeveling",
+	heatbed_preheating: "stageBedHeating",
+	heating_hotend: "stageNozzleHeating",
+	changing_filament: "stageChangingFilament",
+	filament_loading: "stageLoading",
+	filament_unloading: "stageUnloading",
+	homing_toolhead: "stageHoming",
+	cleaning_nozzle_tip: "stageCleaning",
+	calibrating_extrusion: "stageFlowCalibration",
+	calibrating_extrusion_flow: "stageFlowCalibration",
+	paused_filament_runout: "stageRunout",
+	cooling_nozzle: "stageNozzleCooling"
+};
+function ur(e, t) {
+	if (at(t) !== "ready") return or(e, t);
+	let n = t.state.state;
+	return lr[n] ? X(e, lr[n]) : n;
+}
+// src/ui/styles.css?inline
+var dr = ":host{color:var(--primary-text-color,#e8eeec);--bd-accent:#00ae42;--bd-accent-soft:color-mix(in srgb, var(--bd-accent) 12%, transparent);--bd-bg:var(--primary-background-color,#101716);--bd-panel:var(--card-background-color,#19211f);--bd-raised:var(--secondary-background-color,#202a27);--bd-text:var(--primary-text-color,#e8eeec);--bd-muted:var(--secondary-text-color,#93a49d);--bd-line:color-mix(in srgb, var(--bd-text) 7%, transparent);--bd-surface:color-mix(in srgb, var(--bd-panel) 86%, transparent);--bd-inset:color-mix(in srgb, var(--bd-panel) 62%, var(--bd-raised));--bd-card-radius:22px;--bd-shadow:0 8px 28px #183c3010, 0 1px 3px #183c3006, inset 0 1px 0 #ffffff24;--bd-danger:var(--error-color,#db6e67);font-family:var(--paper-font-body1_-_font-family,Inter, ui-sans-serif, system-ui, sans-serif);font-size:14px;line-height:1.5;display:block}*{box-sizing:border-box}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--bd-accent);outline-offset:3px}button,input,select{-webkit-tap-highlight-color:transparent}a{color:var(--bd-accent)}.shell{background:radial-gradient(ellipse at 0% 0%, #b8dcea40, transparent 55%), radial-gradient(ellipse at 100% 100%, #ffd8b838, transparent 55%), radial-gradient(ellipse at 70% 0%, #c3ead529, transparent 45%), var(--bd-bg);border:1px solid var(--bd-line);border-radius:28px;min-height:460px;overflow:hidden}.topbar{background:color-mix(in srgb, var(--bd-panel) 58%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd-line);justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:17px 28px;display:flex}.brand{align-items:center;gap:12px;display:flex}.brand-mark{background:linear-gradient(145deg, var(--bd-accent), color-mix(in srgb, var(--bd-accent) 80%, #07562b));color:#062b14;border-radius:13px;place-items:center;width:37px;height:37px;display:grid;box-shadow:0 5px 14px #00ae4224}.brand-title{letter-spacing:-.4px;font-size:16px;font-weight:750}.brand-subtitle,.eyebrow{color:var(--bd-muted);letter-spacing:1.6px;text-transform:uppercase;font-size:10px;font-weight:650}.top-actions{align-items:center;gap:12px;display:flex}.connection{color:var(--bd-muted);align-items:center;gap:7px;font-size:11px;display:flex}.dot{background:var(--bd-muted);border-radius:50%;flex-shrink:0;width:7px;height:7px}.dot.running,.dot.ready,.dot.finish{background:var(--bd-accent)}.dot.pause,.dot.prepare,.dot.processing,.dot.self-testing{background:#d8ac5b}.dot.failed,.dot.error{background:var(--bd-danger)}.workspace{grid-template-columns:216px minmax(0,1fr);display:grid}.sidebar{border-inline-end:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 34%, transparent);padding:25px 13px}.sidebar-label{color:var(--bd-muted);letter-spacing:1.6px;text-transform:uppercase;margin:5px 12px 12px;font-size:10px;font-weight:700}.sidebar button{text-align:start;background:0 0;border:1px solid #0000;border-radius:15px;align-items:center;gap:10px;width:100%;padding:11px 12px;display:flex}.sidebar button:hover{background:var(--bd-line)}.sidebar button.selected{background:color-mix(in srgb, var(--bd-accent) 12%, var(--bd-surface));border-color:color-mix(in srgb, var(--bd-accent) 12%, transparent);color:var(--bd-accent);box-shadow:0 3px 10px #183c3005}.sidebar .icon{flex-shrink:0;width:18px;height:18px}.sidebar .printer-link{margin-top:5px}.sidebar .printer-link .dot{margin-inline-start:auto}.sidebar .name{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.sidebar .model{color:var(--bd-muted);font-size:11px;display:block}.sidebar-rule{background:var(--bd-line);height:1px;margin:20px 10px}.sidebar-foot{color:var(--bd-muted);margin:28px 12px 0;font-size:11px}.main{min-width:0;padding:29px 30px 35px}.page-heading{justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px;display:flex}h1{letter-spacing:-1.1px;overflow-wrap:anywhere;margin:7px 0 8px;font-size:28px;font-weight:720;line-height:1.2}h2{letter-spacing:-.3px;margin:0;font-size:16px}h3{margin:0;font-size:13px}p{margin:0}.muted{color:var(--bd-muted)}.description{color:var(--bd-muted);font-size:12px}.ha-name{overflow-wrap:anywhere;margin-bottom:5px}.stats{flex-wrap:wrap;gap:8px;margin-top:4px;display:flex}.stat{border:1px solid var(--bd-line);background:var(--bd-surface);color:var(--bd-muted);white-space:nowrap;border-radius:14px;padding:8px 13px;font-size:11px;box-shadow:0 3px 12px #183c3005}.stat b{color:var(--bd-text);margin-inline-end:4px;font-size:15px}.stat.stat-alert,.stat.stat-alert b{color:var(--bd-danger)}.fleet-toolbar,.fleet-filters{flex-wrap:wrap;align-items:center;gap:8px;display:flex}.fleet-toolbar{margin-bottom:18px}.fleet-toolbar .banner{margin:0}.studio-add{color:var(--bd-accent);margin-inline-start:auto}.fleet-filters b{background:var(--bd-line);border-radius:6px;min-width:18px;padding:0 4px}.button.selected{color:var(--bd-accent);border-color:var(--bd-accent);background:var(--bd-accent-soft)}.tile-health{flex-wrap:wrap;gap:8px;margin:12px 20px 0;display:flex}.tile-diagnostics{overflow-wrap:anywhere;border:1px solid var(--bd-line);background:var(--bd-line);min-width:0;color:var(--bd-muted);text-align:start;border-radius:10px;flex:130px;align-items:center;gap:7px;padding:7px 9px;font-size:10px;display:flex}.connection-settings{min-width:0;color:var(--bd-text);background:var(--bd-inset);border:1px solid var(--bd-line);overflow-wrap:anywhere;border-radius:10px;justify-content:center;align-items:center;gap:6px;padding:7px 9px;font-size:11px;font-weight:600;text-decoration:none;display:flex}.connection-settings .icon{width:14px;height:14px}.connection-settings:hover,.connection-settings:focus-visible{border-color:var(--bd-accent)}.device-readings .connection-settings{width:-moz-fit-content;width:fit-content;max-width:100%;margin-top:5px}.tile-diagnostics .icon{width:14px;height:14px}.tile-diagnostics .icon:last-child{margin-inline-start:auto}.tile-diagnostics.clear{background:var(--bd-accent-soft);color:var(--bd-accent)}.tile-diagnostics.fault{color:var(--bd-danger);background:color-mix(in srgb, var(--bd-danger) 9%, transparent)}.tabs{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 48%, transparent);border-radius:16px;gap:4px;width:-moz-fit-content;width:fit-content;max-width:100%;margin-bottom:22px;padding:5px;display:flex;overflow-x:auto}.tabs button{color:var(--bd-muted);white-space:nowrap;background:0 0;border:0;border-radius:11px;align-items:center;gap:7px;padding:9px 12px;font-size:12px;display:flex}.tabs button.active{background:var(--bd-accent-soft);color:var(--bd-accent)}.icon{vertical-align:middle;flex-shrink:0;width:19px;height:19px;display:inline-block}.icon-button{background:var(--bd-surface);border:1px solid var(--bd-line);border-radius:50%;place-items:center;width:35px;height:35px;display:inline-grid;box-shadow:0 3px 10px #183c3008}.icon-button:hover{background:var(--bd-line)}.button{border:1px solid var(--bd-line);background:var(--bd-inset);border-radius:12px;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:12px;font-weight:600;display:inline-flex;box-shadow:0 2px 6px #183c3005}.button.primary{background:linear-gradient(145deg, var(--bd-accent), color-mix(in srgb, var(--bd-accent) 86%, #087a32));color:#052b12;border-color:#0000;box-shadow:0 4px 12px #00ae421c}.button.danger{color:var(--bd-danger);background:color-mix(in srgb, var(--bd-danger) 8%, transparent);border-color:color-mix(in srgb, var(--bd-danger) 28%, transparent)}.button.small{padding:7px 10px;font-size:11px}.panel{background:var(--bd-surface);border:1px solid var(--bd-line);border-radius:var(--bd-card-radius);box-shadow:var(--bd-shadow);overflow:hidden}.panel-head{background:linear-gradient(110deg, color-mix(in srgb, var(--bd-panel) 36%, transparent), transparent);border-bottom:1px solid var(--bd-line);justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;display:flex}.panel-body{padding:20px}.printer-grid{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px;display:grid}.studio-camera{align-self:start;min-width:0;display:grid}.studio-camera:before{content:\"\";aspect-ratio:16/9;grid-area:1/1;align-self:start;width:100%;margin-top:68px}.studio-view{background:var(--bd-panel);width:100%;min-width:0;color:var(--bd-text);border:0;grid-area:1/1;margin:0;padding:0;position:relative;inset:auto}.studio-view:not(:popover-open){display:block}.studio-view:popover-open{border-radius:var(--bd-card-radius);width:min(98vw,174.222dvh);max-height:98dvh;margin:auto;position:fixed;inset:0;box-shadow:0 20px 90px #0005}.studio-view::backdrop{background:#08100edb}.studio-view h2{overflow-wrap:anywhere;align-items:center;gap:8px;min-width:0;display:flex}.studio-view .panel-head{gap:8px;padding:16px 14px}.studio-edit{z-index:2;flex-shrink:0;margin-inline-start:auto;position:relative}.studio-edit .icon{width:16px;height:16px}.studio-view:popover-open .studio-edit{display:none}.studio-picker .dialog-footer{flex-wrap:wrap}.studio-picker .studio-remove{margin-inline-end:auto}.studio-picker .dialog-target{overflow-wrap:anywhere}.studio-preview{border-radius:14px;overflow:hidden}.studio-picker .helper{margin:14px 0}bambu-camera-preload{border-top:1px solid var(--bd-line);padding-top:14px;display:block}.preload-row{align-items:center;gap:10px;font-size:13px;display:flex}.preload-row b{overflow-wrap:anywhere;margin-inline-end:auto}.preload-row [role=status]{color:var(--bd-muted);font-size:11px}.preload-row [role=switch]{background:var(--bd-muted);border:0;border-radius:14px;flex:none;width:44px;height:26px;padding:3px}.preload-row [role=switch]:before{content:\"\";background:#fff;border-radius:50%;width:20px;height:20px;display:block}.preload-row [aria-checked=true]{background:var(--bd-accent)}.preload-row [aria-checked=true]:before{margin-inline-start:auto}.studio-view:popover-open .panel-head{z-index:1;background:0 0;border:0;justify-content:flex-end;align-items:flex-start;padding:10px;position:absolute;inset:0}.studio-view:popover-open h2{display:none}.studio-toggle{max-width:45%}.studio-toggle span{overflow-wrap:anywhere}.studio-toggle:after{content:\"\";z-index:1;cursor:zoom-in;position:absolute;inset:0}.studio-view:popover-open .studio-toggle:after{cursor:zoom-out}bambu-pan-tilt{z-index:2;background:var(--bd-panel);justify-items:center;gap:6px;padding:10px;display:grid;position:relative}.pan-tilt{gap:10px;display:flex}.pan-tilt .icon-button{touch-action:manipulation;width:44px;height:44px}.pan-tilt .icon-button:active{background:var(--bd-accent-soft);color:var(--bd-accent)}.pan-tilt [data-step=left] .icon{transform:rotate(180deg)}.pan-tilt [data-step=up] .icon{transform:rotate(-90deg)}.pan-tilt [data-step=down] .icon{transform:rotate(90deg)}.ptz-error{color:var(--bd-danger);overflow-wrap:anywhere;font-size:12px}.studio-view:popover-open bambu-pan-tilt{color:#fff;background:#101716d9;border-radius:24px;max-width:100%;padding:6px;position:absolute;bottom:8px;left:50%;transform:translate(-50%)}.studio-view:popover-open .pan-tilt .icon-button{background:#ffffff20}.studio-toggle span{align-items:center;gap:6px;display:inline-flex}:is(.studio-view:not(:popover-open) .studio-close,.studio-view:popover-open .studio-expand){display:none}.printer-card{transition:border-color .15s,box-shadow .15s}.printer-card:hover{border-color:color-mix(in srgb, var(--bd-accent) 24%, var(--bd-line));box-shadow:0 12px 32px #183c3016,inset 0 1px #ffffff24}.printer-card .card-heading{text-align:start;background:0 0;border:0;align-items:center;gap:10px;width:100%;padding:18px 20px 0;display:flex}.machine-badge{border:1px solid var(--bd-line);background:var(--bd-inset);width:36px;height:36px;color:var(--bd-muted);border-radius:12px;place-items:center;display:grid}.card-heading .heading-copy{flex:1;min-width:0}.card-heading .heading-copy b{text-overflow:ellipsis;white-space:nowrap;font-size:14px;display:block;overflow:hidden}.card-heading small{color:var(--bd-muted);font-size:10px}.status{border:1px solid var(--bd-line);white-space:nowrap;border-radius:999px;align-items:center;gap:6px;padding:5px 9px;font-size:10px;display:inline-flex}.status.running,.status.finish{color:var(--bd-accent);background:var(--bd-accent-soft);border-color:#0000}.status.pause,.status.prepare,.status.processing,.status.self-testing{color:#d8ac5b}.status.failed,.status.error{color:var(--bd-danger)}.tile-media{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;padding:14px 14px 10px;display:grid}.tile-media:has(.camera-off.tile){grid-template-columns:minmax(0,1fr);position:relative}.tile-media bambu-printer-camera:has(.camera-off.tile){z-index:1;position:absolute;inset-block-start:23px;inset-inline-end:23px}.camera-off .button{background:var(--bd-panel)}.camera-off.detail{justify-content:center;padding:12px;display:flex}.preview{background:radial-gradient(ellipse at center, var(--bd-accent-soft), transparent 72%);border-radius:16px;place-items:center;height:208px;display:grid;position:relative;overflow:hidden}.preview bambu-dashboard-camera{width:100%;position:absolute;inset:0}bambu-printer-camera{min-width:0;display:block}.camera-source-tile .camera-source-entry{top:9px;z-index:1;background:var(--bd-panel);padding:5px 8px;font-size:10px;position:absolute;inset-inline-end:9px;box-shadow:0 3px 12px #0002}.camera-source-entry .icon{width:14px;height:14px}.camera-source-message{text-align:center;min-height:180px;color:var(--bd-muted);overflow-wrap:anywhere;align-content:center;justify-items:center;gap:8px;padding:48px 14px 28px;font-size:12px;display:grid}.camera-source-message.error{color:var(--bd-danger)}.camera-source-caption{color:var(--bd-muted);border-top:1px solid var(--bd-line);overflow-wrap:anywhere;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 14px;font-size:10px;display:flex}.camera-source-caption b{color:var(--bd-accent)}.camera-source-caption small{margin-inline-start:auto}.project-preview{border:1px solid var(--bd-line);background:linear-gradient(145deg, color-mix(in srgb, var(--bd-accent) 4%, var(--bd-panel)), color-mix(in srgb, #b8dcea 12%, var(--bd-panel)));border-radius:16px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;height:208px;display:grid;position:relative;overflow:hidden}.project-preview bambu-dashboard-file-image{padding:8px 8px 32px}.project-preview bambu-dashboard-file-image[empty]{grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;padding:0;display:grid}.preview-empty{width:100%;min-width:0;color:var(--bd-muted);text-align:center;overflow-wrap:anywhere;justify-items:center;gap:10px;padding:12px 12px 32px;font-size:11px;display:grid}.preview-empty span{max-width:100%}.printer-art{width:90%;max-width:320px;height:100%;color:var(--bd-muted)}.preview-caption{inset-inline-start:10px;text-overflow:ellipsis;white-space:nowrap;background:var(--bd-surface);border:1px solid var(--bd-line);max-width:calc(100% - 20px);color:var(--bd-muted);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:4px 8px;font-size:9px;position:absolute;bottom:9px;overflow:hidden}.tile-content{padding:4px 20px 20px}.task-line{align-items:center;gap:9px;margin-bottom:15px;display:flex}.task-line .icon{color:var(--bd-muted);width:15px;height:15px}.task-line span{text-overflow:ellipsis;white-space:nowrap;font-size:12px;overflow:hidden}.progress-label{color:var(--bd-muted);justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:11px;display:flex}.progress-label strong{color:var(--bd-accent);font-size:13px}.progress-track{background:var(--bd-line);border-radius:4px;height:5px;overflow:hidden}.progress-fill{height:100%;width:var(--progress,0%);background:var(--bd-accent);border-radius:inherit;transition:width .3s}.tile-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr));gap:10px;margin:18px 0 14px;display:grid}.tile-metrics span{color:var(--bd-muted);font-size:10px;display:block}.tile-metrics strong{margin-top:3px;font-size:13px;font-weight:600;display:block}.tile-footer{border-top:1px solid var(--bd-line);justify-content:space-between;align-items:flex-end;gap:12px;padding-top:14px;display:flex}.tile-footer>.button{flex-shrink:0}.filament-groups{flex-wrap:wrap;flex:1;gap:8px;min-width:0;display:flex}.filament-group{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 54%, transparent);border-radius:14px;flex-direction:column;gap:8px;max-width:100%;padding:9px 11px;display:flex}.filament-source{color:var(--bd-muted);overflow-wrap:anywhere;align-items:center;gap:5px;font-size:10px;font-weight:600;display:inline-flex}.filament-source .icon{width:13px;height:13px}.filament-dots{align-items:center;gap:5px;display:flex}.filament-dot{border:2px solid var(--bd-line);background:var(--filament,transparent);border-radius:50%;width:15px;height:15px;box-shadow:0 1px 3px #183c3012}.filament-dot.active{outline:1px solid var(--bd-accent);outline-offset:2px}.detail-grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));grid-auto-rows:1px;grid-auto-flow:dense;align-items:start;gap:14px;display:grid}.detail-grid>*{align-self:start;min-width:0;margin:0}bambu-detail-layout{display:block;container:detail-layout/inline-size}@container detail-layout (width>=654px){.layout-wide{grid-column:span 2}}.layout-revealed{border-radius:var(--bd-card-radius);outline:2px solid var(--bd-accent);outline-offset:3px}.layout-options{flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 7px 10px;font-size:10px;display:flex}.layout-options label{align-items:center;gap:5px;display:inline-flex}.layout-options select{border-radius:8px;width:auto;margin-inline-start:auto;padding:5px 7px;font-size:10px}.layout-summary{background:var(--bd-surface);color:var(--bd-muted);border-radius:12px;padding:15px;font-size:11px}.layout-fold-toggle{border:1px solid var(--bd-line);background:var(--bd-surface);width:100%;box-shadow:var(--bd-shadow);text-align:start;border-radius:16px;justify-content:space-between;align-items:center;gap:8px;padding:14px;font-size:12px;display:flex}.layout-fold-toggle span{color:var(--bd-accent);white-space:nowrap;font-size:10px}.layout-toolbar{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;display:flex}.layout-caption{gap:3px;min-width:0;font-size:12px;font-weight:600;display:grid}.layout-caption small{color:var(--bd-muted);font-size:10px;font-weight:400}.layout-actions{flex-wrap:wrap;gap:8px;display:flex}.layout-help{color:var(--bd-muted);margin:0 0 14px;font-size:12px}.layout-item{position:relative}.layout-card-content{min-width:0}.layout-card-content>bambu-completion-notifications{margin:0}.layout-editing .layout-card{border:1px dashed color-mix(in srgb, var(--bd-accent) 40%, transparent);border-radius:calc(var(--bd-card-radius) + 6px);background:var(--bd-accent-soft);padding:6px}.layout-handlebar{align-items:center;gap:4px;margin:0 0 6px;display:flex}.layout-grip{min-width:0;color:var(--bd-text);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:start;background:0 0;border:0;flex:1;align-items:center;gap:7px;padding:7px;font-size:12px;display:flex}.layout-grip span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.layout-step{background:var(--bd-surface);border:0;border-radius:9px;flex-shrink:0;width:30px;height:30px}.layout-editing .layout-card-content{pointer-events:none}.layout-item[data-layout-dragging]{border-radius:calc(var(--bd-card-radius) + 6px);outline:2px dashed var(--bd-accent);outline-offset:-2px;background:var(--bd-accent-soft)}.layout-card:popover-open{pointer-events:none;max-width:none;max-height:none;color:var(--bd-text);background:var(--bd-panel);margin:0;position:fixed;inset:auto;overflow:visible;box-shadow:0 18px 48px #183c3038}.layout-card:popover-open .layout-grip{cursor:grabbing}.detail-grid .panel-head{padding:12px 14px}.detail-grid .panel-head h2{align-items:center;gap:7px;font-size:13px;display:flex}.detail-grid .panel-body{padding:14px}bambu-printer-diagnostics,bambu-printer-history{min-width:0;display:block}.job-stage{background:var(--bd-accent-soft);border-radius:10px;justify-content:space-between;gap:10px;margin-bottom:12px;padding:8px 10px;font-size:11px;display:flex}.job-stage span{color:var(--bd-muted)}.job-stage b{color:var(--bd-accent);overflow-wrap:anywhere}.panel-note{color:var(--bd-muted);border-top:1px solid var(--bd-line);overflow-wrap:anywhere;margin:0;padding:10px 14px;font-size:10px}.diagnostic-state{background:var(--bd-line);color:var(--bd-muted);border-radius:999px;padding:4px 8px;font-size:10px}.diagnostic-state.clear{color:var(--bd-accent);background:var(--bd-accent-soft)}.diagnostic-state.alert,.diagnostic-warning{color:var(--bd-danger)}.diagnostic-body{padding:2px 14px;font-size:12px}.diagnostic-group{padding:12px 0}.diagnostic-group+.diagnostic-group{border-top:1px solid var(--bd-line)}.diagnostic-group-title{flex-wrap:wrap;justify-content:space-between;gap:8px;display:flex}.printer-alert{background:color-mix(in srgb, var(--bd-danger) 6%, var(--bd-panel));border:1px solid color-mix(in srgb, var(--bd-danger) 20%, transparent);overflow-wrap:anywhere;border-radius:12px;margin-top:10px;padding:10px}.printer-alert p{margin:7px 0}.printer-alert a,.printer-alert small{font-size:11px}.alert-severity{color:var(--bd-muted);margin-inline-start:8px;font-size:10px}.device-readings{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:14px;display:grid}.device-readings div{min-width:0}.device-readings dt{color:var(--bd-muted);font-size:10px}.device-readings dd{overflow-wrap:anywhere;margin:4px 0 0;font-size:12px;font-weight:600}.history-meta{color:var(--bd-muted);padding:9px 14px 0;font-size:10px}.history-empty{text-align:center;min-height:140px;color:var(--bd-muted);place-content:center;gap:10px;padding:22px 14px;font-size:12px;display:grid}.history-empty small{font-size:10px}.history-error{color:var(--bd-danger);overflow-wrap:anywhere;gap:7px;padding:12px 14px;font-size:11px;display:grid}.history-error .button{justify-self:start}.temperature-chart{padding:5px 10px 0}.temperature-chart svg{width:100%;height:174px;display:block}.chart-axis{fill:var(--bd-muted);font-family:inherit;font-size:9px}.chart-grid{stroke:var(--bd-line);stroke-width:1px}.chart-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;padding:4px 14px 14px;display:grid}.chart-legend button{text-align:start;background:0 0;border:1px solid #0000;border-radius:8px;grid-template-columns:14px minmax(0,1fr);align-items:center;gap:2px 6px;padding:4px;font-size:10px;display:grid}.chart-legend button:hover{background:var(--bd-line)}.chart-legend .series-hidden{opacity:.5}.chart-legend .series-hidden>span:nth-child(2){text-decoration:line-through}.history-ranges{flex-wrap:wrap;gap:6px;padding:10px 14px 0;display:flex}.temperature-chart svg{touch-action:pan-y}.temperature-chart svg:focus-visible{outline:2px solid var(--bd-accent);border-radius:8px}.chart-cursor{stroke:var(--bd-muted);stroke-width:1px;stroke-dasharray:3 2}.temperature-plot{position:relative}.chart-inspection{z-index:1;pointer-events:none;border:1px solid var(--bd-line);background:var(--bd-panel);width:min(320px,100% - 24px);box-shadow:var(--bd-shadow);border-radius:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:10px 12px;font-size:10px;display:grid;position:absolute;top:10px;right:12px}.chart-inspection>b{grid-column:1/-1}.chart-inspection>div{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;display:grid}.chart-inspection small{color:var(--bd-muted);grid-column:1/-1}.chart-legend b{overflow-wrap:anywhere;grid-column:2;font-size:11px}.legend-swatch{border-top:2px solid var(--series-color);height:0}.legend-swatch.target{border-top-style:dashed}.printer-event-list{max-height:320px;margin:0;padding:14px;list-style:none;overflow-y:auto}.printer-event-list li{gap:11px;padding:0 0 17px;font-size:11px;display:flex;position:relative}.printer-event-list li:not(:last-child):after{content:\"\";inset-inline-start:3px;background:var(--bd-line);width:1px;position:absolute;top:9px;bottom:0}.event-dot{z-index:1;background:var(--bd-accent);border-radius:50%;flex-shrink:0;width:7px;height:7px;margin-top:4px;position:relative}.printer-event-list .fault .event-dot{background:var(--bd-danger)}.printer-event-list b,.printer-event-list time{overflow-wrap:anywhere;display:block}.printer-event-list time{color:var(--bd-muted);margin-top:4px;font-size:10px}.camera-large{background:radial-gradient(ellipse at center, var(--bd-accent-soft), transparent);position:relative}.camera-large bambu-dashboard-camera{width:100%;height:auto;min-height:120px}.camera-large>.printer-art{max-width:320px;height:200px;margin:auto;display:block}.detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;display:grid}.detail-metrics .metric{background:color-mix(in srgb, var(--bd-panel) 52%, transparent);border-radius:14px;margin:3px;padding:12px 10px}.detail-metrics .metric strong{font-size:20px}.detail-grid .control-divider{margin:12px 0}.detail-grid .control-row{margin:8px 0}.detail-grid .field{margin:10px 0}.detail-grid .ams-grid{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;padding:12px}.detail-grid .spool{padding:12px 10px}.detail-grid .spool-visual{width:52px;height:52px;margin:10px auto}.detail-grid .spool-visual:after{inset:12px}.detail-grid .ams-extra{padding:0 12px 12px}.layout-card-content>.ams-section{margin:0}.metric{padding:16px 18px}.metric .metric-top{color:var(--bd-muted);align-items:center;gap:7px;font-size:11px;display:flex}.metric strong{letter-spacing:-.6px;margin-top:7px;font-size:22px;font-weight:650;display:block}.metric small{color:var(--bd-muted);font-size:11px}.job-name{overflow-wrap:anywhere;margin:8px 0 18px;font-size:19px;font-weight:650;line-height:1.4}.job-top{justify-items:center;gap:12px;margin:0 0 14px;display:grid}.job-cover{aspect-ratio:1;border:1px solid var(--bd-line);background:linear-gradient(145deg, var(--bd-panel), color-mix(in srgb, #b8dcea 10%, var(--bd-panel)));border-radius:18px;flex-shrink:0;width:256px;max-width:100%;height:auto;overflow:hidden}.job-cover[empty]{display:none}.current-job .job-name{width:100%;margin:0;font-size:17px}.current-job .job-summary{margin:12px 0 0}.current-job .job-summary b{overflow-wrap:anywhere}.job-summary{grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;display:grid}.job-summary span{color:var(--bd-muted);font-size:11px;display:block}.job-summary b{margin-top:4px;font-size:15px;display:block}.completion-estimate{gap:4px;margin-top:10px;display:grid}.completion-estimate time{font-size:12px;font-weight:600}.completion-estimate small{color:var(--bd-muted);font-size:11px}.control-row{gap:8px;margin:12px 0;display:flex}.control-row .button{flex:1}.control-divider{background:var(--bd-line);height:1px;margin:19px 0}.field{flex-direction:column;gap:7px;margin:12px 0;font-size:12px;display:flex}.field label,.field>span{color:var(--bd-muted);font-size:11px}input,select{border:1px solid var(--bd-line);background:var(--bd-inset);width:100%;min-width:0;color:var(--bd-text);border-radius:12px;padding:10px 12px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--bd-accent)}.check{align-items:flex-start;gap:9px;margin:12px 0;font-size:12px;display:flex}.check input{flex-shrink:0;margin-top:2px}.light-control{justify-content:space-between;align-items:center;gap:12px;font-size:12px;display:flex}.light-control .button.on{color:var(--bd-accent);border-color:var(--bd-accent)}.helper{color:var(--bd-muted);margin-top:8px;font-size:11px;line-height:1.6}.ams-section{margin-top:18px}.ams-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;padding:20px;display:grid}.spool{border:1px solid var(--bd-line);background:color-mix(in srgb, var(--bd-panel) 64%, var(--bd-raised));border-radius:16px;min-width:0;padding:16px 13px 13px;position:relative;box-shadow:inset 0 1px #ffffff20}.spool.active{border-color:color-mix(in srgb, var(--bd-accent) 65%, transparent);background:var(--bd-accent-soft)}.spool-index{color:var(--bd-muted);font-size:10px}.spool-visual{background:repeating-radial-gradient(circle at center, transparent 0 3px, #0002 4px 5px),var(--filament,var(--bd-raised));border:5px solid color-mix(in srgb, var(--filament,var(--bd-muted)) 65%, var(--bd-line));border-radius:50%;width:64px;height:64px;margin:15px auto;position:relative;box-shadow:inset 0 0 0 1px #fff3}.spool-visual:after{content:\"\";background:var(--bd-bg);border:2px solid var(--bd-line);border-radius:50%;position:absolute;inset:18px}.spool h3{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.spool .material{color:var(--bd-muted);margin-top:4px;font-size:10px}.spool .remain{color:var(--bd-muted);margin-top:11px;font-size:11px}.spool .active-label{inset-inline-end:9px;color:var(--bd-accent);font-size:9px;position:absolute;top:12px}.ams-extra{color:var(--bd-muted);flex-wrap:wrap;gap:15px;padding:0 20px 17px;font-size:11px;display:flex}.file-list{margin-top:18px}.file-row{grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:17px;padding:18px 20px;display:grid}.file-row+.file-row{border-top:1px solid var(--bd-line)}.file-preview{border:1px solid var(--bd-line);background:var(--bd-inset);width:64px;height:64px;color:var(--bd-muted);border-radius:16px;place-items:center;display:grid;overflow:hidden}.file-title{overflow-wrap:anywhere;font-size:13px;font-weight:600}.file-meta{color:var(--bd-muted);flex-wrap:wrap;gap:12px;margin-top:5px;font-size:10px;display:flex}.file-actions{flex-wrap:wrap;gap:8px;display:flex}.file-meta .diagnostic-warning{overflow-wrap:anywhere;font-weight:600}[dir=rtl] .temperature-chart svg{direction:ltr}.section-heading{justify-content:space-between;align-items:flex-start;gap:20px;display:flex}.section-heading .description{max-width:700px;margin-top:6px}.search-box{border:1px solid var(--bd-line);background:var(--bd-surface);color:var(--bd-muted);border-radius:16px;align-items:center;gap:10px;margin:18px 0 13px;padding-inline-start:12px;display:flex;box-shadow:0 3px 12px #183c3005}.search-box input{background:0 0;border:0}.parameter-table{border-collapse:collapse;width:100%;font-size:12px}.parameter-table th{text-align:start;color:var(--bd-muted);border-bottom:1px solid var(--bd-line);padding:13px 18px;font-size:10px;font-weight:500}.parameter-table td{vertical-align:top;border-bottom:1px solid var(--bd-line);padding:12px 18px}.parameter-table tr:last-child td{border-bottom:0}.entity-name{font-size:12px;font-weight:550}.entity-id{color:var(--bd-muted);overflow-wrap:anywhere;margin-top:4px;font-size:9px}.entity-value{word-break:break-word;font-weight:650}.parameter-table summary{cursor:pointer;color:var(--bd-muted);font-size:10px}.attribute-grid{grid-template-columns:minmax(80px,auto) minmax(0,1fr);gap:7px 12px;padding:12px 0 0;font-size:10px;display:grid}.attribute-grid dt{color:var(--bd-muted);overflow-wrap:anywhere}.attribute-grid dd{word-break:break-word;white-space:pre-wrap;margin:0}.banner{border:1px solid var(--bd-line);background:var(--bd-surface);border-radius:16px;align-items:flex-start;gap:10px;margin-bottom:18px;padding:13px 15px;font-size:12px;display:flex;box-shadow:0 3px 12px #183c3005}.banner.error{border-color:color-mix(in srgb,var(--bd-danger) 35%,transparent);color:var(--bd-danger)}.banner.notice{border-color:color-mix(in srgb,var(--bd-accent) 35%,transparent)}.banner .copy{overflow-wrap:anywhere;flex:1}.empty{text-align:center;color:var(--bd-muted);padding:48px 25px}.empty .icon{opacity:.7;width:30px;height:30px;margin-bottom:12px}.empty p{margin-bottom:15px;font-size:12px}.overlay{z-index:7;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#0008;place-items:center;padding:20px;display:grid;position:fixed;inset:0}.dialog{background:var(--bd-panel);border:1px solid var(--bd-line);border-radius:24px;width:min(620px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 90px #0005}.dialog .dialog-body{padding:22px}.dialog-target{background:var(--bd-accent-soft);border:1px solid color-mix(in srgb,var(--bd-accent) 25%,transparent);border-radius:10px;justify-content:space-between;gap:16px;margin-bottom:17px;padding:13px 15px;display:flex}.dialog-target span{color:var(--bd-muted);font-size:10px}.dialog-target b{margin-top:3px;font-size:13px;display:block}.dialog-footer{border-top:1px solid var(--bd-line);justify-content:flex-end;gap:10px;padding:16px 22px;display:flex}.camera-picker{width:min(620px,100vw - 24px);max-height:calc(100dvh - 24px);color:var(--bd-text);padding:0}.camera-picker::backdrop{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#0008}.camera-picker .description{margin-bottom:15px}.camera-picker .panel-head h2{align-items:center;gap:8px;display:flex}.camera-picker .field select{width:100%}.camera-setup-empty{border:1px dashed var(--bd-line);color:var(--bd-muted);border-radius:14px;margin:14px 0;padding:15px;font-size:12px}.camera-setup-empty p{margin:7px 0 10px}.two-fields{grid-template-columns:1fr 1fr;gap:15px;display:grid}.progress-caption{color:var(--bd-accent);margin-top:12px;font-size:11px}.mobile-picker{display:none}@media (max-width:1100px){.workspace{grid-template-columns:180px minmax(0,1fr)}.main{padding:24px 20px}.stats{display:none}}@media (max-width:700px){.shell{border-radius:12px}.topbar{padding:14px 17px}.brand-subtitle{font-size:8px}.connection{display:none}.workspace{display:block}.sidebar{display:none}.main{padding:20px 15px}h1{font-size:24px}.page-heading{margin-bottom:16px}.mobile-picker{margin-bottom:15px;display:block}.tabs button{padding:8px;font-size:11px}.tabs .icon{width:15px;height:15px}.file-row{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:15px}.file-preview{width:48px;height:48px}.file-actions{grid-column:2}.parameter-table th,.parameter-table td{padding:11px 10px}.overlay{padding:10px}.two-fields{grid-template-columns:1fr;gap:0}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}@media (max-width:700px){.tabs .icon{display:none}.tabs{gap:2px}}", fr = "none", pr = (e) => e?.hidden ? fr : e?.entityId || "", mr = class extends P {
 	constructor(...e) {
 		super(...e), this.language = "en", this.variant = "tile", this._loading = !1, this._saving = !1, this._error = "", this._open = !1, this._choice = "", this.generation = 0;
 	}
@@ -19868,7 +21230,7 @@ var Jn = class {
 		}, this._preference = void 0, this._choice = "", this._open = !1, this._saving = !1, this.load(++this.generation));
 	}
 	updated() {
-		Mn(this);
+		ar(this);
 		let e = this.querySelector("dialog");
 		e && !e.open && e.showModal();
 	}
@@ -19876,43 +21238,47 @@ var Jn = class {
 		return X(this.language, e);
 	}
 	get options() {
-		return this.hass && this.registry ? Wn(this.hass.states, this.registry) : [];
+		return this.hass && this.registry ? Rn(this.hass.states, this.registry) : [];
 	}
 	get source() {
-		return this.hass && this.printer && this.registry && this._preference ? Gn(this.printer, this._preference, this.hass.states, this.registry) : void 0;
+		return this.hass && this.printer && this.registry && this._preference && !this._preference.hidden ? zn(this.printer, this._preference, this.hass.states, this.registry) : void 0;
 	}
 	async load(e = this.generation) {
 		let t = this.hass, n = this.printer.id;
 		this._loading = !0, this._error = "";
 		try {
-			let r = await new Jn(t).load(n);
+			let r = await new Wn(t).load(n);
 			if (e !== this.generation) return;
-			this._preference = r, this._choice = r.entityId || "";
+			this._preference = r, this._choice = pr(r);
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
 	}
 	openPicker() {
-		this._choice = this._preference?.entityId || "", this._preference && (this._error = ""), this._open = !0;
+		this._choice = pr(this._preference), this._preference && (this._error = ""), this._open = !0;
 	}
 	closePicker() {
 		this._saving || (this._open = !1);
 	}
 	async save() {
 		if (this._saving || !this._preference) return;
-		let e = this.generation, t = this.printer.id, n = {
+		let e = this.generation, t = this.printer.id, n = this._choice === fr ? {
+			version: 1,
+			entityId: null,
+			hidden: !0
+		} : {
 			version: 1,
 			entityId: this._choice || null
 		};
 		this._saving = !0, this._error = "";
 		try {
 			if (n.entityId && !this.options.some((e) => e.entityId === n.entityId)) throw Error(this.t("cameraSelectionMissing"));
-			if (await new Jn(this.hass).save(t, n), e !== this.generation) return;
+			if (await new Wn(this.hass).save(t, n), e !== this.generation) return;
 			this._preference = n, this._open = !1;
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._saving = !1);
 		}
@@ -19921,14 +21287,14 @@ var Jn = class {
 		return A`<button class="button small camera-source-entry" aria-label=${`${this.t("externalCamera")} · ${this.printer?.name || ""}`} ?disabled=${this._loading} @click=${() => this.openPicker()}>${Z("camera")}${this.t(this.source?.external ? "cameraChange" : "externalCamera")}</button>`;
 	}
 	picture(e) {
-		return this._loading || !e && !this._error ? A`<div class="camera-source-message" role="status">${this.t("loading")}</div>` : e ? e.status === "ready" ? A`<bambu-dashboard-camera .hass=${this.hass} .entity=${e.entityId}></bambu-dashboard-camera>` : A`<div class="camera-source-message" role="status">${Z("camera")}<span>${this.status(e)}</span><small>${e.name}</small></div>` : A`<div class="camera-source-message error" role="alert">${this.t("cameraLoadError")}: ${this._error}<button class="button small" @click=${() => void this.load()}>${this.t("retry")}</button></div>`;
+		return this._loading || !e && !this._error ? A`<div class="camera-source-message" role="status">${this.t("loading")}</div>` : e ? nr(this.hass, e, this.language) : A`<div class="camera-source-message error" role="alert">${this.t("cameraLoadError")}: ${this._error}<button class="button small" @click=${() => void this.load()}>${this.t("retry")}</button></div>`;
 	}
 	status(e) {
-		return e.status === "missing" ? this.t(e.external ? "cameraMissing" : "cameraBuiltinMissing") : this.t(e.status === "ready" ? "ready" : e.status);
+		return tr(this.language, e);
 	}
 	picker() {
 		if (!this._open) return M;
-		let e = this.options, t = this._choice && !e.some((e) => e.entityId === this._choice), n = t && this.hass && this.printer && this.registry ? Gn(this.printer, {
+		let e = this.options, t = this._choice && this._choice !== fr && !e.some((e) => e.entityId === this._choice), n = t && this.hass && this.printer && this.registry ? zn(this.printer, {
 			version: 1,
 			entityId: this._choice
 		}, this.hass.states, this.registry) : void 0;
@@ -19945,22 +21311,25 @@ var Jn = class {
 			this._choice = e.target.value, this._error = "";
 		}}>
           <option value="">${this.t("builtinCamera")}</option>
+          <option value=${fr}>${this.t("noCamera")}</option>
           ${t ? A`<option value=${this._choice} disabled>${this._choice} · ${n ? this.status(n) : this.t("cameraMissing")}</option>` : M}
           ${e.map((e) => A`<option value=${e.entityId}>${e.name} · ${e.entityId}${e.status === "ready" ? "" : ` · ${this.status(e)}`}</option>`)}
         </select></label>
-        ${e.length ? M : A`<div class="camera-setup-empty"><b>${this.t("cameraNone")}</b><p>${this.t("cameraSetupHelp")}</p><a href="/config/integrations/dashboard" target="_blank" rel="noopener">${this.t("cameraSetupLink")} ↗</a></div>`}
+        ${e.length ? M : rr(this.language)}
         <p class="helper">${this.t("cameraAccountHelp")}</p>
       </div><div class="dialog-footer"><button class="button" ?disabled=${this._saving} @click=${() => this.closePicker()}>${this.t("cancel")}</button><button class="button primary" ?disabled=${this._loading || this._saving || !this._preference} @click=${() => void this.save()}>${this.t(this._saving ? "saving" : "cameraSave")}</button></div>
     </div></dialog>`;
 	}
 	render() {
+		if (this._preference?.hidden) return A`<div class="camera-off ${this.variant}"><button class="button small camera-source-entry"
+        @click=${() => this.openPicker()}>${Z("camera")}${this.t("cameraSource")}</button></div>${this.picker()}`;
 		let e = this.source, t = this.t(e ? e.external ? "externalCamera" : "builtinCamera" : this._error ? "cameraLoadError" : "loading"), n = e ? e.external ? "external" : "builtin" : "pending";
 		return this.variant === "detail" ? A`<section class="panel camera-panel"><div class="panel-head"><h2>${Z("camera")} ${this.t("camera")}</h2>${this.entry()}</div><div class="camera-large" data-camera-kind=${n}>${this.picture(e)}</div><div class="camera-source-caption"><b>${t}</b><span>${e?.name || ""}</span><small>${e?.status === "ready" ? this.t(e.streaming ? "live" : "snapshot") : e ? this.status(e) : ""}</small></div></section>${this.picker()}` : A`<div class="preview camera-source-tile" aria-label=${this.t("camera")} data-camera-kind=${n}>${this.picture(e)}${this.entry()}<span class="preview-caption" title=${e?.name || ""}>${t}${e?.external ? ` · ${e.name}` : ""}</span></div>${this.picker()}`;
 	}
 };
-customElements.define("bambu-printer-camera", Yn);
+customElements.define("bambu-printer-camera", mr);
 // src/ui/diagnostics.ts
-var Xn = [
+var hr = [
 	{
 		key: "online",
 		label: "deviceOnline",
@@ -19995,7 +21364,16 @@ var Xn = [
 		key: "total_usage_hours",
 		label: "estimatedUsage"
 	}
-], Zn = class extends F {
+];
+function gr(e, t, n) {
+	if (!n?.is_admin) return M;
+	let r = it(e);
+	if (!r) return M;
+	let i = X(t, "connectionSettings");
+	return A`<a class="connection-settings" aria-label=${i + " · " + e.name}
+    href=${"/config/integrations/integration/bambu_lab?config_entry=" + r}>${Z("tune")}<span>${i}</span></a>`;
+}
+var _r = class extends P {
 	constructor(...e) {
 		super(...e), this.language = "en", this.variant = "alerts";
 	}
@@ -20003,6 +21381,7 @@ var Xn = [
 		this.properties = {
 			printer: { attribute: !1 },
 			language: { attribute: !1 },
+			user: { attribute: !1 },
 			variant: {}
 		};
 	}
@@ -20013,10 +21392,10 @@ var Xn = [
 		return X(this.language, e);
 	}
 	deviceValue(e) {
-		let t = gn(this.printer, e.key, e.domain);
-		if (rt(t) !== "ready") return Nn(this.language, t);
+		let t = yn(this.printer, e.key, e.domain);
+		if (at(t) !== "ready") return or(this.language, t);
 		if (e.domain === "binary_sensor") {
-			let n = _n(t);
+			let n = bn(t);
 			return n === null ? `${this.t("unknown")} · ${t.state.state}` : e.key === "online" ? this.t(n ? "online" : "offline") : this.t(n ? "firmwareAvailable" : "firmwareNoUpdate");
 		}
 		let n = t.state.state, r = {
@@ -20028,12 +21407,22 @@ var Xn = [
 			hardened_steel: "hardenedSteel",
 			stainless_steel: "stainlessSteel"
 		};
-		return r[n] ? this.t(r[n]) : Nn(this.language, t);
+		return r[n] ? this.t(r[n]) : or(this.language, t);
 	}
 	render() {
 		if (!this.printer) return M;
-		if (this.variant === "device") return A`<section class="panel device-health"><div class="panel-head"><h2>${Z("connection")} ${this.t("deviceHealth")}</h2><span class="description">${this.printer.model}</span></div><dl class="device-readings">${Xn.map((e) => A`<div><dt>${this.t(e.label)}</dt><dd>${this.deviceValue(e)}</dd></div>`)}</dl><p class="panel-note">${this.t("usageEstimateHelp")}</p></section>`;
-		let { groups: e, status: t, errorCode: n } = Sn(this.printer);
+		if (this.variant === "device") {
+			let e = this.printer;
+			return A`<section class="panel device-health">
+        <div class="panel-head"><h2>${Z("connection")} ${this.t("deviceHealth")}</h2><span class="description">${e.model}</span></div>
+        <dl class="device-readings">${hr.map((t) => A`<div><dt>${this.t(t.label)}</dt>
+          <dd>${this.deviceValue(t)}
+            ${t.key === "mqtt_mode" ? gr(e, this.language, this.user) : M}
+          </dd></div>`)}</dl>
+        <p class="panel-note">${this.t("usageEstimateHelp")}</p>
+      </section>`;
+		}
+		let { groups: e, status: t, errorCode: n } = Tn(this.printer);
 		return A`<section class="panel alerts-panel"><div class="panel-head"><h2>${Z("alert")} ${this.t("alerts")}</h2><span class="diagnostic-state ${t}">${this.t({
 			offline: "alertsOffline",
 			alert: "alertsActive",
@@ -20051,9 +21440,9 @@ var Xn = [
     </div><p class="panel-note">${this.t(this.printer.platform === "ha_creality_ws" ? "crealityAlerts" : "alertsScopeHelp")}</p></section>`;
 	}
 };
-customElements.define("bambu-printer-diagnostics", Zn);
+customElements.define("bambu-printer-diagnostics", _r);
 // src/domain/history.ts
-function Qn(e, t) {
+function vr(e, t) {
 	return (t === "temperature" ? [
 		"nozzle_temp",
 		"target_nozzle_temp",
@@ -20065,12 +21454,12 @@ function Qn(e, t) {
 		"print_error"
 	]).map((t, n) => ({
 		key: t,
-		entity: gn(e, t, t === "hms_errors" || t === "print_error" ? "binary_sensor" : "sensor"),
+		entity: yn(e, t, t === "hms_errors" || t === "print_error" ? "binary_sensor" : "sensor"),
 		color: n < 2 ? "var(--bd-accent)" : "var(--bd-chart-secondary, #438bcc)",
 		target: t.startsWith("target_")
 	}));
 }
-function $n(e, t) {
+function yr(e, t) {
 	if (!Array.isArray(e)) throw Error("HA returned an invalid history response.");
 	let n = new Map(t.map((e) => [e, []]));
 	for (let t of e) {
@@ -20092,12 +21481,12 @@ function $n(e, t) {
 	for (let e of n.values()) e.sort((e, t) => e.time - t.time);
 	return n;
 }
-function er(e) {
+function br(e) {
 	if (!e.state.trim() || e.state === "unknown" || e.state === "unavailable") return null;
 	let t = Number(e.state);
 	return Number.isFinite(t) ? e.unit === "°C" ? t : e.unit === "°F" ? (t - 32) * 5 / 9 : e.unit === "K" ? t - 273.15 : null : null;
 }
-function tr(e, t) {
+function xr(e, t) {
 	let n = 0, r = e.length;
 	for (; n < r;) {
 		let i = Math.floor((n + r) / 2);
@@ -20105,11 +21494,11 @@ function tr(e, t) {
 	}
 	return e[n - 1];
 }
-function nr(e, t, n) {
+function Sr(e, t, n) {
 	let r = [], i = [];
 	for (let a of e) {
 		if (a.time > n) continue;
-		let e = er(a);
+		let e = br(a);
 		e === null ? (i.length && r.push(i), i = []) : i.push({
 			time: Math.max(t, a.time),
 			value: e
@@ -20120,13 +21509,13 @@ function nr(e, t, n) {
 		value: i.at(-1).value
 	}), r.push(i)), r;
 }
-function rr(e, t, n, r) {
+function Cr(e, t, n, r) {
 	let i = [];
 	for (let a of e) {
 		if (!a.entity) continue;
 		let e;
 		for (let o of t.get(a.entity.entry.entity_id) || []) {
-			let t = a.entity.entry.platform === "ha_creality_ws" ? Qe(o.state) : o.state;
+			let t = a.entity.entry.platform === "ha_creality_ws" ? $e(o.state) : o.state;
 			t !== e && (o.time >= n && o.time <= r && i.push({
 				...o,
 				state: t,
@@ -20138,7 +21527,7 @@ function rr(e, t, n, r) {
 	return i.sort((e, t) => t.time - e.time || e.entityId.localeCompare(t.entityId));
 }
 // src/ha/history.ts
-var ir = class {
+var wr = class {
 	constructor(e) {
 		this.hass = e;
 	}
@@ -20151,14 +21540,14 @@ var ir = class {
 			end_time: new Date(n).toISOString(),
 			significant_changes_only: "0"
 		});
-		return r === "events" && (a.set("no_attributes", "1"), a.set("skip_initial_state", "1")), $n(await this.hass.callApi("GET", `history/period/${encodeURIComponent(new Date(t).toISOString())}?${a}`), e);
+		return r === "events" && (a.set("no_attributes", "1"), a.set("skip_initial_state", "1")), yr(await this.hass.callApi("GET", `history/period/${encodeURIComponent(new Date(t).toISOString())}?${a}`), e);
 	}
-}, ar = 36e5, or = 6e4, sr = 36, cr = 12, lr = {
+}, Tr = 36e5, Er = 6e4, Dr = 36, Or = 12, kr = {
 	nozzle_temp: "nozzle",
 	target_nozzle_temp: "targetNozzle",
 	bed_temp: "bed",
 	target_bed_temp: "targetBed"
-}, ur = class extends F {
+}, Ar = class extends P {
 	constructor(...e) {
 		super(...e), this.language = "en", this.variant = "temperature", this.now = Date.now(), this._loading = !1, this._error = "", this._start = 0, this._end = 0, this._hours = 1, this._hiddenSeries = /* @__PURE__ */ new Set(), this._chartWidth = 320, this.generation = 0;
 	}
@@ -20195,7 +21584,7 @@ var ir = class {
 		return X(this.language, e);
 	}
 	get specs() {
-		return this.printer ? Qn(this.printer, this.variant) : [];
+		return this.printer ? vr(this.printer, this.variant) : [];
 	}
 	get entityIds() {
 		return this.specs.filter(({ entity: e }) => e && !e.entry.disabled_by).map(({ entity: e }) => e.entry.entity_id);
@@ -20211,18 +21600,18 @@ var ir = class {
 		(this.context?.connection !== this.hass.connection || this.context.signature !== t) && (this.context = {
 			connection: this.hass.connection,
 			signature: t
-		}, this.generation++, this._records = void 0, this._loading = !1, this._error = "", this._end = 0, this._cursor = void 0, this.requestedMinute = void 0), this.entityIds.length && !this._loading && this.requestedMinute !== Math.floor(this.now / or) && this.load();
+		}, this.generation++, this._records = void 0, this._loading = !1, this._error = "", this._end = 0, this._cursor = void 0, this.requestedMinute = void 0), this.entityIds.length && !this._loading && this.requestedMinute !== Math.floor(this.now / Er) && this.load();
 	}
 	async load() {
 		if (!this.isConnected || this._loading || !this.hass || !this.entityIds.length) return;
-		let e = this.generation, t = this.hass, n = this.variant, r = this.now, i = r - (n === "temperature" ? this._hours : 24) * ar, a = this.entityIds;
-		this.requestedMinute = Math.floor(this.now / or), this._loading = !0, this._error = "";
+		let e = this.generation, t = this.hass, n = this.variant, r = this.now, i = r - (n === "temperature" ? this._hours : 24) * Tr, a = this.entityIds;
+		this.requestedMinute = Math.floor(this.now / Er), this._loading = !0, this._error = "";
 		try {
-			let o = await new ir(t).read(a, i, r, n);
+			let o = await new wr(t).read(a, i, r, n);
 			if (e !== this.generation) return;
 			this._records = o, this._start = i, this._end = r;
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
@@ -20243,15 +21632,15 @@ var ir = class {
 		return new Intl.NumberFormat(this.language, { maximumFractionDigits: 1 }).format(e);
 	}
 	inspect(e) {
-		let t = e.currentTarget.getBoundingClientRect(), n = ((e.clientX - t.left) / t.width * this._chartWidth - sr) / (this._chartWidth - sr - cr);
+		let t = e.currentTarget.getBoundingClientRect(), n = ((e.clientX - t.left) / t.width * this._chartWidth - Dr) / (this._chartWidth - Dr - Or);
 		this._cursor = this._start + Math.max(0, Math.min(1, n)) * (this._end - this._start);
 	}
 	inspectKey(e) {
 		let t = {
 			ArrowLeft: -6e4,
-			ArrowRight: or,
+			ArrowRight: Er,
 			PageDown: -36e5,
-			PageUp: ar
+			PageUp: Tr
 		};
 		if (!(e.key in t) && !["Home", "End"].includes(e.key)) return;
 		e.preventDefault();
@@ -20268,7 +21657,7 @@ var ir = class {
 			return {
 				...e,
 				points: t,
-				segments: nr(t, this._start, this._end)
+				segments: Sr(t, this._start, this._end)
 			};
 		});
 		if (!e.some((e) => e.segments.length)) return this.empty("noTemperatureHistory");
@@ -20277,7 +21666,7 @@ var ir = class {
 			let e = Math.max(Math.abs(r) * .05, 1);
 			r -= e, i += e;
 		}
-		let a = this._chartWidth - cr, o = (e) => sr + (e - this._start) / (this._end - this._start) * (a - sr), s = (e) => 145 - (e - r) / (i - r) * 124, c = this._cursor === void 0 ? void 0 : Math.max(this._start, Math.min(this._end, this._cursor));
+		let a = this._chartWidth - Or, o = (e) => Dr + (e - this._start) / (this._end - this._start) * (a - Dr), s = (e) => 145 - (e - r) / (i - r) * 124, c = this._cursor === void 0 ? void 0 : Math.max(this._start, Math.min(this._end, this._cursor));
 		return A`<div class="temperature-plot">${n.length ? A`<div class="temperature-chart">${ge`<svg viewBox=${`0 0 ${this._chartWidth} 174`} role="slider" tabindex="0" aria-label=${this.t("temperatureChartLabel")} aria-valuemin=${this._start} aria-valuemax=${this._end} aria-valuenow=${c ?? this._end} aria-valuetext=${this.time(c ?? this._end, !0)} @pointerdown=${(e) => this.inspect(e)} @pointermove=${(e) => this.inspect(e)} @pointerleave=${(e) => {
 			e.pointerType === "mouse" && (this._cursor = void 0);
 		}} @pointercancel=${() => {
@@ -20290,18 +21679,18 @@ var ir = class {
 			r,
 			(r + i) / 2,
 			i
-		].map((e) => ge`<line x1=${sr} x2=${a} y1=${s(e)} y2=${s(e)} class="chart-grid"></line><text x="30" y=${s(e) + 4} text-anchor="end" class="chart-axis">${this.number(e)}</text>`)}
+		].map((e) => ge`<line x1=${Dr} x2=${a} y1=${s(e)} y2=${s(e)} class="chart-grid"></line><text x="30" y=${s(e) + 4} text-anchor="end" class="chart-axis">${this.number(e)}</text>`)}
       ${t.map((e) => e.segments.map((t) => ge`<path d=${t.map((e, t) => `${t ? "L" : "M"}${o(e.time).toFixed(2)},${s(e.value).toFixed(2)}`).join(" ")} fill="none" stroke=${e.color} stroke-width=${e.target ? "1.5" : "2"} stroke-dasharray=${e.target ? "4 3" : "none"}></path>`))}
       ${c === void 0 ? M : ge`<line class="chart-cursor" x1=${o(c)} x2=${o(c)} y1="21" y2="145"></line>`}
-      <text x=${sr} y="166" class="chart-axis">${this.time(this._start, this._hours > 1)}</text><text x=${a} y="166" text-anchor="end" class="chart-axis">${this.time(this._end, this._hours > 1)}</text>
+      <text x=${Dr} y="166" class="chart-axis">${this.time(this._start, this._hours > 1)}</text><text x=${a} y="166" text-anchor="end" class="chart-axis">${this.time(this._end, this._hours > 1)}</text>
     </svg`}</div>` : A`<div class="history-empty">${this.t(t.length ? "noTemperatureHistory" : "chartAllHidden")}</div>`}
     ${c !== void 0 && t.length ? A`<div class="chart-inspection" role="status"><b>${this.time(c, !0)}</b>${t.map((e) => {
-			let t = tr(e.points, c), n = t ? er(t) : null;
-			return A`<div><span>${this.t(lr[e.key])}</span><b>${n === null ? this.t("noRecordedValue") : `${this.number(n)} °C`}</b><small>${t ? `${this.t("chartSampleAt")} ${this.time(t.time, !0)}` : this.t("noRecordedValue")}</small></div>`;
+			let t = xr(e.points, c), n = t ? br(t) : null;
+			return A`<div><span>${this.t(kr[e.key])}</span><b>${n === null ? this.t("noRecordedValue") : `${this.number(n)} °C`}</b><small>${t ? `${this.t("chartSampleAt")} ${this.time(t.time, !0)}` : this.t("noRecordedValue")}</small></div>`;
 		})}</div>` : M}</div>
     <div class="chart-legend">${e.map((e) => {
-			let t = e.points.at(-1), n = t ? er(t) : null;
-			return A`<button class=${this._hiddenSeries.has(e.key) ? "series-hidden" : ""} aria-pressed=${!this._hiddenSeries.has(e.key)} aria-label=${`${this.t("chartToggle")} ${this.t(lr[e.key])}`} @click=${() => this.toggleSeries(e.key)}><span class="legend-swatch ${e.target ? "target" : ""}" style=${`--series-color:${e.color}`}></span><span>${this.t(lr[e.key])}</span><b>${n === null ? this.t(e.entity ? "noRecordedValue" : "unsupported") : `${this.number(n)} °C`}</b></button>`;
+			let t = e.points.at(-1), n = t ? br(t) : null;
+			return A`<button class=${this._hiddenSeries.has(e.key) ? "series-hidden" : ""} aria-pressed=${!this._hiddenSeries.has(e.key)} aria-label=${`${this.t("chartToggle")} ${this.t(kr[e.key])}`} @click=${() => this.toggleSeries(e.key)}><span class="legend-swatch ${e.target ? "target" : ""}" style=${`--series-color:${e.color}`}></span><span>${this.t(kr[e.key])}</span><b>${n === null ? this.t(e.entity ? "noRecordedValue" : "unsupported") : `${this.number(n)} °C`}</b></button>`;
 		})}</div><p class="panel-note">${this.t("temperatureHistoryHelp")} ${this.t("chartInspectHelp")}</p>`;
 	}
 	eventTitle(e) {
@@ -20309,10 +21698,10 @@ var ir = class {
 			"prepare",
 			"idle",
 			"finish"
-		].includes(e.previous || "") ? this.t("eventStarted") : e.state === "finish" ? this.t("eventFinished") : e.state === "printing" ? this.t("running") : e.state === "paused_user" ? this.t("pause") : Fn(this.language, e.state);
+		].includes(e.previous || "") ? this.t("eventStarted") : e.state === "finish" ? this.t("eventFinished") : e.state === "printing" ? this.t("running") : e.state === "paused_user" ? this.t("pause") : cr(this.language, e.state);
 	}
 	events() {
-		let e = rr(this.specs, this._records, this._start, this._end);
+		let e = Cr(this.specs, this._records, this._start, this._end);
 		return e.length ? A`<ol class="printer-event-list">${e.map((e) => A`<li class=${e.kind !== "print_status" && e.state === "on" ? "fault" : ""}><span class="event-dot"></span><div><b>${this.eventTitle(e)}</b><time datetime=${new Date(e.time).toISOString()}>${this.time(e.time, !0)}</time></div></li>`)}</ol><p class="panel-note">${this.t("recentEventsHelp")} · ${e.length}</p>` : this.empty("noRecentEvents");
 	}
 	empty(e) {
@@ -20334,30 +21723,47 @@ var ir = class {
       ${this._error ? A`<div class="history-error" role="alert"><b>${this.t("historyReadError")}</b><span>${this._error}</span><small>${this.t("historyRecorderHelp")}</small><button class="button small" ?disabled=${this._loading} @click=${() => {
 			this.now = Date.now(), this.load();
 		}}>${this.t("retry")}</button></div>` : M}
-      ${e.length ? A`<p class="panel-note">${this.t("historyMissingEntities")}: ${e.map((e) => `${e.key} (${this.t(rt(e.entity) === "disabled" ? "disabled" : "unsupported")})`).join(", ")}</p>` : M}
+      ${e.length ? A`<p class="panel-note">${this.t("historyMissingEntities")}: ${e.map((e) => `${e.key} (${this.t(at(e.entity) === "disabled" ? "disabled" : "unsupported")})`).join(", ")}</p>` : M}
       ${this.entityIds.length ? this._records ? this.variant === "temperature" ? this.temperatures() : this.events() : this._error ? M : A`<div class="history-empty">${this.t("loading")}</div>` : this.empty("historyUnsupported")}
       ${this._error && this._records ? A`<p class="panel-note">${this.t("historyRetainedData")} ${this.time(this._end, !0)}</p>` : M}
     </section>`;
 	}
 };
-customElements.define("bambu-printer-history", ur);
+customElements.define("bambu-printer-history", Ar);
 // src/domain/notifications.ts
-var dr = "Managed by Bambu Dashboard Card: completion-notification/v1/";
-function fr(e) {
+var jr = {
+	finish: {
+		owner: "completion",
+		alias: "Print complete",
+		title: "completedTitle"
+	},
+	fault: {
+		owner: "fault",
+		alias: "Printer fault",
+		title: "faultNotifications"
+	}
+};
+function Mr(e, t) {
+	return `Managed by Bambu Dashboard Card: ${jr[t].owner}-notification/v1/${e}`;
+}
+function Nr(e) {
 	if (!/^[a-zA-Z0-9_-]+$/.test(e)) throw Error("Invalid registered device identifier.");
 	return e;
 }
-function pr(e) {
-	if (!/^sensor\.[a-z0-9_]+$/.test(e)) throw Error("Invalid registered sensor entity ID.");
-	return e;
+function Pr(e, t, n = "sensor") {
+	let r = L(e.entities, t, n)?.entry;
+	if (r) {
+		if (r.device_id !== e.id || r.platform !== e.platform || !/^(?:binary_)?sensor\.[a-z0-9_]+$/.test(r.entity_id)) throw Error(`Invalid registered ${t.replaceAll("_", "-")} sensor for this printer.`);
+		return r.entity_id;
+	}
 }
-function mr(e) {
-	return `bambu_dashboard_finish_${fr(e)}`;
+function Fr(e, t = "finish") {
+	return `bambu_dashboard_${t}_${Nr(e)}`;
 }
 function Q(e) {
 	return `${e.kind}:${e.id}`;
 }
-function hr(e, t, n) {
+function Ir(e, t, n) {
 	let r = e.entities.filter((e) => e.entity_id.startsWith("notify.") && !e.disabled_by).map((r) => {
 		let i = t[r.entity_id], a = e.devices.find((e) => e.id === r.device_id);
 		return {
@@ -20375,7 +21781,7 @@ function hr(e, t, n) {
 	});
 	return r.sort((e, t) => e.label.localeCompare(t.label) || e.id.localeCompare(t.id));
 }
-function gr(e, t) {
+function Lr(e, t) {
 	let n = e.target;
 	if (n.kind === "entity" ? !/^notify\.[a-z0-9_]+$/.test(n.id) : n.kind !== "service" || !/^notify\.mobile_app_[a-z0-9_]+$/.test(n.id)) throw Error("Select a specific notification entity or mobile-app destination.");
 	if (e.style !== "standard" && n.kind !== "service") throw Error("Android alarm alerts require a specific mobile_app service; notify.send_message does not accept channel data.");
@@ -20405,84 +21811,118 @@ function gr(e, t) {
 		data: r
 	};
 }
-function _r(e, t, n = "") {
+function Rr(e, t, n = "") {
 	return e.replace(/\{(printer|project)\}/g, (e, r) => r === "printer" ? t : n);
 }
-function vr(e, t) {
-	return gr(t, {
-		title: X(t.language, "testTitle"),
-		message: _r(X(t.language, "testMessage"), e.name)
+function zr(e, t, n = "finish") {
+	let r = n === "fault" ? X(t.language, "faultNotifications") + " · " : "";
+	return Lr(t, {
+		title: r + X(t.language, "testTitle"),
+		message: r + Rr(X(t.language, "testMessage"), e.name)
 	});
 }
-function yr(e, t) {
+function Br(e, t, n, r) {
 	if (!H(e)) throw Error("Completion automations require a Bambu printer.");
-	let n = R(e.entities, "print_status");
-	if (!n || n.entry.device_id !== e.id) throw Error("The printer has no registered print-status sensor.");
-	let r = fr(e.id), i = R(e.entities, "subtask_name");
-	if (i && i.entry.device_id !== e.id) throw Error("The project sensor does not belong to this printer.");
-	let a = `{{ device_attr('${r}', 'name_by_user') or device_attr('${r}', 'name') or 'Bambu Lab' }}`, o = i ? `{{ states('${pr(i.entry.entity_id)}') }}` : "", s = gr(t, {
-		title: X(t.language, "completedTitle"),
-		message: _r(X(t.language, "completedMessage"), a, o)
-	});
+	let i = Pr(e, "subtask_name"), a = i ? `{{ states('${i}') }}` : "";
 	return {
-		id: mr(r),
-		alias: `Bambu Dashboard · Print complete · ${e.name}`,
-		description: `${dr}${r}`,
-		initial_state: t.enabled,
 		triggers: [{
 			trigger: "state",
-			entity_id: pr(n.entry.entity_id),
+			entity_id: t,
 			from: ["running", "pause"],
 			to: "finish"
 		}],
 		conditions: [],
-		actions: [s],
+		message: Rr(X(r, "completedMessage"), `{{ ${n} }}`, a)
+	};
+}
+function Vr(e, t, n, r) {
+	let i = H(e), a = [`is_state('${t}', '${vn(e)}')`], o = [
+		"trigger.from_state is not none",
+		"trigger.from_state.state not in ['unknown', 'unavailable', 'offline']",
+		`states('${t}') not in ['unknown', 'unavailable', 'offline', 'off']`
+	];
+	if (i) {
+		for (let t of _n) {
+			let n = Pr(e, t, "binary_sensor");
+			n && a.push(`is_state('${n}', 'on')`);
+		}
+		let t = Pr(e, "online", "binary_sensor");
+		t && o.push(`is_state('${t}', 'on')`);
+	} else o.push("trigger.from_state.state != 'off'");
+	let s = i && Pr(e, "printer_name"), c = s ? `states('${s}') if has_value('${s}') else ${n}` : n, l = i ? "a.get('error') or a.get('1-Error') or a.get('code') or a.get('1-Code')" : "a.get('error_code')";
+	return {
+		triggers: [{
+			trigger: "template",
+			value_template: `{{ ${a.join(" or ")} }}`
+		}],
+		conditions: [{
+			condition: "template",
+			value_template: `{{ ${o.join(" and ")} }}`
+		}],
+		message: Rr(X(r, "faultMessage"), `{{ ${c} }}`) + ` {% set a = trigger.to_state.attributes %}{{ ${l} or '' }}`
+	};
+}
+function Hr(e, t, n = "finish") {
+	let r = Nr(e.id), i = Pr(e, "print_status");
+	if (!i) throw Error("The printer has no registered print-status sensor.");
+	let a = `device_attr('${r}', 'name_by_user') or device_attr('${r}', 'name') or '${H(e) ? "Bambu Lab" : "Creality"}'`, o = (n === "finish" ? Br : Vr)(e, i, a, t.language);
+	return {
+		id: Fr(r, n),
+		alias: `Bambu Dashboard · ${jr[n].alias} · ${e.name}`,
+		description: Mr(r, n),
+		initial_state: t.enabled,
+		triggers: o.triggers,
+		conditions: o.conditions,
+		actions: [Lr(t, {
+			title: X(t.language, jr[n].title),
+			message: o.message
+		})],
 		mode: "queued"
 	};
 }
 function $(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function br(e, t) {
+function Ur(e, t) {
 	if (e === t) return !0;
-	if (Array.isArray(e) && Array.isArray(t)) return e.length === t.length && e.every((e, n) => br(e, t[n]));
+	if (Array.isArray(e) && Array.isArray(t)) return e.length === t.length && e.every((e, n) => Ur(e, t[n]));
 	if (!$(e) || !$(t)) return !1;
 	let n = Object.keys(e);
-	return n.length === Object.keys(t).length && n.every((n) => Object.hasOwn(t, n) && br(e[n], t[n]));
+	return n.length === Object.keys(t).length && n.every((n) => Object.hasOwn(t, n) && Ur(e[n], t[n]));
 }
-function xr(e, t) {
-	if (!$(t) || t.id !== mr(e.id) || t.description !== `${dr}${e.id}`) throw Error("This automation ID is owned by another configuration. It will not be overwritten.");
-	let n = t.actions, r = Array.isArray(n) && n.length === 1 && $(n[0]) ? n[0] : void 0, i = r && $(r.target) ? r.target.entity_id : void 0, a = r?.action === "notify.send_message" && typeof i == "string" ? {
+function Wr(e, t, n = "finish") {
+	if (!$(t) || t.id !== Fr(e.id, n) || t.description !== Mr(e.id, n)) throw Error("This automation ID is owned by another configuration. It will not be overwritten.");
+	let r = t.actions, i = Array.isArray(r) && r.length === 1 && $(r[0]) ? r[0] : void 0, a = i && $(i.target) ? i.target.entity_id : void 0, o = i?.action === "notify.send_message" && typeof a == "string" ? {
 		kind: "entity",
-		id: i
+		id: a
 	} : {
 		kind: "service",
-		id: String(r?.action)
-	}, o = r && $(r.data) ? r.data.title : void 0, s = r && $(r.data) ? r.data : void 0, c = s?.message === "TTS" && $(s.data) && s.data.media_stream === "alarm_stream" ? "android_tts" : s?.data === void 0 ? "standard" : "android_alarm", l = Dn.find((e) => X(e, "completedTitle") === o);
-	if (typeof t.initial_state != "boolean" || !l || typeof t.alias != "string") throw Error("The managed notification automation was customized or has an unsupported version. Duplicate it before editing.");
-	let u = {
+		id: String(i?.action)
+	}, s = i && $(i.data) ? i.data.title : void 0, c = i && $(i.data) ? i.data : void 0, l = c?.message === "TTS" && $(c.data) && c.data.media_stream === "alarm_stream" ? "android_tts" : c?.data === void 0 ? "standard" : "android_alarm", u = Kn.find((e) => X(e, jr[n].title) === s);
+	if (typeof t.initial_state != "boolean" || !u || typeof t.alias != "string") throw Error("The managed notification automation was customized or has an unsupported version. Duplicate it before editing.");
+	let d = {
 		enabled: t.initial_state,
-		target: a,
-		language: l,
-		style: c
+		target: o,
+		language: u,
+		style: l
 	};
-	if (!br(t, {
-		...yr(e, u),
+	if (!Ur(t, {
+		...Hr(e, d, n),
 		alias: t.alias
 	})) throw Error("The managed notification automation was customized or its sensor IDs changed. Review it in HA before saving.");
 	return {
 		config: t,
-		settings: u
+		settings: d
 	};
 }
-function Sr(e, t) {
-	let n = mr(t);
-	return Object.values(e).find((e) => e.entity_id.startsWith("automation.") && e.attributes.id === n);
+function Gr(e, t, n = "finish") {
+	let r = Fr(t, n);
+	return Object.values(e).find((e) => e.entity_id.startsWith("automation.") && e.attributes.id === r);
 }
 // src/ha/notifications.ts
-var Cr = class {
-	constructor(e) {
-		this.hass = e;
+var Kr = class {
+	constructor(e, t = "finish") {
+		this.hass = e, this.kind = t;
 	}
 	async services() {
 		let e = await this.hass.callWS({ type: "get_services" });
@@ -20491,15 +21931,15 @@ var Cr = class {
 	}
 	async load(e) {
 		let t = await this.request(e.id, "GET");
-		return t === null ? null : xr(e, t);
+		return t === null ? null : Wr(e, t, this.kind);
 	}
 	async save(e, t, n) {
 		let r = await this.load(e);
-		if (!br(r?.config ?? null, n)) throw Error("Notification settings changed in HA. Refresh before saving again.");
-		let i = yr(e, t), a = await this.request(e.id, "POST", i);
+		if (!Ur(r?.config ?? null, n)) throw Error("Notification settings changed in HA. Refresh before saving again.");
+		let i = Hr(e, t, this.kind), a = await this.request(e.id, "POST", i);
 		if (!$(a) || a.result !== "ok") throw Error("HA did not confirm saving the notification automation.");
-		let o = Sr(this.hass.states, e.id);
-		return br(r?.config, i) && o && o.state !== (t.enabled ? "on" : "off") && await this.hass.callService("automation", t.enabled ? "turn_on" : "turn_off", { entity_id: o.entity_id }), {
+		let o = Gr(this.hass.states, e.id, this.kind);
+		return Ur(r?.config, i) && o && o.state !== (t.enabled ? "on" : "off") && await this.hass.callService("automation", t.enabled ? "turn_on" : "turn_off", { entity_id: o.entity_id }), {
 			config: i,
 			settings: t
 		};
@@ -20513,14 +21953,14 @@ var Cr = class {
 		return t.config;
 	}
 	async test(e, t) {
-		let n = vr(e, t);
+		let n = zr(e, t, this.kind);
 		await this.hass.callService("notify", n.action.slice(7), {
 			...n.data,
 			...n.target ? { entity_id: n.target.entity_id } : {}
 		});
 	}
 	async request(e, t, n) {
-		let r = await this.hass.fetchWithAuth(`/api/config/automation/config/${encodeURIComponent(mr(e))}`, t === "GET" ? void 0 : {
+		let r = await this.hass.fetchWithAuth(`/api/config/automation/config/${encodeURIComponent(Fr(e, this.kind))}`, t === "GET" ? void 0 : {
 			method: t,
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify(n)
@@ -20528,7 +21968,7 @@ var Cr = class {
 		try {
 			i = await r.json();
 		} catch (e) {
-			throw Error(`Notification configuration: HTTP ${r.status}; invalid JSON response. ${L(e).message}`);
+			throw Error(`Notification configuration: HTTP ${r.status}; invalid JSON response. ${I(e).message}`);
 		}
 		if (t === "GET" && r.status === 404 && $(i) && i.message === "Resource not found") return null;
 		if (!r.ok) {
@@ -20537,7 +21977,7 @@ var Cr = class {
 		}
 		return i;
 	}
-}, wr = class extends F {
+}, qr = class extends P {
 	constructor(...e) {
 		super(...e), this.language = "en", this.compact = !1, this._services = {}, this._enabled = !1, this._recipient = "", this._style = "android_alarm", this._loading = !1, this._saving = !1, this._error = "", this._runtimeError = "", this._dirty = !1, this.generation = 0, this.runtimeSequence = 0;
 	}
@@ -20593,6 +22033,7 @@ var Cr = class {
     .compact-summary small { color: var(--bd-muted); }
     summary { color: var(--bd-accent); cursor: pointer; font-size: 12px; }
     details[open] > summary { margin-bottom: 14px; }
+    :host([compact]) { margin-top: 0; }
     :host([compact]) header { padding: 12px 14px; }
     :host([compact]) .body { padding: 14px; }
     @media (max-width:700px) { .fields { grid-template-columns: 1fr; } }
@@ -20615,16 +22056,19 @@ var Cr = class {
 			};
 			let e = ++this.generation;
 			this._saved = void 0, this._saving = !1, this._enabled = !1, this._recipient = "", this._style = "android_alarm", this._dirty = !1, this._test = void 0, this._runtimeConfig = void 0, this._runtimeError = "", this.runtimeId = void 0, n?.is_admin !== !1 && this.initialize(e);
-		} else e.has("hass") && this._saved && Sr(this.hass.states, this.printer.id)?.entity_id !== this.runtimeId && this.verifyRuntime(this.generation);
+		} else e.has("hass") && this._saved && this.runtime?.entity_id !== this.runtimeId && this.verifyRuntime(this.generation);
 	}
 	updated() {
-		Mn(this.renderRoot);
+		ar(this.renderRoot);
 	}
 	t(e) {
 		return X(this.language, e);
 	}
+	get runtime() {
+		return this.hass && this.printer ? Gr(this.hass.states, this.printer.id, this.kind) : void 0;
+	}
 	get targets() {
-		return this.hass && this.registry ? hr(this.registry, this.hass.states, this._services).filter((e) => this._style === "standard" || e.kind === "service") : [];
+		return this.hass && this.registry ? Ir(this.registry, this.hass.states, this._services).filter((e) => this._style === "standard" || e.kind === "service") : [];
 	}
 	async initialize(e) {
 		this._loading = !0, this._error = "", this._test = void 0;
@@ -20639,7 +22083,7 @@ var Cr = class {
 			}
 			this.unsubscribe = n, await this.load(e);
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
@@ -20648,23 +22092,23 @@ var Cr = class {
 		let t = this.hass, n = this.printer;
 		this._loading = !0, this._error = "", this._test = void 0;
 		try {
-			let r = new Cr(t), [i, a] = await Promise.all([r.load(n), r.services()]);
+			let r = new Kr(t, this.kind), [i, a] = await Promise.all([r.load(n), r.services()]);
 			if (e !== this.generation) return;
 			this._saved = i, this._services = a, this._enabled = i?.settings.enabled ?? !1, this._recipient = i ? Q(i.settings.target) : "", this._style = i?.settings.style ?? "android_alarm", this._dirty = !1, await this.verifyRuntime(e);
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
 	}
 	async verifyRuntime(e) {
 		if (e !== this.generation) return;
-		let t = ++this.runtimeSequence, n = this.hass && this.printer ? Sr(this.hass.states, this.printer.id) : void 0;
+		let t = ++this.runtimeSequence, n = this.runtime;
 		if (this.runtimeId = n?.entity_id, this._runtimeConfig = void 0, this._runtimeError = "", n && this._saved) try {
-			let r = await new Cr(this.hass).loadedConfig(n.entity_id);
+			let r = await new Kr(this.hass, this.kind).loadedConfig(n.entity_id);
 			e === this.generation && t === this.runtimeSequence && (this._runtimeConfig = r);
 		} catch (n) {
-			e === this.generation && t === this.runtimeSequence && (this._runtimeError = L(n).message);
+			e === this.generation && t === this.runtimeSequence && (this._runtimeError = I(n).message);
 		}
 	}
 	async save() {
@@ -20682,11 +22126,11 @@ var Cr = class {
 				} : this._saved.settings.target,
 				language: this.language,
 				style: this._style
-			}, a = await new Cr(n).save(t, i, this._saved?.config ?? null);
+			}, a = await new Kr(n, this.kind).save(t, i, this._saved?.config ?? null);
 			if (e !== this.generation) return;
 			this._saved = a, this._dirty = !1, this._runtimeConfig = void 0, await this.verifyRuntime(e);
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._saving = !1);
 		}
@@ -20700,7 +22144,7 @@ var Cr = class {
 		};
 		try {
 			if (!r?.available) throw Error(this.t("notifyTargetUnavailable"));
-			await new Cr(n).test(t, {
+			await new Kr(n, this.kind).test(t, {
 				target: {
 					kind: r.kind,
 					id: r.id
@@ -20715,31 +22159,31 @@ var Cr = class {
 			e === this.generation && (this._test = {
 				phase: "error",
 				recipient: i,
-				error: L(t).message
+				error: I(t).message
 			});
 		}
 	}
 	runtimeStatus() {
 		if (this._saved === void 0) return "notifyNotLoaded";
 		if (this._saved === null) return "notifyNotConfigured";
-		if (!br(this._runtimeConfig, this._saved.config)) return "notifyPending";
-		let e = Sr(this.hass.states, this.printer.id);
+		if (!Ur(this._runtimeConfig, this._saved.config)) return "notifyPending";
+		let e = this.runtime;
 		return !e || !["on", "off"].includes(e.state) ? "notifyRuntimeUnavailable" : e.state === "on" === this._saved.settings.enabled ? this._saved.settings.enabled ? "notifyActive" : "notifyInactive" : "notifyStateMismatch";
 	}
 	render() {
 		if (!this.hass || !this.printer || !this.registry) return M;
-		let e = this.hass.user?.is_admin !== !1, t = this._loading || this._saving || this._test?.phase === "sending", n = this.targets.find((e) => Q(e) === this._recipient), r = Sr(this.hass.states, this.printer.id), i = this.runtimeStatus();
-		return A`<section aria-label=${this.t("completionNotifications")}>
-      <header><h2>${this.t("completionNotifications")}</h2><button ?disabled=${t || !e} @click=${() => void (this.unsubscribe ? this.load() : this.initialize(this.generation))}>${this.t("refresh")}</button></header>
+		let e = this.hass.user?.is_admin !== !1, t = this._loading || this._saving || this._test?.phase === "sending", n = this.targets.find((e) => Q(e) === this._recipient), r = this.runtime, i = this.kind === "fault", a = this.t(i ? "faultNotifications" : "completionNotifications"), o = this.runtimeStatus();
+		return A`<section aria-label=${a}>
+      <header><h2>${a}</h2><button ?disabled=${t || !e} @click=${() => void (this.unsubscribe ? this.load() : this.initialize(this.generation))}>${this.t("refresh")}</button></header>
       <div class="body">
-        ${this.compact ? A`<div class="compact-summary"><span class="status ${i === "notifyActive" ? "active" : ""}" role="status">${this.t(e ? i : "notifyAdmin")}</span>${this._saved ? A`<small>${this.targets.find((e) => Q(e) === Q(this._saved.settings.target))?.label || this._saved.settings.target.id}</small>` : M}</div>` : M}
+        ${this.compact ? A`<div class="compact-summary"><span class="status ${o === "notifyActive" ? "active" : ""}" role="status">${this.t(e ? o : "notifyAdmin")}</span>${this._saved ? A`<small>${this.targets.find((e) => Q(e) === Q(this._saved.settings.target))?.label || this._saved.settings.target.id}</small>` : M}</div>` : M}
         <details ?open=${!this.compact || !!(this._error || this._runtimeError)}><summary ?hidden=${!this.compact}>${this.t("notifySettings")}</summary><p>${this.t("notifyHelp")}</p>
         ${e ? A`
           ${this._error ? A`<div class="error" role="alert">${this.t("notifyError")}: ${this._error}</div>` : M}
           ${this._loading ? A`<p role="status">${this.t("loading")}</p>` : M}
           <label class="check"><input type="checkbox" .checked=${this._enabled} ?disabled=${t || this._saved === void 0} @change=${(e) => {
 			this._enabled = e.target.checked, this._dirty = !0;
-		}}>${this.t("notifyEnable")}</label>
+		}}>${this.t(i ? "notifyFaultEnable" : "notifyEnable")}</label>
           <div class="fields">
             <label>${this.t("notifyStyle")}<select aria-label=${this.t("notifyStyle")} data-value=${this._style} ?disabled=${t || this._saved === void 0} @change=${(e) => {
 			this._style = e.target.value, this._recipient = "", this._dirty = !0, this._test = void 0;
@@ -20752,13 +22196,13 @@ var Cr = class {
             </select></label>
           </div>
           ${!this.targets.length && this._saved !== void 0 ? A`<p>${this.t(this._style === "standard" ? "notifyNoTargets" : "notifyNoAlarmTarget")}</p>` : M}
-          <div class="footer"><button class="primary" ?disabled=${t || this._saved === void 0 || !this._recipient || this._enabled && !n?.available} @click=${() => void this.save()}>${this._saving ? this.t("saving") : this.t("saveNotification")}</button><button class="test-notification" ?disabled=${t || !n?.available} @click=${() => void this.testNotification()}>${this.t(this._test?.phase === "sending" ? "notifyTestSending" : "notifyTest")}</button><span role="status" class="status ${i === "notifyActive" ? "active" : ""}">${this._dirty ? this.t("notifyUnsaved") : this.t(i)}</span></div>
+          <div class="footer"><button class="primary" ?disabled=${t || this._saved === void 0 || !this._recipient || this._enabled && !n?.available} @click=${() => void this.save()}>${this._saving ? this.t("saving") : this.t("saveNotification")}</button><button class="test-notification" ?disabled=${t || !n?.available} @click=${() => void this.testNotification()}>${this.t(this._test?.phase === "sending" ? "notifyTestSending" : "notifyTest")}</button><span role="status" class="status ${o === "notifyActive" ? "active" : ""}">${this._dirty ? this.t("notifyUnsaved") : this.t(o)}</span></div>
           <p class="helper">${this.t("notifyTestHelp")}</p>
           ${this._test ? A`<p class="helper ${this._test.phase === "error" ? "error" : ""}" role=${this._test.phase === "error" ? "alert" : "status"}>${this._test.recipient} · ${this._test.phase === "error" ? `${this.t("notifyTestError")}: ${this._test.error}` : this.t(this._test.phase === "sending" ? "notifyTestSending" : "notifyTestSubmitted")}</p>` : M}
           ${this._runtimeError ? A`<div class="error" role="alert">${this.t("notifyRuntimeError")}: ${this._runtimeError}</div>` : M}
           ${this._style === "android_alarm" ? A`<p class="helper">${this.t("notifyAlarmHelp")}</p>` : M}
           ${this._style === "android_tts" ? A`<p class="helper">${this.t("notifySpeechHelp")}</p>` : M}
-          <p class="helper">${this.t("notifyReliability")}</p>
+          <p class="helper">${this.t(i ? H(this.printer) ? "alertsScopeHelp" : "crealityAlerts" : "notifyReliability")}</p>
           ${r ? A`<button class="automation" @click=${() => this.dispatchEvent(new CustomEvent("hass-more-info", {
 			detail: { entityId: r.entity_id },
 			bubbles: !0,
@@ -20768,12 +22212,20 @@ var Cr = class {
         </details>
       </div></section>`;
 	}
+}, Jr = class extends qr {
+	constructor(...e) {
+		super(...e), this.kind = "finish";
+	}
+}, Yr = class extends qr {
+	constructor(...e) {
+		super(...e), this.kind = "fault";
+	}
 };
-customElements.define("bambu-completion-notifications", wr);
+customElements.define("bambu-completion-notifications", Jr), customElements.define("bambu-fault-notifications", Yr);
 // node_modules/lit-html/directives/style-map.js
-var Tr = "important", Er = " !" + Tr, Dr = Pe(class extends Fe {
+var Xr = "important", Zr = " !" + Xr, Qr = Fe(class extends Ie {
 	constructor(e) {
-		if (super(e), e.type !== Ne.ATTRIBUTE || e.name !== "style" || e.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
+		if (super(e), e.type !== Pe.ATTRIBUTE || e.name !== "style" || e.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
 	}
 	render(e) {
 		return Object.keys(e).reduce((t, n) => {
@@ -20789,46 +22241,46 @@ var Tr = "important", Er = " !" + Tr, Dr = Pe(class extends Fe {
 			let r = t[e];
 			if (r != null) {
 				this.ft.add(e);
-				let t = typeof r == "string" && r.endsWith(Er);
-				e.includes("-") || t ? n.setProperty(e, t ? r.slice(0, -11) : r, t ? Tr : "") : n[e] = r;
+				let t = typeof r == "string" && r.endsWith(Zr);
+				e.includes("-") || t ? n.setProperty(e, t ? r.slice(0, -11) : r, t ? Xr : "") : n[e] = r;
 			}
 		}
 		return j;
 	}
 });
 // src/domain/layout.ts
-function Or() {
+function $r() {
 	return {
 		version: 2,
 		order: [],
 		cards: {}
 	};
 }
-function kr(e, t) {
+function ei(e, t) {
 	return Object.hasOwn(e.cards, t) ? e.cards[t] : {
 		hidden: !1,
 		collapsed: !1,
 		width: "normal"
 	};
 }
-function Ar(e, t, n) {
+function ti(e, t, n) {
 	return {
 		...e,
 		cards: {
 			...e.cards,
 			[t]: {
-				...kr(e, t),
+				...ei(e, t),
 				...n
 			}
 		}
 	};
 }
-function jr(e) {
-	if (e === null) return Or();
+function ni(e) {
+	if (e === null) return $r();
 	if (typeof e != "object" || !e || !("version" in e) || ![1, 2].includes(e.version) || !("order" in e) || !Array.isArray(e.order)) throw Error("HA returned an unsupported detail layout preference.");
 	if (!e.order.every((e) => typeof e == "string" && e.length > 0) || new Set(e.order).size !== e.order.length) throw Error("Detail layout card IDs must be unique nonempty strings.");
 	if (e.version === 1) return {
-		...Or(),
+		...$r(),
 		order: [...e.order]
 	};
 	if (!("cards" in e) || typeof e.cards != "object" || e.cards === null || Array.isArray(e.cards)) throw Error("Invalid detail card presentation settings.");
@@ -20846,12 +22298,12 @@ function jr(e) {
 		cards: t
 	};
 }
-function Mr(e, t) {
+function ri(e, t) {
 	let n = new Set(e), r = new Set(t);
 	return [...t.filter((e) => n.has(e)), ...e.filter((e) => !r.has(e))];
 }
-function Nr(e, t, n) {
-	let r = Mr(e, t);
+function ii(e, t, n) {
+	let r = ri(e, t);
 	if (!r.includes(n.source) || !r.includes(n.target)) throw Error("The layout cards changed. Choose a current card to move.");
 	if (n.source === n.target) return [...t];
 	let i = r.filter((e) => e !== n.source);
@@ -20860,21 +22312,21 @@ function Nr(e, t, n) {
 	return [...t.map((t) => e.includes(t) ? i[a++] : t), ...i.slice(a)];
 }
 // src/ha/layout.ts
-var Pr = class {
+var ai = class {
 	constructor(e) {
 		this.hass = e;
 	}
 	async load(e) {
-		return jr(await Kn(this.hass, this.key(e)));
+		return ni(await Bn(this.hass, this.key(e)));
 	}
 	async save(e, t) {
-		let n = jr(t);
-		await qn(this.hass, this.key(e), n);
+		let n = ni(t);
+		await Vn(this.hass, this.key(e), n);
 	}
 	key(e) {
 		return `bambu_dashboard.detail_layout.v1.${e}`;
 	}
-}, Fr = class {
+}, oi = class {
 	constructor(e, t) {
 		this.host = e, this.callbacks = t, this.enabled = !1, this.animations = /* @__PURE__ */ new Map(), this.start = (e) => {
 			if (!this.enabled || e.button !== 0 || e.isPrimary === !1 || !(e.target instanceof Element)) return;
@@ -20984,7 +22436,7 @@ var Pr = class {
 			target: n.dataset.layoutId,
 			after: r
 		};
-		if (Nr(i, i, a).every((e, t) => e === i[t])) return;
+		if (ii(i, i, a).every((e, t) => e === i[t])) return;
 		let o = this.positions();
 		e.lastMove = a, this.callbacks.move(a), this.animateFrom(o);
 	}
@@ -21030,7 +22482,7 @@ var Pr = class {
 		}
 		return document.scrollingElement || document.documentElement;
 	}
-}, Ir = class extends HTMLElement {
+}, si = class extends HTMLElement {
 	constructor(...e) {
 		super(...e), this.items = /* @__PURE__ */ new Set(), this._editing = !1;
 	}
@@ -21046,7 +22498,7 @@ var Pr = class {
 			bubbles: !0,
 			composed: !0
 		}));
-		this.reorder = new Fr(this, {
+		this.reorder = new oi(this, {
 			start: () => e("layout-drag-start"),
 			move: (t) => e("layout-move", t),
 			end: (t) => e(t ? "layout-drag-cancel" : "layout-drag-end")
@@ -21073,11 +22525,11 @@ var Pr = class {
 		}));
 	}
 };
-customElements.define("bambu-detail-masonry", Ir);
+customElements.define("bambu-detail-masonry", si);
 // src/ui/detail-layout.ts
-var Lr = class extends F {
+var ci = class extends P {
 	constructor(...e) {
-		super(...e), this.printerId = "", this.language = "en", this.cards = [], this._draft = Or(), this._editing = !1, this._loading = !1, this._saving = !1, this._error = "", this._notice = "", this.generation = 0, this._dragging = !1, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set();
+		super(...e), this.printerId = "", this.language = "en", this.cards = [], this._draft = $r(), this._editing = !1, this._loading = !1, this._saving = !1, this._error = "", this._notice = "", this.generation = 0, this._dragging = !1, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set();
 	}
 	static {
 		this.properties = {
@@ -21110,10 +22562,10 @@ var Lr = class extends F {
 		this.isConnected && this.hass && this.printerId && (this.context?.connection !== this.hass.connection || this.context.printerId !== this.printerId) && (this.context = {
 			connection: this.hass.connection,
 			printerId: this.printerId
-		}, this._saved = void 0, this._draft = Or(), this._editing = !1, this._saving = !1, this._notice = "", this.gesture = void 0, this._dragging = !1, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set(), this.load(++this.generation));
+		}, this._saved = void 0, this._draft = $r(), this._editing = !1, this._saving = !1, this._notice = "", this.gesture = void 0, this._dragging = !1, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set(), this.load(++this.generation));
 	}
 	updated() {
-		Mn(this);
+		ar(this);
 	}
 	t(e) {
 		return X(this.language, e);
@@ -21125,10 +22577,10 @@ var Lr = class extends F {
 		this._loading = !0, this._error = "";
 		let t = this.hass, n = this.printerId;
 		try {
-			let r = await new Pr(t).load(n);
+			let r = await new ai(t).load(n);
 			e === this.generation && (this._saved = r);
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._loading = !1);
 		}
@@ -21155,14 +22607,14 @@ var Lr = class extends F {
 		if (this._editing && !this._saving) try {
 			this._draft = {
 				...this._draft,
-				order: Nr(this.ids, this._draft.order, e)
+				order: ii(this.ids, this._draft.order, e)
 			}, this._error = "", this._notice = this.t("layoutUnsaved");
 		} catch (e) {
-			this._error = L(e).message;
+			this._error = I(e).message;
 		}
 	}
 	step(e, t) {
-		let n = Mr(this.ids, this._draft.order), r = n[n.indexOf(e) + t];
+		let n = ri(this.ids, this._draft.order), r = n[n.indexOf(e) + t];
 		r !== void 0 && this.move({
 			source: e,
 			target: r,
@@ -21174,16 +22626,16 @@ var Lr = class extends F {
 		let e = this.generation, t = this._draft;
 		this._saving = !0, this._error = "";
 		try {
-			if (await new Pr(this.hass).save(this.printerId, t), e !== this.generation) return;
+			if (await new ai(this.hass).save(this.printerId, t), e !== this.generation) return;
 			this._saved = t, this._expanded = /* @__PURE__ */ new Set(), this._revealed = /* @__PURE__ */ new Set(), this._editing = !1, this._notice = this.t("layoutSaved");
 		} catch (t) {
-			e === this.generation && (this._error = L(t).message);
+			e === this.generation && (this._error = I(t).message);
 		} finally {
 			e === this.generation && (this._saving = !1);
 		}
 	}
 	presentation(e, t) {
-		!this._editing || this._saving || this._dragging || (this._draft = Ar(this._draft, e, t), this._notice = this.t("layoutUnsaved"));
+		!this._editing || this._saving || this._dragging || (this._draft = ti(this._draft, e, t), this._notice = this.t("layoutUnsaved"));
 	}
 	async revealCard(e) {
 		if (!this.cards.some((t) => t.id === e)) throw Error("The requested detail card is unavailable.");
@@ -21200,18 +22652,18 @@ var Lr = class extends F {
 		t.has(e) ? t.delete(e) : t.add(e), this._expanded = t;
 	}
 	render() {
-		let e = this._editing ? this._draft : this._saved || Or(), t = Mr(this.ids, e.order), n = new Map(t.map((e, t) => [e, t])), r = this._editing && !this._saving, i = this._saving || this._dragging, a = this.cards.filter((t) => this._editing || !kr(e, t.id).hidden || this._revealed.has(t.id));
+		let e = this._editing ? this._draft : this._saved || $r(), t = ri(this.ids, e.order), n = new Map(t.map((e, t) => [e, t])), r = this._editing && !this._saving, i = this._saving || this._dragging, a = this.cards.filter((t) => this._editing || !ei(e, t.id).hidden || this._revealed.has(t.id));
 		return A`<div class="layout-toolbar"><div class="layout-caption"><span>${this.t(this._editing ? "layoutEditing" : "detailLayout")}</span><small role="status">${this._loading ? this.t("loading") : this._notice || this.t("layoutAccount")}</small></div><div class="layout-actions">
       ${this._editing ? A`<button class="button small" ?disabled=${i} @click=${() => {
-			this._draft = Or(), this._notice = this.t("layoutUnsaved");
+			this._draft = $r(), this._notice = this.t("layoutUnsaved");
 		}}>${this.t("layoutReset")}</button><button class="button small" ?disabled=${this._saving} @click=${() => this.cancel()}>${this.t("cancel")}</button><button class="button primary small" ?disabled=${i} @click=${() => void this.save()}>${this.t(this._saving ? "saving" : "layoutSave")}</button>` : A`<button class="button small" ?disabled=${this._loading || this._saved === void 0} @click=${() => this.edit()}>${Z("move")}${this.t("layoutEdit")}</button>`}
     </div></div>
     ${this._editing ? A`<p class="layout-help">${this.t("layoutDragHelp")}</p>` : M}
     ${this._error ? A`<div class="banner error" role="alert"><div class="copy">${this.t("layoutError")}: ${this._error}</div>${this._saved === void 0 ? A`<button class="button small" ?disabled=${this._loading} @click=${() => void this.load()}>${this.t("retry")}</button>` : M}</div>` : M}
     <bambu-detail-masonry class="detail-grid ${this._editing ? "layout-editing" : ""}" .editing=${r} @layout-drag-start=${() => this.startGesture()} @layout-drag-end=${() => this.endGesture(!1)} @layout-drag-cancel=${() => this.endGesture(!0)} @layout-move=${(e) => this.move(e.detail)}>
-      ${Ge(a, (e) => e.id, (r) => {
-			let a = kr(e, r.id), o = !this._editing && this._revealed.has(r.id), s = a.collapsed && (this._editing || !this._expanded.has(r.id)) && !o, c = this._editing && a.hidden;
-			return A`<div class="layout-item ${a.width === "wide" ? "layout-wide" : ""} ${o ? "layout-revealed" : ""}" tabindex="-1" data-layout-id=${r.id} data-layout-label=${r.label} style=${Dr({ order: n.get(r.id) })}>
+      ${Ke(a, (e) => e.id, (r) => {
+			let a = ei(e, r.id), o = !this._editing && this._revealed.has(r.id), s = a.collapsed && (this._editing || !this._expanded.has(r.id)) && !o, c = this._editing && a.hidden;
+			return A`<div class="layout-item ${a.width === "wide" ? "layout-wide" : ""} ${o ? "layout-revealed" : ""}" tabindex="-1" data-layout-id=${r.id} data-layout-label=${r.label} style=${Qr({ order: n.get(r.id) })}>
         <div class="layout-card">
         ${this._editing ? A`<div class="layout-handlebar"><button class="layout-grip" data-layout-handle aria-label=${`${this.t("layoutDrag")} ${r.label}`} ?disabled=${this._saving}>${Z("grip")}<span>${r.label}</span></button><button class="layout-step" aria-label=${`${this.t("layoutEarlier")} ${r.label}`} ?disabled=${i || n.get(r.id) === 0} @click=${() => this.step(r.id, -1)}>↑</button><button class="layout-step" aria-label=${`${this.t("layoutLater")} ${r.label}`} ?disabled=${i || n.get(r.id) === t.length - 1} @click=${() => this.step(r.id, 1)}>↓</button></div><div class="layout-options"><label><input type="checkbox" aria-label=${`${this.t("layoutVisible")} ${r.label}`} .checked=${!a.hidden} ?disabled=${i} @change=${(e) => this.presentation(r.id, { hidden: !e.target.checked })}>${this.t("layoutVisible")}</label><label><input type="checkbox" aria-label=${`${this.t("layoutCollapsed")} ${r.label}`} .checked=${a.collapsed} ?disabled=${i} @change=${(e) => this.presentation(r.id, { collapsed: e.target.checked })}>${this.t("layoutCollapsed")}</label><select aria-label=${`${this.t("layoutWidth")} ${r.label}`} data-value=${a.width} ?disabled=${i} @change=${(e) => this.presentation(r.id, { width: e.target.value })}><option value="normal">${this.t("layoutNormal")}</option><option value="wide">${this.t("layoutWide")}</option></select></div>` : M}
         ${!this._editing && a.collapsed && !o ? A`<button class="layout-fold-toggle" aria-expanded=${!s} @click=${() => this.toggleExpanded(r.id)}><b>${r.label}</b><span>${this.t(s ? "layoutExpand" : "layoutCollapse")} ${s ? "▾" : "▴"}</span></button>` : M}
@@ -21222,9 +22674,9 @@ var Lr = class extends F {
     </bambu-detail-masonry>${a.length ? M : A`<p class="layout-summary">${this.t("layoutAllHidden")}</p>`}`;
 	}
 };
-customElements.define("bambu-detail-layout", Lr);
+customElements.define("bambu-detail-layout", ci);
 // src/editor.ts
-var Rr = class extends F {
+var li = class extends P {
 	constructor(...e) {
 		super(...e), this._config = {
 			type: "custom:bambu-dashboard-card",
@@ -21250,7 +22702,7 @@ var Rr = class extends F {
 		this._config = { ...e };
 	}
 	updated(e) {
-		Mn(this.renderRoot), e.has("hass") && this.hass && this.connection !== this.hass.connection && (this.unsubscribe?.(), this.connection = this.hass.connection, this.unsubscribe = Ye(this.hass).subscribe((e) => {
+		ar(this.renderRoot), e.has("hass") && this.hass && this.connection !== this.hass.connection && (this.unsubscribe?.(), this.connection = this.hass.connection, this.unsubscribe = Xe(this.hass).subscribe((e) => {
 			this._catalog = e;
 		}));
 	}
@@ -21273,12 +22725,12 @@ var Rr = class extends F {
 		r < 0 || i < 0 || i >= n.length || ([n[r], n[i]] = [n[i], n[r]], this.change({ devices: n }));
 	}
 	render() {
-		let e = An(this.hass?.language), t = (t) => X(e, t), n = this._config.devices || [], r = this._catalog.snapshot && this.hass ? dt(this._catalog.snapshot, this.hass, {
+		let e = Yn(this.hass?.language), t = (t) => X(e, t), n = this._config.devices || [], r = this._catalog.snapshot && this.hass ? ft(this._catalog.snapshot, this.hass, {
 			...this._config,
 			discovery: "auto"
-		}) : [], i = this._catalog.snapshot && this.hass ? dt(this._catalog.snapshot, this.hass, this._config) : [], a = this._config.default_device || "auto", o = a !== "auto" && a !== "overview" && !i.some((e) => e.id === a);
+		}) : [], i = this._catalog.snapshot && this.hass ? ft(this._catalog.snapshot, this.hass, this._config) : [], a = this._config.default_device || "auto", o = a !== "auto" && a !== "overview" && !i.some((e) => e.id === a);
 		return A`<label>${t("title")}<input type="text" .value=${this._config.title || ""} @input=${(e) => this.change({ title: e.target.value })}/></label>
-      <label>${t("language")}<select data-value=${this._config.language || "auto"} @change=${(e) => this.change({ language: e.target.value })}><option value="auto">${t("automatic")}</option>${Dn.map((e) => A`<option value=${e} lang=${e}>${En[e].name}</option>`)}</select></label>
+      <label>${t("language")}<select data-value=${this._config.language || "auto"} @change=${(e) => this.change({ language: e.target.value })}><option value="auto">${t("automatic")}</option>${Kn.map((e) => A`<option value=${e} lang=${e}>${Gn[e].name}</option>`)}</select></label>
       <label class="check"><input type="checkbox" .checked=${this._config.discovery === "selected"} @change=${(e) => this.change({
 			discovery: e.target.checked ? "selected" : "auto",
 			devices: this._config.devices || []
@@ -21288,19 +22740,19 @@ var Rr = class extends F {
       ${this._catalog.error ? A`<p class="error">${this._catalog.error.message}</p>` : M}`;
 	}
 };
-customElements.define("bambu-dashboard-card-editor", Rr);
+customElements.define("bambu-dashboard-card-editor", li);
 // src/card.ts
-var zr = {
+var ui = {
 	overview: "grid",
 	ams: "spool",
 	files: "folder",
 	parameters: "tune"
-}, Br = 6e4, Vr = class extends F {
+}, di = 6e4, fi = class extends P {
 	constructor(...e) {
 		super(...e), this._config = {
 			type: "custom:bambu-dashboard-card",
 			discovery: "auto"
-		}, this._catalogState = { loading: !0 }, this._selected = null, this._initialSelectionApplied = !1, this._tab = "overview", this._search = "", this._fleetFilter = "all", this._error = "", this._notice = "", this._filesError = "", this._filesLoading = !1, this._pending = /* @__PURE__ */ new Map(), this._transfer = "", this.dialogGeneration = 0, this._now = Date.now();
+		}, this._catalogState = { loading: !0 }, this._selected = null, this._initialSelectionApplied = !1, this._tab = "overview", this._search = "", this._fleetFilter = "all", this.studio = new ir(this), this._error = "", this._notice = "", this._filesError = "", this._filesLoading = !1, this._pending = /* @__PURE__ */ new Map(), this._transfer = "", this.dialogGeneration = 0, this._now = Date.now();
 	}
 	static {
 		this.properties = {
@@ -21322,7 +22774,7 @@ var zr = {
 		};
 	}
 	static {
-		this.styles = a(Rn);
+		this.styles = a(dr);
 	}
 	set hass(e) {
 		let t = this._hass;
@@ -21334,6 +22786,8 @@ var zr = {
 	setConfig(e) {
 		if (!e || e.discovery === "selected" && !Array.isArray(e.devices)) throw Error("Selected discovery requires a devices array.");
 		if (e.default_device !== void 0 && typeof e.default_device != "string") throw Error("default_device must be a device ID, \"auto\", or \"overview\".");
+		if (e.studio_camera !== void 0 && !jn(e.studio_camera)) throw Error("studio_camera must be a Home Assistant camera entity ID (camera.*).");
+		e.studio_ptz !== void 0 && Mn(e.studio_ptz);
 		let t = this._config.default_device !== e.default_device || this._config.discovery !== e.discovery || JSON.stringify(this._config.devices) !== JSON.stringify(e.devices);
 		this._config = { ...e }, t && (this._initialSelectionApplied = !1);
 	}
@@ -21358,24 +22812,24 @@ var zr = {
 	connectedCallback() {
 		super.connectedCallback(), this.attachCatalog(), this._now = Date.now(), this.clock = setInterval(() => {
 			this._now = Date.now();
-		}, Br);
+		}, di);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this.unsubscribe?.(), this.unsubscribe = void 0, this.connection = void 0, clearInterval(this.clock), this.clock = void 0, this.downloadUrl && URL.revokeObjectURL(this.downloadUrl);
 	}
 	attachCatalog() {
-		this._hass && this.connection !== this._hass.connection && (this.unsubscribe?.(), this.connection = this._hass.connection, this.unsubscribe = Ye(this._hass).subscribe((e) => {
+		this._hass && this.connection !== this._hass.connection && (this.unsubscribe?.(), this.connection = this._hass.connection, this.unsubscribe = Xe(this._hass).subscribe((e) => {
 			this._catalogState = e;
 		}));
 	}
 	get language() {
-		return this._config.language && this._config.language !== "auto" ? An(this._config.language) : An(this._hass?.language);
+		return this._config.language && this._config.language !== "auto" ? Yn(this._config.language) : Yn(this._hass?.language);
 	}
 	t(e) {
 		return X(this.language, e);
 	}
 	get printers() {
-		return this._catalogState.snapshot && this._hass ? dt(this._catalogState.snapshot, this._hass, this._config) : [];
+		return this._catalogState.snapshot && this._hass ? ft(this._catalogState.snapshot, this._hass, this._config) : [];
 	}
 	get currentPrinters() {
 		return this.printers.filter((e) => !this._selected || e.id === this._selected);
@@ -21390,10 +22844,10 @@ var zr = {
 	}
 	get client() {
 		if (!this._hass) throw Error("Home Assistant is not connected.");
-		return new dn(this._hass);
+		return new fn(this._hass);
 	}
 	target(e) {
-		let t = (this._catalogState.snapshot && this._hass ? dt(this._catalogState.snapshot, this._hass, {
+		let t = (this._catalogState.snapshot && this._hass ? ft(this._catalogState.snapshot, this._hass, {
 			type: this._config.type,
 			discovery: "auto"
 		}) : []).find((t) => t.id === e);
@@ -21406,7 +22860,7 @@ var zr = {
 	}
 	willUpdate(e) {
 		if (!e.has("_selected") && !e.has("hass") && !e.has("_catalogState") && !e.has("_config")) return;
-		let t = this.printers, n = this._catalogState.snapshot && this._hass ? dt(this._catalogState.snapshot, this._hass, {
+		let t = this.printers, n = this._catalogState.snapshot && this._hass ? ft(this._catalogState.snapshot, this._hass, {
 			type: this._config.type,
 			discovery: "auto"
 		}) : [];
@@ -21417,23 +22871,23 @@ var zr = {
 		}
 	}
 	updated() {
-		Mn(this.renderRoot);
+		ar(this.renderRoot);
 	}
 	value(e) {
-		return Nn(this.language, e);
+		return or(this.language, e);
 	}
 	sensor(e, t) {
-		return this.value(nt(e, t, "sensor", !0));
+		return this.value(rt(e, t, "sensor", !0));
 	}
 	remaining(e) {
-		let t = nt(e, "remaining_time", "sensor", !0), n = pn(e);
-		if (mn(e, n)) return this.t("estimatePending");
+		let t = rt(e, "remaining_time", "sensor", !0), n = mn(e);
+		if (hn(e, n)) return this.t("estimatePending");
 		if (n === null) return this.value(t);
 		let r = Math.round(n / 6e4), i = Math.floor(r / 60), a = r % 60;
 		return [i ? `${i} ${this.t("hourUnit")}` : "", a || !i ? `${a} ${this.t("minuteUnit")}` : ""].filter(Boolean).join(" ");
 	}
 	completionEstimate(e) {
-		let t = hn(e, this._now), n = t === null ? null : new Intl.DateTimeFormat(this.language, {
+		let t = gn(e, this._now), n = t === null ? null : new Intl.DateTimeFormat(this.language, {
 			month: "2-digit",
 			day: "2-digit",
 			hour: "2-digit",
@@ -21444,7 +22898,7 @@ var zr = {
 		return A`<div class="completion-estimate"><span>${this.t("estimatedFinish")}</span>${t === null ? A`<small>${e.status === "pause" ? this.t("estimatePaused") : "—"}</small>` : A`<time datetime=${new Date(t).toISOString()}>${n}</time>`}</div>`;
 	}
 	status(e) {
-		return Fn(this.language, e.status);
+		return cr(this.language, e.status);
 	}
 	taskLabel(e) {
 		return e.task ? e.task : this.t(!H(e) && e.status !== "idle" ? "fileUnknown" : "noTask");
@@ -21483,7 +22937,7 @@ var zr = {
 					confirmed: r
 				});
 			} catch (n) {
-				this.clearPending(e), this._error = `${t}: ${L(n).message}`;
+				this.clearPending(e), this._error = `${t}: ${I(n).message}`;
 			}
 		}
 	}
@@ -21501,7 +22955,7 @@ var zr = {
 		try {
 			this._files = await this.client.files();
 		} catch (e) {
-			this._filesError = L(e).message;
+			this._filesError = I(e).message;
 		} finally {
 			this._filesLoading = !1;
 		}
@@ -21513,7 +22967,7 @@ var zr = {
 			let n = document.createElement("a");
 			n.href = this.downloadUrl, n.download = e.filename, n.click();
 		} catch (e) {
-			this._error = L(e).message;
+			this._error = I(e).message;
 		}
 	}
 	async openStart(e, t) {
@@ -21536,7 +22990,7 @@ var zr = {
 				amsMapping: ""
 			}
 		}, t) try {
-			let e = an(await this.client.fileBytes(t));
+			let e = on(await this.client.fileBytes(t));
 			if (n !== this.dialogGeneration || this._dialog?.kind !== "start") return;
 			this._dialog = {
 				...this._dialog,
@@ -21551,7 +23005,7 @@ var zr = {
 			n === this.dialogGeneration && this._dialog?.kind === "start" && (this._dialog = {
 				...this._dialog,
 				loading: !1,
-				error: L(e).message
+				error: I(e).message
 			});
 		}
 	}
@@ -21573,16 +23027,16 @@ var zr = {
 		if (e?.kind !== "start") return;
 		let t = e.printerId, n = this.target(t);
 		try {
-			if (cn(e.options, e.metadata?.plates), e.file) {
+			if (ln(e.options, e.metadata?.plates), e.file) {
 				if (!e.metadata) throw Error("Project metadata has not been verified.");
-				let t = sn(e.metadata, n.model, it(R(n.entities, "nozzle_diameter")));
+				let t = cn(e.metadata, n.model, B(L(n.entities, "nozzle_diameter")));
 				if (t.length) throw Error(t.join(" "));
 			} else if (!e.acknowledged) throw Error(this.t("manualConfirm"));
 			if (e.options.useAms && !n.ams.some((e) => !e.external)) throw Error("No AMS is registered for this printer.");
 		} catch (t) {
 			this._dialog = {
 				...e,
-				error: L(t).message
+				error: I(t).message
 			};
 			return;
 		}
@@ -21594,10 +23048,10 @@ var zr = {
 		}, (e) => ["prepare", "running"].includes(e.status));
 	}
 	render() {
-		let e = this.printers, t = e.find((e) => e.id === this._selected), n = Tn(e), r = [...new Set((t ? [t] : e).map((e) => H(e) ? "ha-bambulab" : "Creality"))];
-		return A`<div lang=${this.language} dir=${kn(this.language)}><div class="shell">
+		let e = this.printers, t = e.find((e) => e.id === this._selected), n = On(e), r = [...new Set((t ? [t] : e).map((e) => H(e) ? "ha-bambulab" : "Creality"))];
+		return A`<div lang=${this.language} dir=${Jn(this.language)}><div class="shell">
       <header class="topbar"><div class="brand"><span class="brand-mark">${Z("printer")}</span><div><div class="brand-title">${this._config.title || "Bambu Dashboard"}</div><div class="brand-subtitle">HOME ASSISTANT · ${this.t("printWorkspace")}</div></div></div>
-      <div class="top-actions"><span class="connection"><span class="dot ${this._catalogState.error ? "failed" : "ready"}"></span>${r.join(" · ") || "Home Assistant"}</span><button class="icon-button" aria-label=${this.t("refresh")} @click=${() => this._hass && void Ye(this._hass).refresh()}>${Z("refresh")}</button></div></header>
+      <div class="top-actions"><span class="connection"><span class="dot ${this._catalogState.error ? "failed" : "ready"}"></span>${r.join(" · ") || "Home Assistant"}</span><button class="icon-button" aria-label=${this.t("refresh")} @click=${() => this._hass && void Xe(this._hass).refresh()}>${Z("refresh")}</button></div></header>
       <div class="workspace">${this.renderSidebar(e)}<main class="main">
         <div class="mobile-picker"><select aria-label=${this.t("printers")} data-value=${this._selected || ""} @change=${(e) => this.selectPrinter(e.target.value || null)}><option value="">${this.t("allPrinters")}</option>${e.map((e) => A`<option value=${e.id}>${e.name}</option>`)}</select></div>
         <div class="page-heading"><div><div class="eyebrow">${t ? t.model : this.t("printFarm")}</div><h1>${t?.name || this.t("workspace")}</h1>${t ? A`<p class="description ha-name">${this.t("haName")}: ${t.haName}</p>` : M}<p class="description">${t ? `${this.status(t)} · ${H(t) ? this.value(t.stage) : this.t("readOnly")}` : this.t("subtitle")}</p></div>
@@ -21608,14 +23062,14 @@ var zr = {
 		}}><b>${n.offline}</b>${this.t("offline")}</button></div></div>
         ${this.renderBanners()}
         ${this._catalogState.error ? A`<div class="banner error">${Z("alert")}<div>${this.t("registryError")}: ${this._catalogState.error.message}</div></div>` : M}
-        <nav class="tabs" aria-label=${this.t("printWorkspace")}>${this.availableTabs(e).map((e) => A`<button class=${this._tab === e ? "active" : ""} @click=${() => this.setTab(e)}>${Z(zr[e])}${this.t(e)}</button>`)}</nav>
+        <nav class="tabs" aria-label=${this.t("printWorkspace")}>${this.availableTabs(e).map((e) => A`<button class=${this._tab === e ? "active" : ""} @click=${() => this.setTab(e)}>${Z(ui[e])}${this.t(e)}</button>`)}</nav>
         ${this._catalogState.loading && !this._catalogState.snapshot ? this.renderEmpty("refresh", this.t("discover")) : e.length ? this.renderContent(t) : this.renderEmpty("printer", this.t("noPrinters"))}
       </main></div></div>${this.renderDialog()}</div>`;
 	}
 	renderSidebar(e) {
 		return A`<aside class="sidebar"><div class="sidebar-label">${this.t("printWorkspace")}</div><button class=${this._selected ? "" : "selected"} @click=${() => this.selectPrinter(null)}>${Z("grid")}${this.t("allPrinters")}</button><div class="sidebar-rule"></div><div class="sidebar-label">${this.t("printers")}</div>
-      ${Ge(e, (e) => e.id, (e) => A`<button class="printer-link ${this._selected === e.id ? "selected" : ""}" title=${`${e.name} · ${e.haName}`} @click=${() => this.selectPrinter(e.id)}>${Z("printer")}<span class="name">${e.name}<small class="model">${e.haName === e.name ? e.model : e.haName}</small></span><span class="dot ${e.status}"></span></button>`)}
-      <div class="sidebar-foot">Bambu Dashboard Card<br>v${Ke} · ${this.t("communityProject")}</div></aside>`;
+      ${Ke(e, (e) => e.id, (e) => A`<button class="printer-link ${this._selected === e.id ? "selected" : ""}" title=${`${e.name} · ${e.haName}`} @click=${() => this.selectPrinter(e.id)}>${Z("printer")}<span class="name">${e.name}<small class="model">${e.haName === e.name ? e.model : e.haName}</small></span><span class="dot ${e.status}"></span></button>`)}
+      <div class="sidebar-foot">Bambu Dashboard Card<br>v${qe} · ${this.t("communityProject")}</div></aside>`;
 	}
 	renderBanners() {
 		return A`${this._error ? A`<div class="banner error" role="alert">${Z("alert")}<div class="copy">${this._error}</div><button class="icon-button" aria-label=${this.t("close")} @click=${() => {
@@ -21634,7 +23088,7 @@ var zr = {
 		if (this._tab === "parameters") return this.renderParameters();
 		if (this._tab === "ams") return A`${this.currentPrinters.filter(H).map((e) => this.renderAms(e, !0))}`;
 		if (e) return this.renderDetail(e);
-		let t = Tn(this.printers), n = [
+		let t = On(this.printers), n = [
 			{
 				id: "all",
 				label: "allPrinters"
@@ -21655,25 +23109,35 @@ var zr = {
 				id: "offline",
 				label: "offline"
 			}
-		], r = this.printers.filter((e) => wn(e, this._fleetFilter));
-		return A`<div class="fleet-filters" role="group" aria-label=${this.t("fleetFilter")}>${n.map(({ id: e, label: n }) => A`<button class="button small ${this._fleetFilter === e ? "selected" : ""}" aria-pressed=${this._fleetFilter === e} @click=${() => {
+		], r = this.printers.filter((e) => Dn(e, this._fleetFilter)), i = this._fleetFilter === "all" && this._catalogState.snapshot ? this.studio.render(this.language, this._catalogState.snapshot, this._config) : void 0;
+		return A`<div class="fleet-toolbar">
+      <div class="fleet-filters" role="group" aria-label=${this.t("fleetFilter")}>${n.map(({ id: e, label: n }) => A`<button class="button small ${this._fleetFilter === e ? "selected" : ""}" aria-pressed=${this._fleetFilter === e} @click=${() => {
 			this._fleetFilter = e;
-		}}>${this.t(n)}<b>${t[e]}</b></button>`)}</div>${r.length ? A`<div class="printer-grid">${Ge(r, (e) => e.id, (e) => this.renderTile(e))}</div>` : this.renderEmpty("search", this.t("fleetNoMatches"))}`;
+		}}>${this.t(n)}<b>${t[e]}</b></button>`)}</div>
+      ${i?.actions}
+    </div>
+      ${r.length ? A`<div class="printer-grid">
+        ${Ke(r, (e) => e.id, (e) => this.renderTile(e))}
+        ${i?.tiles}
+      </div>` : this.renderEmpty("search", this.t("fleetNoMatches"))}`;
 	}
 	renderTile(e) {
-		let t = Cn(e), n = this.taskLabel(e), r = ft(e), i = at(e), a = nt(e, "speed_profile", "sensor", !0), o = i === null ? B(a) === null ? this.value(a) : this.t("unknown") : `${i}%`;
+		let t = En(e), n = this.taskLabel(e), r = pt(e), i = ot(e), a = rt(e, "speed_profile", "sensor", !0), o = i === null ? z(a) === null ? this.value(a) : this.t("unknown") : `${i}%`;
 		return A`<article class="panel printer-card"><button class="card-heading" @click=${() => this.selectPrinter(e.id)}><span class="machine-badge">${Z("printer")}</span><span class="heading-copy"><b>${e.name}</b><small>${e.haName === e.name ? e.model : `${e.model} · ${e.haName}`}</small></span>${this.statusBadge(e)}</button>
-      <button class="tile-diagnostics ${t.attention ? "fault" : t.diagnostic.status}" aria-label=${`${this.t("openAlerts")} · ${e.name}`} @click=${() => void this.openPrinterAlerts(e.id)}>${Z("alert")}<span>${this.t(t.offline ? "alertsOffline" : t.attention ? "alertsActive" : t.diagnostic.status === "clear" ? "alertsClear" : "alertsUnknown")}</span>${Z("arrow")}</button>
+      <div class="tile-health">
+        <button class="tile-diagnostics ${t.attention ? "fault" : t.diagnostic.status}" aria-label=${`${this.t("openAlerts")} · ${e.name}`} @click=${() => void this.openPrinterAlerts(e.id)}>${Z("alert")}<span>${this.t(t.offline ? "alertsOffline" : t.attention ? "alertsActive" : t.diagnostic.status === "clear" ? "alertsClear" : "alertsUnknown")}</span>${Z("arrow")}</button>
+        ${gr(e, this.language, this._hass?.user)}
+      </div>
       <div class="tile-media"><bambu-printer-camera .hass=${this._hass} .printer=${e} .registry=${this._catalogState.snapshot} .language=${this.language}></bambu-printer-camera>
       <div class="project-preview" aria-label=${this.t("projectPreview")}>${e.cover && r ? A`<bambu-dashboard-file-image .hass=${this._hass} .entity=${e.cover.entry.entity_id} .version=${r}><div class="preview-empty">${Z("folder")}<span>${this.t("noProjectPreview")}</span></div></bambu-dashboard-file-image>` : A`<div class="preview-empty">${Z("folder")}<span>${this.t("noProjectPreview")}</span></div>`}<span class="preview-caption">${this.t("projectPreview")}</span></div></div>
       <div class="tile-content"><div class="task-line">${Z("folder")}<span>${n}</span></div>${this.progress(e)}<div class="tile-metrics"><div><span>${this.t("remaining")}</span><strong>${this.remaining(e)}</strong>${this.completionEstimate(e)}</div><div><span>${this.t("nozzle")}</span><strong>${this.sensor(e, "nozzle_temp")}</strong></div><div><span>${this.t("bed")}</span><strong>${this.sensor(e, "bed_temp")}</strong></div><div class="tile-speed"><span>${this.t("speed")}</span><strong>${o}</strong></div></div>
-      <div class="tile-footer"><div class="filament-groups">${e.ams.map((e) => A`<div class="filament-group" role="group" aria-label=${this.filamentSourceLabel(e)} title=${e.device.name_by_user || e.device.name || this.filamentSourceLabel(e)}><span class="filament-source">${Z("spool")}${this.filamentSourceLabel(e)}</span><div class="filament-dots">${e.slots.map(({ entity: e }) => A`<span title=${ot(e)} class="filament-dot ${e.state?.attributes.active ? "active" : ""}" style=${`--filament:${gt(e.state?.attributes.color) || "transparent"}`}></span>`)}</div></div>`)}</div><button class="button small" @click=${() => this.selectPrinter(e.id)}>${this.t("details")}${Z("arrow")}</button></div></div></article>`;
+      <div class="tile-footer"><div class="filament-groups">${e.ams.map((e) => A`<div class="filament-group" role="group" aria-label=${this.filamentSourceLabel(e)} title=${e.device.name_by_user || e.device.name || this.filamentSourceLabel(e)}><span class="filament-source">${Z("spool")}${this.filamentSourceLabel(e)}</span><div class="filament-dots">${e.slots.map(({ entity: e }) => A`<span title=${st(e)} class="filament-dot ${e.state?.attributes.active ? "active" : ""}" style=${`--filament:${_t(e.state?.attributes.color) || "transparent"}`}></span>`)}</div></div>`)}</div><button class="button small" @click=${() => this.selectPrinter(e.id)}>${this.t("details")}${Z("arrow")}</button></div></div></article>`;
 	}
 	filamentSourceLabel(e) {
 		return e.external ? this.t("external") : e.device.model || e.device.name_by_user || e.device.name || "AMS";
 	}
 	renderDetail(e) {
-		let t = H(e), n = ft(e), r = [
+		let t = H(e), n = pt(e), r = [
 			[
 				"nozzle",
 				"nozzle_temp",
@@ -21697,7 +23161,7 @@ var zr = {
 		}, {
 			id: "job",
 			label: this.t("task"),
-			content: A`<section class="panel current-job"><div class="panel-head"><h2>${Z("folder")} ${this.t("task")}</h2>${this.statusBadge(e)}</div><div class="panel-body"><div class="job-top">${e.cover && n ? A`<bambu-dashboard-file-image class="job-cover" .hass=${this._hass} .entity=${e.cover.entry.entity_id} .version=${n}></bambu-dashboard-file-image>` : M}<div class="job-name">${this.taskLabel(e)}</div></div>${t ? A`<div class="job-stage"><span>${this.t("stage")}</span><b>${Ln(this.language, e.stage)}</b></div>` : M}${this.progress(e)}<div class="job-summary"><div><span>${this.t("remaining")}</span><b>${this.remaining(e)}</b>${this.completionEstimate(e)}</div><div><span>${this.t("layers")}</span><b>${this.sensor(e, "current_layer")} / ${this.sensor(e, "total_layers")}</b></div></div></div></section>`
+			content: A`<section class="panel current-job"><div class="panel-head"><h2>${Z("folder")} ${this.t("task")}</h2>${this.statusBadge(e)}</div><div class="panel-body"><div class="job-top">${e.cover && n ? A`<bambu-dashboard-file-image class="job-cover" .hass=${this._hass} .entity=${e.cover.entry.entity_id} .version=${n}></bambu-dashboard-file-image>` : M}<div class="job-name">${this.taskLabel(e)}</div></div>${t ? A`<div class="job-stage"><span>${this.t("stage")}</span><b>${ur(this.language, e.stage)}</b></div>` : M}${this.progress(e)}<div class="job-summary"><div><span>${this.t("remaining")}</span><b>${this.remaining(e)}</b>${this.completionEstimate(e)}</div><div><span>${this.t("layers")}</span><b>${this.sensor(e, "current_layer")} / ${this.sensor(e, "total_layers")}</b></div></div></div></section>`
 		}];
 		return t && i.push({
 			id: "controls",
@@ -21718,7 +23182,7 @@ var zr = {
 		}), t && i.push({
 			id: "device-health",
 			label: this.t("deviceHealth"),
-			content: A`<bambu-printer-diagnostics .printer=${e} .language=${this.language} variant="device"></bambu-printer-diagnostics>`
+			content: A`<bambu-printer-diagnostics .printer=${e} .language=${this.language} .user=${this._hass?.user} variant="device"></bambu-printer-diagnostics>`
 		}), e.ams.length ? i.push(...e.ams.map((t) => ({
 			id: `ams:${t.device.id}`,
 			label: this.filamentSourceLabel(t),
@@ -21735,28 +23199,32 @@ var zr = {
 			id: "notifications",
 			label: this.t("completionNotifications"),
 			content: A`<bambu-completion-notifications .hass=${this._hass} .printer=${e} .registry=${this._catalogState.snapshot} .language=${this.language} .compact=${!0}></bambu-completion-notifications>`
+		}), i.push({
+			id: "fault-notifications",
+			label: this.t("faultNotifications"),
+			content: A`<bambu-fault-notifications .hass=${this._hass} .printer=${e} .registry=${this._catalogState.snapshot} .language=${this.language} .compact=${!0}></bambu-fault-notifications>`
 		}), A`<bambu-detail-layout .hass=${this._hass} .printerId=${e.id} .language=${this.language} .cards=${i}></bambu-detail-layout>`;
 	}
 	renderControls(e) {
 		let t = this._pending.has(e.id), n = e.speed?.state?.attributes.options;
-		return A`<button class="button primary" style="width:100%" ?disabled=${!V(e) || t} @click=${() => void this.openStart(e)}>${Z("play")}${this.t("start")}</button><div class="control-row"><button class="button" ?disabled=${t || !(e.status === "running" ? z(e.pause) : e.status === "pause" && z(e.resume))} @click=${() => this.press(e, e.status === "pause" ? "resume" : "pause")}>${Z(e.status === "pause" ? "play" : "pause")}${this.t(e.status === "pause" ? "resumeAction" : "pauseAction")}</button><button class="button danger" ?disabled=${t || !["running", "pause"].includes(e.status) || !z(e.stop)} @click=${() => this.press(e, "stop")}>${Z("stop")}${this.t("stopAction")}</button></div>
-      <div class="control-divider"></div><label class="field"><span>${this.t("speed")}</span><select data-value=${B(e.speed) || ""} ?disabled=${t || e.status !== "running" || !z(e.speed)} @change=${(t) => {
+		return A`<button class="button primary" style="width:100%" ?disabled=${!V(e) || t} @click=${() => void this.openStart(e)}>${Z("play")}${this.t("start")}</button><div class="control-row"><button class="button" ?disabled=${t || !(e.status === "running" ? R(e.pause) : e.status === "pause" && R(e.resume))} @click=${() => this.press(e, e.status === "pause" ? "resume" : "pause")}>${Z(e.status === "pause" ? "play" : "pause")}${this.t(e.status === "pause" ? "resumeAction" : "pauseAction")}</button><button class="button danger" ?disabled=${t || !["running", "pause"].includes(e.status) || !R(e.stop)} @click=${() => this.press(e, "stop")}>${Z("stop")}${this.t("stopAction")}</button></div>
+      <div class="control-divider"></div><label class="field"><span>${this.t("speed")}</span><select data-value=${z(e.speed) || ""} ?disabled=${t || e.status !== "running" || !R(e.speed)} @change=${(t) => {
 			let n = t.target.value;
-			this.runAction(e.id, `${e.name} · ${this.t("speed")}`, (e) => this.client.speed(e, n), (e) => B(e.speed) === n);
+			this.runAction(e.id, `${e.name} · ${this.t("speed")}`, (e) => this.client.speed(e, n), (e) => z(e.speed) === n);
 		}}><option value="" disabled>${this.value(e.speed)}</option>${Array.isArray(n) ? n.map((e) => A`<option value=${String(e)}>${String(e)}</option>`) : M}</select></label><div class="helper">${this.t("speedHelp")}</div>
-      <div class="control-divider"></div><div class="light-control"><span>${Z("light")} ${this.t("light")}</span><button class="button small ${B(e.light) === "on" ? "on" : ""}" ?disabled=${t || !z(e.light) || !["on", "off"].includes(B(e.light) || "")} @click=${() => {
-			let t = B(e.light) === "on" ? "off" : "on";
-			this.runAction(e.id, `${e.name} · ${this.t("light")}`, (e) => this.client.light(e), (e) => B(e.light) === t);
-		}}>${B(e.light) === "on" ? this.t("on") : B(e.light) === "off" ? this.t("off") : this.value(e.light)}</button></div><div class="helper">${this.t("lightHelp")}</div>`;
+      <div class="control-divider"></div><div class="light-control"><span>${Z("light")} ${this.t("light")}</span><button class="button small ${z(e.light) === "on" ? "on" : ""}" ?disabled=${t || !R(e.light) || !["on", "off"].includes(z(e.light) || "")} @click=${() => {
+			let t = z(e.light) === "on" ? "off" : "on";
+			this.runAction(e.id, `${e.name} · ${this.t("light")}`, (e) => this.client.light(e), (e) => z(e.light) === t);
+		}}>${z(e.light) === "on" ? this.t("on") : z(e.light) === "off" ? this.t("off") : this.value(e.light)}</button></div><div class="helper">${this.t("lightHelp")}</div>`;
 	}
 	renderAms(e, t) {
 		return e.ams.length ? A`${e.ams.map((n) => this.renderAmsUnit(e, n, t))}` : A`<div class="ams-section">${this.renderEmpty("spool", `${t ? `${e.name} · ` : ""}${this.t("noAms")}`)}</div>`;
 	}
 	renderAmsUnit(e, t, n) {
-		let r = R(t.entities, "humidity"), i = R(t.entities, "ams_temp");
+		let r = L(t.entities, "humidity"), i = L(t.entities, "ams_temp");
 		return A`<section class="panel ams-section"><div class="panel-head"><h2>${Z("spool")} ${n ? `${e.name} · ` : ""}${t.external ? this.t("external") : t.device.name_by_user || t.device.model}</h2><span class="description">${t.slots.length} ${t.external ? "" : this.t("slots")}</span></div><div class="ams-grid">${t.slots.map(({ index: e, entity: n }) => {
-			let r = n.state?.attributes || {}, i = _t(n);
-			return A`<div class="spool ${r.active === !0 ? "active" : ""}" style=${`--filament:${gt(r.color) || "var(--bd-raised)"}`}><div class="spool-index">${t.external ? this.t("external") : `${this.t("slot")} ${String(e).padStart(2, "0")}`}</div>${r.active === !0 ? A`<span class="active-label">● ${this.t("active")}</span>` : M}<div class="spool-visual"></div><h3>${r.empty === !0 ? this.t("empty") : this.value(n)}</h3><div class="material">${typeof r.type == "string" ? r.type : "—"} ${gt(r.color) || ""}</div><div class="remain">${i === null ? this.t("remainingUnknown") : `${i}%`}</div></div>`;
+			let r = n.state?.attributes || {}, i = vt(n);
+			return A`<div class="spool ${r.active === !0 ? "active" : ""}" style=${`--filament:${_t(r.color) || "var(--bd-raised)"}`}><div class="spool-index">${t.external ? this.t("external") : `${this.t("slot")} ${String(e).padStart(2, "0")}`}</div>${r.active === !0 ? A`<span class="active-label">● ${this.t("active")}</span>` : M}<div class="spool-visual"></div><h3>${r.empty === !0 ? this.t("empty") : this.value(n)}</h3><div class="material">${typeof r.type == "string" ? r.type : "—"} ${_t(r.color) || ""}</div><div class="remain">${i === null ? this.t("remainingUnknown") : `${i}%`}</div></div>`;
 		})}</div>${r || i ? A`<div class="ams-extra">${r ? A`<span>${this.t("humidity")}: ${this.value(r)}</span>` : M}${i ? A`<span>${this.t("temperature")}: ${this.value(i)}</span>` : M}</div>` : M}</section>`;
 	}
 	renderFiles() {
@@ -21764,7 +23232,7 @@ var zr = {
 		return A`<div class="section-heading"><div><h2>${this.t("cachedFiles")}</h2><p class="description">${this.t("cacheHelp")}</p></div><button class="button small" ?disabled=${this._filesLoading} @click=${() => void this.loadFiles()}>${Z("refresh")}${this.t("refresh")}</button></div>
       ${this._filesError ? A`<div class="banner error" style="margin-top:18px" role="alert">${Z("alert")}<div>${this._filesError}</div></div>` : M}
       ${this._filesLoading ? this.renderEmpty("refresh", this.t("loading")) : e?.length ? A`<section class="panel file-list">${e.map((e) => {
-			let t = this.printers.find((t) => t.id === (this._selected || e.printer_device_id)), n = t && V(t) ? t : this.printers.find((e) => V(e) && !this._pending.has(e.id)), r = $t(e.size);
+			let t = this.printers.find((t) => t.id === (this._selected || e.printer_device_id)), n = t && V(t) ? t : this.printers.find((e) => V(e) && !this._pending.has(e.id)), r = en(e.size);
 			return A`<div class="file-row">
           <div class="file-preview">${r && e.thumbnail_path ? A`<bambu-dashboard-file-image .hass=${this._hass} .path=${e.thumbnail_path}></bambu-dashboard-file-image>` : Z("folder")}</div>
           <div><div class="file-title">${e.filename}</div>
@@ -21793,11 +23261,11 @@ var zr = {
 		let e = this._search.toLocaleLowerCase(), t = this.currentPrinters.flatMap((e) => e.allEntities.map((t) => ({
 			printer: e,
 			entity: t
-		}))).filter(({ printer: t, entity: n }) => `${t.name} ${t.haName} ${ot(n)} ${n.entry.entity_id} ${n.state?.state || ""}`.toLocaleLowerCase().includes(e));
+		}))).filter(({ printer: t, entity: n }) => `${t.name} ${t.haName} ${st(n)} ${n.entry.entity_id} ${n.state?.state || ""}`.toLocaleLowerCase().includes(e));
 		return A`<div class="section-heading"><div><h2>${this.t("parameters")}</h2><p class="description">${t.length} ${this.t("entities")}</p></div></div><label class="search-box">${Z("search")}<input aria-label=${this.t("search")} placeholder=${this.t("search")} .value=${this._search} @input=${(e) => {
 			this._search = e.target.value;
 		}}/></label>
-      ${t.length ? A`<section class="panel" style="overflow-x:auto"><table class="parameter-table"><thead><tr><th>${this.t("entity")}</th><th>${this.t("value")}</th><th>${this.t("details")}</th></tr></thead><tbody>${Ge(t, ({ entity: e }) => e.entry.entity_id, ({ printer: e, entity: t }) => A`<tr><td><div class="entity-name">${ot(t)}</div><div class="entity-id">${e.name} · ${et(t.entry.entity_id)}</div></td><td><span class="entity-value">${this.value(t)}</span></td><td><details><summary>${this.t("attributes")}</summary><div class="entity-id">${t.entry.entity_id}</div><dl class="attribute-grid"><dt>${this.t("updated")}</dt><dd>${this.date(t.state?.last_updated)}</dd>${Object.entries(pt(t)).map(([e, t]) => A`<dt>${e}</dt><dd>${typeof t == "object" ? JSON.stringify(t, null, 2) : String(t)}</dd>`)}</dl>${H(e) ? A`<button class="button small" @click=${() => this.dispatchEvent(new CustomEvent("hass-more-info", {
+      ${t.length ? A`<section class="panel" style="overflow-x:auto"><table class="parameter-table"><thead><tr><th>${this.t("entity")}</th><th>${this.t("value")}</th><th>${this.t("details")}</th></tr></thead><tbody>${Ke(t, ({ entity: e }) => e.entry.entity_id, ({ printer: e, entity: t }) => A`<tr><td><div class="entity-name">${st(t)}</div><div class="entity-id">${e.name} · ${tt(t.entry.entity_id)}</div></td><td><span class="entity-value">${this.value(t)}</span></td><td><details><summary>${this.t("attributes")}</summary><div class="entity-id">${t.entry.entity_id}</div><dl class="attribute-grid"><dt>${this.t("updated")}</dt><dd>${this.date(t.state?.last_updated)}</dd>${Object.entries(mt(t)).map(([e, t]) => A`<dt>${e}</dt><dd>${typeof t == "object" ? JSON.stringify(t, null, 2) : String(t)}</dd>`)}</dl>${H(e) ? A`<button class="button small" @click=${() => this.dispatchEvent(new CustomEvent("hass-more-info", {
 			detail: { entityId: t.entry.entity_id },
 			bubbles: !0,
 			composed: !0
@@ -21808,7 +23276,7 @@ var zr = {
 		if (!e) return M;
 		let t = this.printers.filter(H).find((t) => t.id === e.printerId);
 		if (!t) return A`<div class="overlay"><section class="dialog" role="dialog" aria-modal="true"><div class="dialog-body">${this.t("targetRemoved")}</div><div class="dialog-footer"><button class="button" @click=${() => this.closeDialog()}>${this.t("close")}</button></div></section></div>`;
-		let n = this._pending.has(t.id), r = e.kind === "start" && e.metadata ? sn(e.metadata, t.model, it(R(t.entities, "nozzle_diameter"))).length > 0 : !1;
+		let n = this._pending.has(t.id), r = e.kind === "start" && e.metadata ? cn(e.metadata, t.model, B(L(t.entities, "nozzle_diameter"))).length > 0 : !1;
 		return A`<div class="overlay" @keydown=${(e) => {
 			e.key === "Escape" && !n && this.closeDialog();
 		}}><section class="dialog" role="dialog" aria-modal="true" aria-label=${this.t(e.kind === "stop" ? "stopAction" : "start")}><div class="panel-head"><h2>${this.t(e.kind === "stop" ? "stopAction" : "start")}</h2><button class="icon-button" ?disabled=${n} aria-label=${this.t("close")} @click=${() => this.closeDialog()}>${Z("close")}</button></div><div class="dialog-body"><div class="dialog-target"><div><span>${this.t("target")}</span><b>${t.name}</b></div><div><span>${t.model}</span><b>${this.sensor(t, "nozzle_diameter")}</b></div></div>
@@ -21822,7 +23290,7 @@ var zr = {
 	}
 	renderStartFields(e, t, n) {
 		if (t.loading) return A`<p>${this.t("checking")}</p>`;
-		let r = t.metadata ? sn(t.metadata, e.model, it(R(e.entities, "nozzle_diameter"))) : [];
+		let r = t.metadata ? cn(t.metadata, e.model, B(L(e.entities, "nozzle_diameter"))) : [];
 		return A`<label class="field"><span>${this.t("target")}</span><select aria-label=${this.t("target")} data-value=${e.id} ?disabled=${n} @change=${(e) => {
 			this._dialog = {
 				...t,
@@ -21859,10 +23327,10 @@ var zr = {
       <div class="control-divider"></div><p class="helper">${this.t("startHelp")}</p>${this._transfer ? A`<p class="progress-caption">${this._transfer}</p>` : M}`;
 	}
 };
-customElements.define("bambu-dashboard-card", Vr), window.customCards = window.customCards || [], window.customCards.push({
+customElements.define("bambu-dashboard-card", fi), window.customCards = window.customCards || [], window.customCards.push({
 	type: "bambu-dashboard-card",
 	name: "Bambu Dashboard",
 	preview: !0,
 	description: "Bambu Lab printer management and Creality monitoring."
-}), console.info(`%c BAMBU DASHBOARD %c ${Ke} `, "background:#00ae42;color:#08291f;font-weight:bold;padding:4px", "background:#15201b;color:#cfe9de;padding:4px");
-export { Vr as BambuDashboardCard };
+}), console.info(`%c BAMBU DASHBOARD %c ${qe} `, "background:#00ae42;color:#08291f;font-weight:bold;padding:4px", "background:#15201b;color:#cfe9de;padding:4px");
+export { fi as BambuDashboardCard };

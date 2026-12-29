@@ -81,7 +81,7 @@ export function slicedProject(model = 'Bambu Lab A1', nozzle = '0.4'): Uint8Arra
 export function fixtureHass(overrides: Partial<HomeAssistant> = {}): HomeAssistant {
   const registry = fixtureRegistry();
   return {
-    language: 'en', states: fixtureStates(), config: { time_zone: 'UTC' },
+    panelUrl: 'printers', language: 'en', states: fixtureStates(), config: { time_zone: 'UTC' },
     connection: { subscribeEvents: async () => () => {} },
     callWS: async <T>(message: Record<string, unknown>) => {
       if (message.type === 'config/device_registry/list') return registry.devices as T;

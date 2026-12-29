@@ -1,5 +1,104 @@
 # Current status
 
+## Independent printer fault alerts — 2026-12-29
+
+Stage 2 v1.30 adds a separate HA detail card and native fault automation
+for each supported printer per [ADR 019](adr/019-fault-reminders.md).
+The existing completion rule and its settings remain intact. See [setup and trigger behaviour](installation.md#fault-reminders).
+
+201 tests passed, along with type checking, production build, synthetic
+Chromium checks at 390 and 1260 px and simulated fault/clear/reconnect
+sequences. HA validated the triggers, conditions and actions, rendered
+the messages with simulated event attributes and served the verified module.
+The three new rules were enabled, loaded and checked against saved configs.
+One monitored Creality sensor was unavailable during setup. A simulated
+fault rendered through the saved message template was audible on an Android
+phone. This tested delivery without changing printer state or triggering
+the live automation. A real fault transition remains unverified.
+
+## Bambu connection settings — 2026-12-23 (development build)
+
+Stage 2 v1.24 adds [admin links to individual Bambu entries](adr/016-printer-connection-settings.md)
+on the overview and in Device & connection. See the [LAN and cloud guide](installation.md#switch-a-bambu-printer-between-lan-and-cloud).
+
+29 targeted tests, type checking and the production build passed.
+Synthetic Chromium checks at 312, 360 and 1280 CSS pixels covered two A1s,
+a Creality printer, four locales, mobile selection and admin visibility.
+Both targets were matched to live HA registry entries. An offline A1 was
+separately moved from cloud to LAN using the integration's options flow;
+its existing device and entry IDs persisted and live print progress resumed.
+The new dashboard module was verified over HTTP. Native settings navigation
+was checked against HA frontend source, not on a physical phone.
+
+## Camera startup and visibility — 2026-12-23 (development build)
+
+Stage 2 v1.23 adds [per-printer camera hiding and a shared HA preload
+switch](adr/015-camera-startup.md). Native playback now shows connection
+progress, reuses pending card initialization and releases stale players.
+See [studio settings](installation.md#studio-camera) and
+[printer settings](installation.md#external-ha-cameras).
+
+193 tests, type checking and production build passed. Synthetic Chromium
+checks at 360×780, 844×390 and 1280×900 covered reclaimed preview space,
+loading status, switch persistence, zoom and direction controls. The HA
+module was verified over HTTP and the hidden preference read back for
+one unequipped printer. The other two selections and the studio camera
+configuration were unchanged. A separate local video relay was tested with
+JPEG, H.264 WebRTC and HLS; the relay is not part of the card. Preloading
+was left off because idle transcoding used about 28% CPU on this host.
+These LAN checks do not measure remote phone playback.
+
+## Studio camera direction controls — 2026-12-21 (development build)
+
+Stage 2 v1.22 adds an optional four-way pad for explicitly paired HA
+buttons. See [ADR 014](adr/014-studio-pan-tilt.md) and
+[configuration](installation.md#optional-pan-and-tilt). No camera firmware,
+account credentials or vendor-specific backend are bundled in the card.
+
+188 tests, typing and production build passed. Chromium exercised the
+inline and enlarged controls with synthetic HA data at 360×780, 844×390
+and 1280×900. Separately, all four physical movements were observed in a
+live HA video stream after pressing the corresponding HA buttons. Both
+opposite-direction pairs returned within one pixel of the original center
+on frames scaled to 640×360. An observed provider connection failure did
+not issue a movement. The card reports HA service errors; for asynchronous
+backends a successful service call alone cannot confirm physical movement.
+The deployed module and dashboard mapping were read back and verified.
+
+## Overview camera management — 2026-12-21 (development build)
+
+Stage 2 v1.21 extends the studio camera with **Add camera**, live preview,
+custom titles and removal from the overview. [ADR 013](adr/013-studio-camera-management.md)
+describes the personal list and shared default. See [setup](installation.md#studio-camera).
+
+All 185 tests, type checking and the production build passed. Chromium
+tested adding a second simulated source, zooming the correct player,
+renaming, reloading and removing it. The controls fit at 360 and 1280 CSS
+pixels in all 60 locales. A real HA installation served the verified module
+and retained the original studio camera and three printer sources. This
+installation has one external camera; simultaneous real feeds were not tested.
+
+## Studio camera — 2026-12-21 (development build)
+
+Stage 2 v1.20 adds an optional independent camera on the unfiltered printer
+overview. See [ADR 012](adr/012-studio-camera.md) and the
+[setup guide](installation.md#studio-camera). This feature is not in the
+v0.2.0 release.
+
+All 181 tests, type checking and the production build passed. Chromium
+loaded the built module with a synthetic three-printer registry and native
+card stand-in at 1280×900, 360×780 and 844×390. Clicking the video, keyboard
+activation, Escape and the close control preserved the same player.
+
+Separately, a real HA installation returned the deployed module's SHA256,
+the updated dashboard and three unchanged printer camera selections. A
+local client decoded 2880×1620 H.264 WebRTC video, H.265 HLS segments and
+a JPEG snapshot from the external camera. First frames took about 7 and
+14 seconds in two successful WebRTC runs. One earlier extended check timed
+out waiting for signaling; a later session decoded 120 video frames. These
+are LAN observations, not guarantees of startup time or remote playback.
+The physical phone and public-network paths were not tested.
+
 ## v0.2.0 — 2026-12-19
 
 Stage 2 v1.19 ships Creality monitoring, the zero-byte cache fix and 60

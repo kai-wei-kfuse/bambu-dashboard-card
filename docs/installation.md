@@ -49,6 +49,8 @@ Processing may mean a cancellation, so it has no running ETA. The current
 error code is not a historical error log. Temperature charts use the recorded
 sensor and number entities. AMS, cached projects, printer controls, Bambu
 device diagnostics and completion automations below apply only to Bambu.
+The development build also supports a [fault reminder](#fault-reminders)
+for Creality. It observes the HA status sensor without sending printer commands.
 
 ## Languages
 
@@ -80,7 +82,75 @@ During printing/preparation, the overview and detail show **Estimated finish** b
 
 The overview filters printers by **All printers**, **Active jobs**, **Faults**, **Idle** or **Offline**, with counts that update from HA. Active jobs include preparation, printing and pauses; idle includes completed jobs with no reported fault. Reported print failures/HMS/print errors count as faults, while offline printers show their last reports as offline. Unknown states are not called healthy. Filters preserve printer order and apply only to the overview. Select a tile's diagnostic strip to open and focus its alert block; hidden or collapsed alert blocks are temporarily revealed without saving layout preferences.
 
+## Studio camera
+
+Available in the development build after v0.2.0.
+
+Open **All printers → Overview → Add camera**. Choose an external HA camera
+to preview it, enter an optional title and select **Save camera**. Repeat
+for additional cameras. Cameras already on the overview and printer
+integrations' own cameras are excluded. If there are no more choices,
+use the link to HA integrations to connect another camera first.
+
+Use the pencil on a camera to rename it or **Remove from overview** and
+confirm. A blank title follows the HA friendly name. This does not change
+the underlying device or the printer-specific selections. Tap a picture
+or **Expand** to enlarge it; tap again, click outside or press Escape to
+return. The same player stays mounted at both sizes. Studio cameras do not
+count as printers and are hidden in status filters and printer details.
+
+The camera list and titles are saved in HA for your account and dashboard. Refresh other
+open tabs to see changes. Cards on the same dashboard share your list.
+Without a personal list, the optional `studio_camera` YAML setting supplies
+a shared default. It must be an HA entity ID, never a stream URL.
+
+```yaml
+type: custom:bambu-dashboard-card
+discovery: auto
+studio_camera: camera.workshop
+```
+
+Your first save copies the resulting list to your account. Removing the
+last tile saves an empty list, so the default does not reappear on refresh.
+Add it again with **Add camera**. Each viewer needs HA access to the camera.
+
+For a streaming camera, HA administrators can use the pencil and switch
+**Preload video stream** on or off. This changes HA's shared preference
+immediately, even if you cancel the title edit. It can reduce startup time
+but keeps the stream running when nobody is watching. Check idle CPU and
+network use before leaving it on. It does not start a recording. Removing
+the tile does not change this setting. The card only reads the preference
+when editing and does not enable it automatically.
+
+### Optional pan and tilt
+
+Viewing a camera does not automatically provide motor control. If your HA
+integration supplies single-step movement buttons, map them explicitly in
+the card's YAML. Each button must belong to the intended camera and stop
+on its own. Do not use continuous movement, calibration or reset actions.
+
+```yaml
+studio_ptz:
+  camera.workshop:
+    up: button.workshop_tilt_up
+    down: button.workshop_tilt_down
+    left: button.workshop_pan_left
+    right: button.workshop_pan_right
+```
+
+Use the entity IDs from your HA installation. Each click calls one HA
+`button.press`; the dashboard does not repeat or retry. The controls are
+available both inline and enlarged. No mapping means no pad. If a mapped
+button is unavailable or missing the pad is disabled. A successful HA
+request does not verify the motor's physical position.
+
 ## External HA cameras
+
+If a printer exposes an empty camera entity, choose **External camera →
+Camera source → Hide camera view** and save. This removes its player from
+both the overview and details. The project preview fills the freed space.
+Use **Camera source** to restore the built-in camera or choose another
+source later. This does not disable the entity in HA.
 
 Each overview camera has an **External camera** entry; the detail camera header provides the same picker. First connect the external camera through a Home Assistant integration and verify that HA exposes a `camera.*` entity. Open the picker for the desired printer, choose the external entity and select **Save camera**. The overview and detail then use that same entity and label the source as external. Select **Built-in camera** and save to restore the printer's original source.
 
@@ -88,7 +158,23 @@ The list uses camera states accessible to the current HA session, with entity-re
 
 Selections are saved per printer and authenticated HA user with native frontend user data, restored on opening or refreshing another client. Selection needs no administrator role; installing/configuring an HA camera integration may require an HA administrator. Already-open tabs are not subscribed to live preference changes. Cancel never saves, failed saves keep the draft, and storage errors remain visible. An unavailable, unknown, disabled or removed selected source is shown explicitly, without silently switching back to the built-in camera.
 
-Authentication and image/video transport remain HA-native. The existing picture-entity renderer uses HA's reported live-stream capability or automatic image mode. No camera URL, username, password or additional streaming backend is configured in this card. Synthetic tests cover live/image selection and persistence; real external hardware playback, latency and quality remain unverified until a camera is connected.
+Authentication and image/video transport remain HA-native. The existing picture-entity renderer uses HA's reported live-stream capability or automatic image mode. No camera URL, username, password or additional streaming backend is configured in this card. Check the entity in HA first: actual playback depends on the integration, camera and client codecs.
+
+## Switch a Bambu printer between LAN and cloud
+
+In the development build, HA administrators can select **Connection settings**
+beside a printer's alert strip or under **Device & connection → Connection mode**.
+The link opens the Bambu Lab integration and highlights that printer's entry.
+It also works when the printer is offline, provided its status sensor is
+registered to one unambiguous entry.
+
+After changing the mode on the printer, select the **gear** on the highlighted
+row. For LAN-only use, select **LAN mode**, check the IP address and access
+code against the printer's network screen, and submit. For cloud use, first
+switch the printer back to cloud operation, then select the cloud account
+in the same settings. You may need to sign in again. Reuse the existing
+entry; do not add another printer. Check **Online** and **Connection mode**
+after the integration reloads. The card does not handle printer credentials.
 
 ## Diagnostics and recorded history
 
@@ -140,6 +226,24 @@ Do not register both the HACS resource and a manual resource at the same time: b
 - New print commands and stop operations use a confirmation dialog. A command response is displayed as submitted until a matching HA state is observed.
 
 No printer credentials, HA tokens, PVE access, or Samba service are required in this component's configuration.
+
+## Fault reminders
+
+In the development build, open a printer's detail view → **Printer fault
+alerts** → **Settings & test**. Select a destination and style, enable the
+reminder and save. Follow the [same phone setup](#completion-reminders)
+as for completion. Each reminder has its own switch, phone, style, test
+and native HA automation. An existing completion reminder is never migrated.
+
+- Bambu: a failed print, active HMS report or active print error. Disabled
+  or missing diagnostic entities cannot contribute. Creality: the print
+  status enters `error`. A pause or disconnection alone is not a fault.
+- A new fault is announced once. Overlapping signals and changing details
+  during the same incident do not send more messages. Once all reports
+  clear, the next incident can alert immediately. The message includes
+  the printer name and the triggering report's description or code if available.
+- No catch-up for startup or unknown/unavailable transitions. HA must be
+  connected to see the change. Saving does not send a test.
 
 ## Completion reminders
 

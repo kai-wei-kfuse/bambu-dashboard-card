@@ -2,8 +2,13 @@ import { entityAvailability, printerReading } from './printers';
 import type { EntityBinding, Printer } from './printers';
 
 export interface PrinterAlert { code?: string; description?: string; severity?: string; wiki?: string; linkRejected: boolean }
+export const bambuFaultKeys = ['hms_errors', 'print_error'] as const;
+export function faultState(printer: Printer): 'failed' | 'error' {
+  return printer.platform === 'ha_creality_ws' ? 'error' : 'failed';
+}
+
 export interface AlertGroup {
-  kind: 'hms_errors' | 'print_error';
+  kind: typeof bambuFaultKeys[number];
   entity?: EntityBinding;
   availability: ReturnType<typeof entityAvailability>;
   active: boolean | null;
@@ -78,16 +83,16 @@ export function printerAlerts(printer: Printer): {
     const offline = ['offline', 'unavailable'].includes(printer.status);
     const known = ['running', 'pause', 'finish', 'processing', 'idle', 'stopped', 'self-testing'].includes(printer.status);
     const code = diagnosticEntity(printer, 'print_status')?.state?.attributes.error_code;
-    const fault = printer.status === 'error';
+    const fault = printer.status === faultState(printer);
     return {
       groups: [], online: offline ? false : known || fault ? true : null,
       status: offline ? 'offline' : fault ? 'alert' : known ? 'clear' : 'unknown',
       errorCode: fault && (typeof code === 'number' || typeof code === 'string') ? String(code) : undefined,
     };
   }
-  const groups = [alertGroup(printer, 'hms_errors'), alertGroup(printer, 'print_error')];
+  const groups = bambuFaultKeys.map((key) => alertGroup(printer, key));
   const online = binaryReading(diagnosticEntity(printer, 'online', 'binary_sensor'));
-  const status = online === false || ['offline', 'unavailable'].includes(printer.status) ? 'offline' : printer.status === 'failed' || groups.some((group) => group.active === true) ? 'alert'
+  const status = online === false || ['offline', 'unavailable'].includes(printer.status) ? 'offline' : printer.status === faultState(printer) || groups.some((group) => group.active === true) ? 'alert'
     : online === true && printer.status !== 'unknown' && groups.every((group) => group.active === false && !group.invalid) ? 'clear' : 'unknown';
   return { groups, online, status };
 }
