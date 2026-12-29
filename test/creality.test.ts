@@ -142,6 +142,7 @@ describe('Creality WebSocket monitoring', () => {
     expect(root.querySelector('.live-metrics')!.textContent).toContain('→ 55 °C');
     expect(root.querySelector('.job-name')!.textContent).toBe('Bracket.gcode');
     expect(root.querySelector('.controls-panel, .device-health, bambu-completion-notifications')).toBeNull();
+    expect(root.querySelector('bambu-fault-notifications')?.shadowRoot?.querySelector('h2')?.textContent).toBe('打印机故障提醒');
     expect(root.querySelectorAll('.tabs button')).toHaveLength(2);
     expect(fetchWithAuth).toHaveBeenCalledWith('/api/image_proxy/image.ender?v=Bracket.gcode', expect.anything());
     expect(callApi.mock.calls.map(([method, path]) => {

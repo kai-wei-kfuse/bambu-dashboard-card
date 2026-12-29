@@ -64,6 +64,17 @@ export function printerReading(printer: Printer, key: string, domain = 'sensor',
   return findEntity(printer.entities, mapping?.[0] ?? key, mapping?.[1] ?? domain, { includeDisabled });
 }
 
+export function bambuConfigEntry(printer: Printer): string | undefined {
+  if (!isBambu(printer)) return;
+  // A device may include several integrations. Only its own status sensor identifies the printer entry.
+  const ids = new Set(printer.entities
+    .filter(({ entry }) => entry.platform === 'bambu_lab' && entry.device_id === printer.id && !entry.disabled_by
+      && domainOf(entry.entity_id) === 'sensor' && matchesKey(entry, 'print_status'))
+    .map(({ entry }) => entry.config_entry_id));
+  const [id] = ids;
+  return ids.size === 1 && typeof id === 'string' && /^[a-zA-Z0-9_-]+$/.test(id) ? id : undefined;
+}
+
 export function entityAvailability(entity?: EntityBinding): 'unsupported' | 'disabled' | 'notLoaded' | 'unavailable' | 'unknown' | 'ready' {
   if (!entity) return 'unsupported';
   if (entity.entry.disabled_by) return 'disabled';

@@ -40,6 +40,10 @@ describe('HA camera sources', () => {
     const saved = { version: 1, entityId: 'camera.workbench' };
     expect(parseCameraPreference(saved)).toEqual(saved);
     expect(parseCameraPreference(saved)).not.toBe(saved);
+    const hidden = { version: 1, entityId: null, hidden: true };
+    expect(parseCameraPreference(hidden)).toEqual(hidden);
+    expect(() => parseCameraPreference({ ...saved, hidden: true })).toThrow();
+    expect(() => parseCameraPreference({ ...hidden, hidden: 'true' })).toThrow();
     for (const value of [undefined, {}, { version: 2, entityId: null }, { version: 1 }, { version: 1, entityId: 'rtsp://example.invalid/camera' }, { version: 1, entityId: 'switch.camera' }, { version: 1, entityId: '' }]) expect(() => parseCameraPreference(value)).toThrow();
   });
 

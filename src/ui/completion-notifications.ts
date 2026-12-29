@@ -1,8 +1,8 @@
 import { LitElement, css, html, nothing } from 'lit';
 import type { PropertyValues } from 'lit';
 import { destinationKey, discoverNotifyTargets, runtimeAutomation, sameConfig } from '../domain/notifications';
-import type { NotificationStyle, SavedNotification, ServiceCatalog } from '../domain/notifications';
-import type { Printer } from '../domain/printers';
+import type { NotificationStyle, ReminderKind, SavedNotification, ServiceCatalog } from '../domain/notifications';
+import { isBambu, type Printer } from '../domain/printers';
 import { asError } from '../ha/catalog';
 import { NotificationClient } from '../ha/notifications';
 import type { HomeAssistant, RegistrySnapshot, Unsubscribe } from '../ha/types';
@@ -12,7 +12,8 @@ import { syncSelectValues } from './select-values';
 
 interface TestResult { phase: 'sending' | 'submitted' | 'error'; recipient: string; error?: string }
 
-export class CompletionNotifications extends LitElement {
+abstract class PrinterNotifications extends LitElement {
+  protected abstract readonly kind: ReminderKind;
   static properties = {
     hass: { attribute: false }, printer: { attribute: false }, registry: { attribute: false }, language: { attribute: false },
     compact: { type: Boolean, reflect: true },
@@ -48,6 +49,7 @@ export class CompletionNotifications extends LitElement {
     .compact-summary small { color: var(--bd-muted); }
     summary { color: var(--bd-accent); cursor: pointer; font-size: 12px; }
     details[open] > summary { margin-bottom: 14px; }
+    :host([compact]) { margin-top: 0; }
     :host([compact]) header { padding: 12px 14px; }
     :host([compact]) .body { padding: 14px; }
     @media (max-width:700px) { .fields { grid-template-columns: 1fr; } }
@@ -109,7 +111,7 @@ export class CompletionNotifications extends LitElement {
       this.runtimeId = undefined;
       if (user?.is_admin !== false) void this.initialize(generation);
     } else if (changes.has('hass') && this._saved) {
-      const id = runtimeAutomation(this.hass.states, this.printer.id)?.entity_id;
+      const id = this.runtime?.entity_id;
       if (id !== this.runtimeId) void this.verifyRuntime(this.generation);
     }
   }
@@ -117,6 +119,9 @@ export class CompletionNotifications extends LitElement {
   protected updated(): void { syncSelectValues(this.renderRoot); }
 
   private t(key: Message): string { return text(this.language, key); }
+  private get runtime() {
+    return this.hass && this.printer ? runtimeAutomation(this.hass.states, this.printer.id, this.kind) : undefined;
+  }
   private get targets() {
     return this.hass && this.registry ? discoverNotifyTargets(this.registry, this.hass.states, this._services)
       .filter((target) => this._style === 'standard' || target.kind === 'service') : [];
@@ -146,7 +151,7 @@ export class CompletionNotifications extends LitElement {
     this._error = '';
     this._test = undefined;
     try {
-      const client = new NotificationClient(hass);
+      const client = new NotificationClient(hass, this.kind);
       const [saved, services] = await Promise.all([client.load(printer), client.services()]);
       if (generation !== this.generation) return;
       this._saved = saved;
@@ -166,13 +171,13 @@ export class CompletionNotifications extends LitElement {
   private async verifyRuntime(generation: number): Promise<void> {
     if (generation !== this.generation) return;
     const sequence = ++this.runtimeSequence;
-    const entity = this.hass && this.printer ? runtimeAutomation(this.hass.states, this.printer.id) : undefined;
+    const entity = this.runtime;
     this.runtimeId = entity?.entity_id;
     this._runtimeConfig = undefined;
     this._runtimeError = '';
     if (!entity || !this._saved) return;
     try {
-      const config = await new NotificationClient(this.hass!).loadedConfig(entity.entity_id);
+      const config = await new NotificationClient(this.hass!, this.kind).loadedConfig(entity.entity_id);
       if (generation === this.generation && sequence === this.runtimeSequence) this._runtimeConfig = config;
     } catch (error) {
       if (generation === this.generation && sequence === this.runtimeSequence) this._runtimeError = asError(error).message;
@@ -190,7 +195,7 @@ export class CompletionNotifications extends LitElement {
       if (!target && (this._enabled || !this._saved || destinationKey(this._saved.settings.target) !== this._recipient)) throw new Error(this.t('chooseRecipient'));
       if (this._enabled && !target?.available) throw new Error(this.t('notifyTargetUnavailable'));
       const settings = { enabled: this._enabled, target: target ? { kind: target.kind, id: target.id } : this._saved!.settings.target, language: this.language, style: this._style };
-      const saved = await new NotificationClient(hass).save(printer, settings, this._saved?.config ?? null);
+      const saved = await new NotificationClient(hass, this.kind).save(printer, settings, this._saved?.config ?? null);
       if (generation !== this.generation) return;
       this._saved = saved;
       this._dirty = false;
@@ -213,7 +218,7 @@ export class CompletionNotifications extends LitElement {
     this._test = { phase: 'sending', recipient };
     try {
       if (!target?.available) throw new Error(this.t('notifyTargetUnavailable'));
-      await new NotificationClient(hass).test(printer, {
+      await new NotificationClient(hass, this.kind).test(printer, {
         target: { kind: target.kind, id: target.id }, style: this._style, language: this.language,
       });
       if (generation === this.generation) this._test = { phase: 'submitted', recipient };
@@ -226,7 +231,7 @@ export class CompletionNotifications extends LitElement {
     if (this._saved === undefined) return 'notifyNotLoaded';
     if (this._saved === null) return 'notifyNotConfigured';
     if (!sameConfig(this._runtimeConfig, this._saved.config)) return 'notifyPending';
-    const entity = runtimeAutomation(this.hass!.states, this.printer!.id);
+    const entity = this.runtime;
     if (!entity || !['on', 'off'].includes(entity.state)) return 'notifyRuntimeUnavailable';
     if ((entity.state === 'on') !== this._saved.settings.enabled) return 'notifyStateMismatch';
     return this._saved.settings.enabled ? 'notifyActive' : 'notifyInactive';
@@ -237,17 +242,19 @@ export class CompletionNotifications extends LitElement {
     const admin = this.hass.user?.is_admin !== false;
     const busy = this._loading || this._saving || this._test?.phase === 'sending';
     const target = this.targets.find((candidate) => destinationKey(candidate) === this._recipient);
-    const runtime = runtimeAutomation(this.hass.states, this.printer.id);
+    const runtime = this.runtime;
+    const fault = this.kind === 'fault';
+    const title = this.t(fault ? 'faultNotifications' : 'completionNotifications');
     const status = this.runtimeStatus();
-    return html`<section aria-label=${this.t('completionNotifications')}>
-      <header><h2>${this.t('completionNotifications')}</h2><button ?disabled=${busy || !admin} @click=${() => void (this.unsubscribe ? this.load() : this.initialize(this.generation))}>${this.t('refresh')}</button></header>
+    return html`<section aria-label=${title}>
+      <header><h2>${title}</h2><button ?disabled=${busy || !admin} @click=${() => void (this.unsubscribe ? this.load() : this.initialize(this.generation))}>${this.t('refresh')}</button></header>
       <div class="body">
         ${this.compact ? html`<div class="compact-summary"><span class="status ${status === 'notifyActive' ? 'active' : ''}" role="status">${this.t(admin ? status : 'notifyAdmin')}</span>${this._saved ? html`<small>${this.targets.find((candidate) => destinationKey(candidate) === destinationKey(this._saved!.settings.target))?.label || this._saved.settings.target.id}</small>` : nothing}</div>` : nothing}
         <details ?open=${!this.compact || Boolean(this._error || this._runtimeError)}><summary ?hidden=${!this.compact}>${this.t('notifySettings')}</summary><p>${this.t('notifyHelp')}</p>
         ${!admin ? html`<p role="status">${this.t('notifyAdmin')}</p>` : html`
           ${this._error ? html`<div class="error" role="alert">${this.t('notifyError')}: ${this._error}</div>` : nothing}
           ${this._loading ? html`<p role="status">${this.t('loading')}</p>` : nothing}
-          <label class="check"><input type="checkbox" .checked=${this._enabled} ?disabled=${busy || this._saved === undefined} @change=${(event: Event) => { this._enabled = (event.target as HTMLInputElement).checked; this._dirty = true; }}>${this.t('notifyEnable')}</label>
+          <label class="check"><input type="checkbox" .checked=${this._enabled} ?disabled=${busy || this._saved === undefined} @change=${(event: Event) => { this._enabled = (event.target as HTMLInputElement).checked; this._dirty = true; }}>${this.t(fault ? 'notifyFaultEnable' : 'notifyEnable')}</label>
           <div class="fields">
             <label>${this.t('notifyStyle')}<select aria-label=${this.t('notifyStyle')} data-value=${this._style} ?disabled=${busy || this._saved === undefined} @change=${(event: Event) => { this._style = (event.target as HTMLSelectElement).value as NotificationStyle; this._recipient = ''; this._dirty = true; this._test = undefined; }}><option value="android_alarm">${this.t('notifyAlarm')}</option><option value="android_tts">${this.t('notifySpeech')}</option><option value="standard">${this.t('notifyStandard')}</option></select></label>
             <label>${this.t('notifyRecipient')}<select aria-label=${this.t('notifyRecipient')} data-value=${this._recipient} ?disabled=${busy || this._saved === undefined} @change=${(event: Event) => { this._recipient = (event.target as HTMLSelectElement).value; this._dirty = true; this._test = undefined; }}>
@@ -262,7 +269,7 @@ export class CompletionNotifications extends LitElement {
           ${this._runtimeError ? html`<div class="error" role="alert">${this.t('notifyRuntimeError')}: ${this._runtimeError}</div>` : nothing}
           ${this._style === 'android_alarm' ? html`<p class="helper">${this.t('notifyAlarmHelp')}</p>` : nothing}
           ${this._style === 'android_tts' ? html`<p class="helper">${this.t('notifySpeechHelp')}</p>` : nothing}
-          <p class="helper">${this.t('notifyReliability')}</p>
+          <p class="helper">${this.t(fault ? (isBambu(this.printer) ? 'alertsScopeHelp' : 'crealityAlerts') : 'notifyReliability')}</p>
           ${runtime ? html`<button class="automation" @click=${() => this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: runtime.entity_id }, bubbles: true, composed: true }))}>${this.t('notifyViewAutomation')} · ${runtime.state}</button>` : nothing}
         `}
         </details>
@@ -270,4 +277,13 @@ export class CompletionNotifications extends LitElement {
   }
 }
 
+export class CompletionNotifications extends PrinterNotifications {
+  protected readonly kind = 'finish';
+}
+
+export class FaultNotifications extends PrinterNotifications {
+  protected readonly kind = 'fault';
+}
+
 customElements.define('bambu-completion-notifications', CompletionNotifications);
+customElements.define('bambu-fault-notifications', FaultNotifications);

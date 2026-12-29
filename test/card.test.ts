@@ -9,6 +9,57 @@ import { fixtureHass, fixtureRegistry, project, slicedProject } from './fixtures
 afterEach(() => { document.body.replaceChildren(); vi.useRealTimers(); });
 
 describe('complete dashboard', () => {
+  it('keeps the studio view separate from printer counts, choices, filters and detail', async () => {
+    const card = new BambuDashboardCard();
+    const hass = fixtureHass();
+    const calls = vi.spyOn(hass, 'callWS');
+    const entity = 'camera.workshop';
+    hass.states[entity] = { entity_id: entity, state: 'idle', attributes: { friendly_name: 'Studio', supported_features: 2 } };
+    card.hass = hass;
+    document.body.append(card);
+    const root = card.shadowRoot!;
+    await vi.waitFor(() => expect(root.querySelectorAll('.printer-card')).toHaveLength(2));
+    expect(root.querySelector('.studio-camera')).toBeNull();
+    card.setConfig({ type: 'custom:bambu-dashboard-card', studio_camera: entity });
+    await card.updateComplete;
+    expect(root.querySelectorAll('.printer-grid > article')).toHaveLength(3);
+    expect(root.querySelector('.stats b')!.textContent).toBe('2');
+    expect(root.querySelector('.studio-camera h2')!.textContent).toContain('Studio');
+    expect(root.querySelector('.studio-camera bambu-dashboard-camera')).toHaveProperty('entity', entity);
+    const filters = root.querySelectorAll<HTMLButtonElement>('.fleet-filters button');
+    filters[1].click();
+    await card.updateComplete;
+    expect(root.querySelector('.studio-camera')).toBeNull();
+    filters[0].click();
+    await card.updateComplete;
+    expect(root.querySelector('.studio-camera')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('.printer-card .card-heading')!.click();
+    await card.updateComplete;
+    expect(root.querySelector('.studio-camera')).toBeNull();
+    expect(calls.mock.calls.some(([msg]) => msg.type === 'frontend/set_user_data')).toBe(false);
+  });
+
+  it('rejects stream URLs and shows a studio camera only when its own entity is ready', async () => {
+    const card = new BambuDashboardCard();
+    const config = { type: 'custom:bambu-dashboard-card', studio_camera: 'camera.workshop' };
+    expect(() => card.setConfig({ ...config, studio_camera: 'rtsp://example.org/live' })).toThrow(/studio_camera/);
+    card.setConfig(config);
+    const hass = fixtureHass();
+    card.hass = hass;
+    document.body.append(card);
+    const root = card.shadowRoot!;
+    const player = () => root.querySelector('.studio-camera bambu-dashboard-camera');
+    await vi.waitFor(() => expect(root.querySelector('.studio-camera .camera-source-message')).not.toBeNull());
+    expect(player()).toBeNull();
+    for (const state of ['idle', 'unavailable', 'unknown', 'streaming']) {
+      const camera = { entity_id: config.studio_camera, state, attributes: {} };
+      card.hass = { ...hass, states: { ...hass.states, [config.studio_camera]: camera } };
+      await card.updateComplete;
+      if (['idle', 'streaming'].includes(state)) expect(player()).toHaveProperty('entity', config.studio_camera);
+      else expect(player()).toBeNull();
+    }
+  });
+
   it('labels filament groups by the actual AMS model and keeps external-spool colors with their printer', async () => {
     const registry = fixtureRegistry();
     Object.assign(registry.devices.find((device) => device.id === 'ams-one')!, { name_by_user: 'My feeder', model: 'AMS Lite' });

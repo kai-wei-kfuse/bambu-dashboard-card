@@ -50,6 +50,28 @@ function save(element: BambuPrinterCamera) { element.querySelector<HTMLButtonEle
 function camera(element: Element) { return element.querySelector('bambu-dashboard-camera') as HTMLElement & { entity: string }; }
 
 describe('per-printer camera selection', () => {
+  it('hides an unequipped printer without mounting a player, and keeps the picker available to restore it', async () => {
+    const api = backend();
+    const tile = await api.mount();
+    await open(tile);
+    await choose(tile, 'none');
+    expect(camera(tile).entity).toBe('camera.one_camera');
+    save(tile);
+    await vi.waitFor(() => expect(tile.querySelector('.camera-off.tile')).not.toBeNull());
+    expect(camera(tile)).toBeNull();
+    expect(tile.querySelector('.preview')).toBeNull();
+    const detail = await api.mount(0, 'detail');
+    expect(camera(detail)).toBeNull();
+    expect(camera(await api.mount(1)).entity).toBe('camera.two_camera');
+    await open(detail);
+    expect(detail.querySelector('select')!.value).toBe('none');
+    await choose(detail, '');
+    save(detail);
+    await vi.waitFor(() => expect(camera(detail)?.entity).toBe('camera.one_camera'));
+    expect(camera(await api.mount()).entity).toBe('camera.one_camera');
+    expect(api.hass.callService).not.toHaveBeenCalled();
+  });
+
   it('offers an empty-state setup entry without treating built-in printer cameras as external', async () => {
     const api = backend(false);
     const element = await api.mount();
@@ -57,7 +79,7 @@ describe('per-printer camera selection', () => {
     await open(element);
     expect(element.querySelector('dialog')!.open).toBe(true);
     expect(element.textContent).toContain('No external HA cameras found');
-    expect(element.querySelectorAll('select option')).toHaveLength(1);
+    expect([...element.querySelectorAll<HTMLOptionElement>('select option')].map((item) => item.value)).toEqual(['', 'none']);
     expect(element.querySelector('a')!.getAttribute('href')).toBe('/config/integrations/dashboard');
     element.querySelector<HTMLButtonElement>('.dialog-footer .button:not(.primary)')!.click();
     await element.updateComplete;

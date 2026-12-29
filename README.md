@@ -4,7 +4,9 @@ A multi-printer dashboard for Home Assistant, built with TypeScript and Lit. Man
 
 **New in [v0.2.0](https://github.com/kai-wei-kfuse/bambu-dashboard-card/releases/tag/v0.2.0):** [monitor Creality printers](docs/installation.md#creality-monitoring) alongside Bambu printers, switch between [60 bundled locales](docs/installation.md#languages) and keep using Recent files when a cached project is empty. Thanks to @Ralle1968 for the German translation and @normanrade for the cache report.
 
-Verified telemetry on HA 2026.10.2 with A1 / AMS Lite and Ender-3 V3 Mega (F027). Creality monitoring is read-only. Physical controls, external-camera playback and broader model coverage still need hardware validation. Most new translations are machine-assisted and welcome corrections.
+**Unreleased:** Configure [fault alerts](docs/installation.md#fault-reminders) separately from completion reminders, add [studio cameras](docs/installation.md#studio-camera) to the overview, hide an unused camera and open the [connection settings](docs/installation.md#switch-a-bambu-printer-between-lan-and-cloud) for a specific Bambu printer. These changes are not part of v0.2.0.
+
+Verified telemetry on HA 2026.10.2 with A1 / AMS Lite and Ender-3 V3 Mega (F027). Creality monitoring is read-only. Physical printer controls and broader model coverage still need hardware validation. Most new translations are machine-assisted and welcome corrections.
 
 [简体中文](README.zh-CN.md) · [Install with HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=kai-wei-kfuse&repository=bambu-dashboard-card&category=plugin) · [Report an issue](https://github.com/kai-wei-kfuse/bambu-dashboard-card/issues/new/choose)
 

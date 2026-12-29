@@ -10,7 +10,10 @@ import { text } from './i18n';
 import type { Language, Message } from './i18n';
 import { icon } from './icons';
 import { syncSelectValues } from './select-values';
-import './media';
+import { cameraPicture, cameraSetup, cameraStatus } from './camera-view';
+
+const NO_CAMERA = 'none';
+const selection = (preference?: CameraPreference) => preference?.hidden ? NO_CAMERA : preference?.entityId || '';
 
 export class BambuPrinterCamera extends LitElement {
   static properties = {
@@ -55,7 +58,7 @@ export class BambuPrinterCamera extends LitElement {
   private t(key: Message): string { return text(this.language, key); }
   private get options(): CameraSource[] { return this.hass && this.registry ? externalCameras(this.hass.states, this.registry) : []; }
   private get source(): CameraSource | undefined {
-    return this.hass && this.printer && this.registry && this._preference
+    return this.hass && this.printer && this.registry && this._preference && !this._preference.hidden
       ? resolveCameraSource(this.printer, this._preference, this.hass.states, this.registry) : undefined;
   }
 
@@ -68,7 +71,7 @@ export class BambuPrinterCamera extends LitElement {
       const preference = await new CameraSourceClient(hass).load(printerId);
       if (generation !== this.generation) return;
       this._preference = preference;
-      this._choice = preference.entityId || '';
+      this._choice = selection(preference);
     } catch (error) {
       if (generation === this.generation) this._error = asError(error).message;
     } finally {
@@ -77,7 +80,7 @@ export class BambuPrinterCamera extends LitElement {
   }
 
   private openPicker(): void {
-    this._choice = this._preference?.entityId || '';
+    this._choice = selection(this._preference);
     if (this._preference) this._error = '';
     this._open = true;
   }
@@ -88,7 +91,8 @@ export class BambuPrinterCamera extends LitElement {
     if (this._saving || !this._preference) return;
     const generation = this.generation;
     const printerId = this.printer!.id;
-    const preference: CameraPreference = { version: 1, entityId: this._choice || null };
+    const preference: CameraPreference = this._choice === NO_CAMERA
+      ? { version: 1, entityId: null, hidden: true } : { version: 1, entityId: this._choice || null };
     this._saving = true;
     this._error = '';
     try {
@@ -111,18 +115,17 @@ export class BambuPrinterCamera extends LitElement {
   private picture(source?: CameraSource) {
     if (this._loading || (!source && !this._error)) return html`<div class="camera-source-message" role="status">${this.t('loading')}</div>`;
     if (!source) return html`<div class="camera-source-message error" role="alert">${this.t('cameraLoadError')}: ${this._error}<button class="button small" @click=${() => void this.load()}>${this.t('retry')}</button></div>`;
-    if (source.status !== 'ready') return html`<div class="camera-source-message" role="status">${icon('camera')}<span>${this.status(source)}</span><small>${source.name}</small></div>`;
-    return html`<bambu-dashboard-camera .hass=${this.hass} .entity=${source.entityId!}></bambu-dashboard-camera>`;
+    return cameraPicture(this.hass!, source, this.language);
   }
 
   private status(source: CameraSource): string {
-    return source.status === 'missing' ? this.t(source.external ? 'cameraMissing' : 'cameraBuiltinMissing') : this.t(source.status === 'ready' ? 'ready' : source.status);
+    return cameraStatus(this.language, source);
   }
 
   private picker() {
     if (!this._open) return nothing;
     const options = this.options;
-    const missing = this._choice && !options.some((source) => source.entityId === this._choice);
+    const missing = this._choice && this._choice !== NO_CAMERA && !options.some((source) => source.entityId === this._choice);
     const missingSource = missing && this.hass && this.printer && this.registry
       ? resolveCameraSource(this.printer, { version: 1, entityId: this._choice }, this.hass.states, this.registry) : undefined;
     return html`<dialog class="dialog camera-picker" aria-label=${this.t('externalCamera')} @cancel=${(event: Event) => { event.preventDefault(); this.closePicker(); }} @click=${(event: Event) => { if (event.target === event.currentTarget) this.closePicker(); }}><div>
@@ -132,16 +135,21 @@ export class BambuPrinterCamera extends LitElement {
         ${this._error ? html`<div class="banner error" role="alert"><div class="copy">${this._error}</div>${!this._preference ? html`<button class="button small" ?disabled=${this._loading} @click=${() => void this.load()}>${this.t('retry')}</button>` : nothing}</div>` : nothing}
         <label class="field"><span>${this.t('cameraSource')}</span><select aria-label=${this.t('cameraSource')} data-value=${this._choice} ?disabled=${this._loading || this._saving || !this._preference} @change=${(event: Event) => { this._choice = (event.target as HTMLSelectElement).value; this._error = ''; }}>
           <option value="">${this.t('builtinCamera')}</option>
+          <option value=${NO_CAMERA}>${this.t('noCamera')}</option>
           ${missing ? html`<option value=${this._choice} disabled>${this._choice} · ${missingSource ? this.status(missingSource) : this.t('cameraMissing')}</option>` : nothing}
           ${options.map((source) => html`<option value=${source.entityId!}>${source.name} · ${source.entityId}${source.status === 'ready' ? '' : ` · ${this.status(source)}`}</option>`)}
         </select></label>
-        ${!options.length ? html`<div class="camera-setup-empty"><b>${this.t('cameraNone')}</b><p>${this.t('cameraSetupHelp')}</p><a href="/config/integrations/dashboard" target="_blank" rel="noopener">${this.t('cameraSetupLink')} ↗</a></div>` : nothing}
+        ${!options.length ? cameraSetup(this.language) : nothing}
         <p class="helper">${this.t('cameraAccountHelp')}</p>
       </div><div class="dialog-footer"><button class="button" ?disabled=${this._saving} @click=${() => this.closePicker()}>${this.t('cancel')}</button><button class="button primary" ?disabled=${this._loading || this._saving || !this._preference} @click=${() => void this.save()}>${this.t(this._saving ? 'saving' : 'cameraSave')}</button></div>
     </div></dialog>`;
   }
 
   protected render() {
+    if (this._preference?.hidden) {
+      return html`<div class="camera-off ${this.variant}"><button class="button small camera-source-entry"
+        @click=${() => this.openPicker()}>${icon('camera')}${this.t('cameraSource')}</button></div>${this.picker()}`;
+    }
     const source = this.source;
     const label = this.t(source ? (source.external ? 'externalCamera' : 'builtinCamera') : (this._error ? 'cameraLoadError' : 'loading'));
     const kind = source ? (source.external ? 'external' : 'builtin') : 'pending';

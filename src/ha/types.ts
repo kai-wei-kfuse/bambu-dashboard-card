@@ -1,4 +1,5 @@
 import type { Language } from '../ui/i18n';
+import type { PanTiltMap } from '../domain/cameras';
 
 export interface HassEntity {
   entity_id: string;
@@ -22,6 +23,7 @@ export interface DeviceEntry {
 
 export interface EntityEntry {
   entity_id: string;
+  config_entry_id?: string | null;
   device_id?: string | null;
   platform?: string;
   translation_key?: string | null;
@@ -45,6 +47,7 @@ export interface HassConnection {
 }
 
 export interface HomeAssistant {
+  panelUrl: string;
   states: Record<string, HassEntity>;
   language: string;
   connection: HassConnection;
@@ -62,6 +65,8 @@ export interface CardConfig {
   discovery?: 'auto' | 'selected';
   devices?: string[];
   default_device?: string;
+  studio_camera?: string;
+  studio_ptz?: PanTiltMap;
   language?: 'auto' | Language;
 }
 

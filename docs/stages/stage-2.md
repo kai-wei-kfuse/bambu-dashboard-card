@@ -1,8 +1,8 @@
-# Stage 2 — completion notifications and release validation
+# Stage 2 — notifications and release validation
 
-Version: 1.19
+Version: 1.30
 
-## Current Plan (v1.19)
+## Current Plan (v1.30)
 
 The prior Stage 2 release-validation-only scope in development order v1.0 is superseded by the user-requested notification scope in [change proposal 002](../initial-changes/002-completion-notifications.md) and [ADR 002](../adr/002-native-completion-notifications.md). Existing release checks remain required.
 
@@ -31,7 +31,14 @@ The prior Stage 2 release-validation-only scope in development order v1.0 is sup
 - [x] Verify Mega telemetry, temperature history and mixed-device discovery on HA (v1.18).
 - [ ] Verify live camera playback and preview images on the Mega.
 - [x] Prepare v0.2.0 (v1.19): isolate empty cached files, include the German contribution and 60 bundled locales, and ship Creality monitoring. See [ADR 011](../adr/011-cache-and-locales.md). The GitHub Release records publication and assets.
+- [x] Add and verify an optional independent studio camera on the unfiltered fleet overview (v1.20, [ADR 012](../adr/012-studio-camera.md)).
+- [x] Add preview, naming and management of multiple independent overview cameras (v1.21, [ADR 013](../adr/013-studio-camera-management.md)).
+- [x] Implement and test single-step studio camera controls (v1.22, [ADR 014](../adr/014-studio-pan-tilt.md)).
+- [x] Confirm physical movement with a compatible pan/tilt provider.
+- [x] Improve overview camera startup, hide unequipped sources and expose HA preload (v1.23, [ADR 015](../adr/015-camera-startup.md)).
+- [x] Link each Bambu printer to its HA connection settings from the fleet and detail views (v1.24, [ADR 016](../adr/016-printer-connection-settings.md)).
 - [ ] Publish a stable release after the remaining validation.
+- [x] Add independent Bambu and Creality fault reminders with the shared phone delivery options (v1.30, [ADR 019](../adr/019-fault-reminders.md)). Verified the loaded rules separately from physical delivery.
 
 ## Revision History
 
@@ -57,3 +64,9 @@ The prior Stage 2 release-validation-only scope in development order v1.0 is sup
 | 1.17 | 2026-12-19 | Extend Stage 2 with read-only Creality monitoring per proposal 003 and ADR 010. Preserve existing Bambu commands and release checks. |
 | 1.18 | 2026-12-19 | Record successful HA telemetry and mixed-fleet verification separately from pending media checks. |
 | 1.19 | 2026-12-19 | Add the v0.2.0 milestone and the cache and localization changes from issues #7 and #8 per ADR 011. Hardware and clean-install acceptance stay open. |
+| 1.20 | 2026-12-21 | Add the shared studio camera and enlarged view per [ADR 012](../adr/012-studio-camera.md). Retain ADR 007's per-printer camera choices. |
+| 1.21 | 2026-12-21 | Extend ADR 012 with per-user studio camera lists and visual setup per [ADR 013](../adr/013-studio-camera-management.md). |
+| 1.22 | 2026-12-21 | Add optional studio camera direction controls per [ADR 014](../adr/014-studio-pan-tilt.md) and proposal 004. |
+| 1.23 | 2026-12-23 | Extend ADR 007 and ADR 013 for camera startup, explicit hidden sources and HA preload per [ADR 015](../adr/015-camera-startup.md). |
+| 1.24 | 2026-12-23 | Extend ADR 008 and ADR 009 with per-printer navigation to the native HA connection options per [ADR 016](../adr/016-printer-connection-settings.md). |
+| 1.30 | 2026-12-29 | Add per-printer fault automations per [proposal 006](../initial-changes/006-printer-fault-reminders.md) and [ADR 019](../adr/019-fault-reminders.md). |

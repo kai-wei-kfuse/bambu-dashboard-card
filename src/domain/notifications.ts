@@ -1,10 +1,12 @@
 import { findEntity, isBambu } from './printers';
+import { bambuFaultKeys, faultState } from './diagnostics';
 import type { Printer } from './printers';
 import type { HassEntity, RegistrySnapshot } from '../ha/types';
 import { languages, text, type Language } from '../ui/i18n';
 
 export type NotifyDestination = { kind: 'entity' | 'service'; id: string };
 export type NotificationStyle = 'standard' | 'android_alarm' | 'android_tts';
+export type ReminderKind = 'finish' | 'fault';
 export interface NotifyTarget extends NotifyDestination { label: string; available: boolean }
 export interface NotificationSettings { enabled: boolean; target: NotifyDestination; language: Language; style: NotificationStyle }
 export type AutomationConfig = Record<string, unknown>;
@@ -16,20 +18,31 @@ export interface NotificationAction {
   data: { title: string; message: string; data?: { ttl: number; priority: string; channel?: string; media_stream?: string; tts_text?: string } };
 }
 
-const OWNER = 'Managed by Bambu Dashboard Card: completion-notification/v1/';
+const reminders = {
+  finish: { owner: 'completion', alias: 'Print complete', title: 'completedTitle' },
+  fault: { owner: 'fault', alias: 'Printer fault', title: 'faultNotifications' },
+} as const;
+
+function owner(printerId: string, kind: ReminderKind): string {
+  return `Managed by Bambu Dashboard Card: ${reminders[kind].owner}-notification/v1/${printerId}`;
+}
 
 function identifier(value: string): string {
   if (!/^[a-zA-Z0-9_-]+$/.test(value)) throw new Error('Invalid registered device identifier.');
   return value;
 }
 
-function sensorId(value: string): string {
-  if (!/^sensor\.[a-z0-9_]+$/.test(value)) throw new Error('Invalid registered sensor entity ID.');
-  return value;
+function sensor(printer: Printer, key: string, domain = 'sensor'): string | undefined {
+  const entry = findEntity(printer.entities, key, domain)?.entry;
+  if (!entry) return;
+  if (entry.device_id !== printer.id || entry.platform !== printer.platform || !/^(?:binary_)?sensor\.[a-z0-9_]+$/.test(entry.entity_id)) {
+    throw new Error(`Invalid registered ${key.replaceAll('_', '-')} sensor for this printer.`);
+  }
+  return entry.entity_id;
 }
 
-export function automationId(printerId: string): string {
-  return `bambu_dashboard_finish_${identifier(printerId)}`;
+export function automationId(printerId: string, kind: ReminderKind = 'finish'): string {
+  return `bambu_dashboard_${kind}_${identifier(printerId)}`;
 }
 
 export function destinationKey(target: NotifyDestination): string { return `${target.kind}:${target.id}`; }
@@ -69,32 +82,69 @@ function reminderText(template: string, printer: string, project = ''): string {
   return template.replace(/\{(printer|project)\}/g, (_, key) => key === 'printer' ? printer : project);
 }
 
-export function buildTestNotification(printer: Printer, settings: Omit<NotificationSettings, 'enabled'>): NotificationAction {
+export function buildTestNotification(printer: Printer, settings: Omit<NotificationSettings, 'enabled'>, kind: ReminderKind = 'finish'): NotificationAction {
+  const prefix = kind === 'fault' ? text(settings.language, 'faultNotifications') + ' · ' : '';
   return notificationAction(settings, {
-    title: text(settings.language, 'testTitle'),
-    message: reminderText(text(settings.language, 'testMessage'), printer.name),
+    title: prefix + text(settings.language, 'testTitle'),
+    message: prefix + reminderText(text(settings.language, 'testMessage'), printer.name),
   });
 }
 
-export function buildNotificationAutomation(printer: Printer, settings: NotificationSettings): AutomationConfig {
+function completionRule(printer: Printer, status: string, deviceName: string, language: Language) {
   if (!isBambu(printer)) throw new Error('Completion automations require a Bambu printer.');
-  const status = findEntity(printer.entities, 'print_status');
-  if (!status || status.entry.device_id !== printer.id) throw new Error('The printer has no registered print-status sensor.');
-  const id = identifier(printer.id);
-  const task = findEntity(printer.entities, 'subtask_name');
-  if (task && task.entry.device_id !== printer.id) throw new Error('The project sensor does not belong to this printer.');
-  const name = `{{ device_attr('${id}', 'name_by_user') or device_attr('${id}', 'name') or 'Bambu Lab' }}`;
-  const project = task ? `{{ states('${sensorId(task.entry.entity_id)}') }}` : '';
-  const action = notificationAction(settings, {
-    title: text(settings.language, 'completedTitle'),
-    message: reminderText(text(settings.language, 'completedMessage'), name, project),
-  });
+  const task = sensor(printer, 'subtask_name');
+  const project = task ? `{{ states('${task}') }}` : '';
   return {
-    id: automationId(id), alias: `Bambu Dashboard · Print complete · ${printer.name}`,
-    description: `${OWNER}${id}`, initial_state: settings.enabled,
-    triggers: [{ trigger: 'state', entity_id: sensorId(status.entry.entity_id), from: ['running', 'pause'], to: 'finish' }],
+    triggers: [{ trigger: 'state', entity_id: status, from: ['running', 'pause'], to: 'finish' }],
     conditions: [],
-    actions: [action],
+    message: reminderText(text(language, 'completedMessage'), `{{ ${deviceName} }}`, project),
+  };
+}
+
+function faultRule(printer: Printer, status: string, deviceName: string, language: Language) {
+  const bambu = isBambu(printer);
+  const signals = [`is_state('${status}', '${faultState(printer)}')`];
+  const checks = [
+    'trigger.from_state is not none',
+    "trigger.from_state.state not in ['unknown', 'unavailable', 'offline']",
+    `states('${status}') not in ['unknown', 'unavailable', 'offline', 'off']`,
+  ];
+  if (bambu) {
+    for (const key of bambuFaultKeys) {
+      const id = sensor(printer, key, 'binary_sensor');
+      if (id) signals.push(`is_state('${id}', 'on')`);
+    }
+    const online = sensor(printer, 'online', 'binary_sensor');
+    if (online) checks.push(`is_state('${online}', 'on')`);
+  } else {
+    checks.push("trigger.from_state.state != 'off'");
+  }
+  const name = bambu && sensor(printer, 'printer_name');
+  const label = name ? `states('${name}') if has_value('${name}') else ${deviceName}` : deviceName;
+  const detail = bambu
+    ? "a.get('error') or a.get('1-Error') or a.get('code') or a.get('1-Code')"
+    : "a.get('error_code')";
+  // The template trigger arms on false. Simultaneous status, HMS and print
+  // errors count as one episode until all asserted signals have cleared.
+  return {
+    triggers: [{ trigger: 'template', value_template: `{{ ${signals.join(' or ')} }}` }],
+    conditions: [{ condition: 'template', value_template: `{{ ${checks.join(' and ')} }}` }],
+    message: reminderText(text(language, 'faultMessage'), `{{ ${label} }}`) +
+      ` {% set a = trigger.to_state.attributes %}{{ ${detail} or '' }}`,
+  };
+}
+
+export function buildNotificationAutomation(printer: Printer, settings: NotificationSettings, kind: ReminderKind = 'finish'): AutomationConfig {
+  const id = identifier(printer.id);
+  const status = sensor(printer, 'print_status');
+  if (!status) throw new Error('The printer has no registered print-status sensor.');
+  const name = `device_attr('${id}', 'name_by_user') or device_attr('${id}', 'name') or '${isBambu(printer) ? 'Bambu Lab' : 'Creality'}'`;
+  const rule = (kind === 'finish' ? completionRule : faultRule)(printer, status, name, settings.language);
+  return {
+    id: automationId(id, kind), alias: `Bambu Dashboard · ${reminders[kind].alias} · ${printer.name}`,
+    description: owner(id, kind), initial_state: settings.enabled,
+    triggers: rule.triggers, conditions: rule.conditions,
+    actions: [notificationAction(settings, { title: text(settings.language, reminders[kind].title), message: rule.message })],
     mode: 'queued',
   };
 }
@@ -112,8 +162,8 @@ export function sameConfig(left: unknown, right: unknown): boolean {
   return keys.length === Object.keys(right).length && keys.every((key) => Object.hasOwn(right, key) && sameConfig(left[key], right[key]));
 }
 
-export function parseNotificationAutomation(printer: Printer, value: unknown): SavedNotification {
-  if (!isRecord(value) || value.id !== automationId(printer.id) || value.description !== `${OWNER}${printer.id}`) {
+export function parseNotificationAutomation(printer: Printer, value: unknown, kind: ReminderKind = 'finish'): SavedNotification {
+  if (!isRecord(value) || value.id !== automationId(printer.id, kind) || value.description !== owner(printer.id, kind)) {
     throw new Error('This automation ID is owned by another configuration. It will not be overwritten.');
   }
   const actions = value.actions;
@@ -125,17 +175,17 @@ export function parseNotificationAutomation(printer: Printer, value: unknown): S
   const data = action && isRecord(action.data) ? action.data : undefined;
   const style: NotificationStyle = data?.message === 'TTS' && isRecord(data.data) && data.data.media_stream === 'alarm_stream'
     ? 'android_tts' : data?.data !== undefined ? 'android_alarm' : 'standard';
-  const language = languages.find((code) => text(code, 'completedTitle') === title);
+  const language = languages.find((code) => text(code, reminders[kind].title) === title);
   if (typeof value.initial_state !== 'boolean' || !language || typeof value.alias !== 'string') {
     throw new Error('The managed notification automation was customized or has an unsupported version. Duplicate it before editing.');
   }
   const settings: NotificationSettings = { enabled: value.initial_state, target, language, style };
-  const expected = { ...buildNotificationAutomation(printer, settings), alias: value.alias };
+  const expected = { ...buildNotificationAutomation(printer, settings, kind), alias: value.alias };
   if (!sameConfig(value, expected)) throw new Error('The managed notification automation was customized or its sensor IDs changed. Review it in HA before saving.');
   return { config: value, settings };
 }
 
-export function runtimeAutomation(states: Record<string, HassEntity>, printerId: string): HassEntity | undefined {
-  const id = automationId(printerId);
+export function runtimeAutomation(states: Record<string, HassEntity>, printerId: string, kind: ReminderKind = 'finish'): HassEntity | undefined {
+  const id = automationId(printerId, kind);
   return Object.values(states).find((entity) => entity.entity_id.startsWith('automation.') && entity.attributes.id === id);
 }

@@ -6,6 +6,56 @@ import { diagnosticFixture } from './diagnostic-fixtures';
 afterEach(() => document.body.replaceChildren());
 
 describe('diagnostic detail blocks', () => {
+  it('opens the matching HA entry for each A1 even offline, without sending a printer command', async () => {
+    const api = diagnosticFixture({ user: { is_admin: true }, callService: vi.fn(), callApi: vi.fn().mockResolvedValue([]) });
+    for (const entry of api.registry.entities) {
+      entry.config_entry_id = entry.translation_key === 'print_status' ? 'entry-' + entry.device_id : 'unrelated';
+    }
+    api.hass.states['binary_sensor.one_online'].state = 'off';
+    api.hass.states['sensor.one_print_status'].state = 'offline';
+    const card = new BambuDashboardCard();
+    card.setConfig({ type: 'custom:bambu-dashboard-card', language: 'zh' });
+    card.hass = api.hass;
+    document.body.append(card);
+    const root = card.shadowRoot!;
+    const link = (node: ParentNode) => node.querySelector('.connection-settings')?.getAttribute('href');
+    const path = '/config/integrations/integration/bambu_lab?config_entry=entry-printer-';
+    await vi.waitFor(() => expect(root.querySelectorAll('.tile-health .connection-settings')).toHaveLength(2));
+    const tiles = [...root.querySelectorAll('.printer-card')];
+    const offline = tiles.find((tile) => tile.textContent!.includes('Workshop'))!;
+    expect(offline.querySelector('.tile-diagnostics')?.textContent).toContain('离线');
+    expect(link(offline)).toBe(path + 'one');
+    expect(link(tiles.find((tile) => tile !== offline)!)).toBe(path + 'two');
+    offline.querySelector<HTMLButtonElement>('.card-heading')!.click();
+    await vi.waitFor(() => expect(link(root.querySelector('.device-health')!)).toBe(path + 'one'));
+    const second = [...root.querySelectorAll<HTMLButtonElement>('.printer-link')].find((item) => item.textContent!.includes('Studio'))!;
+    second.click();
+    await vi.waitFor(() => expect(link(root.querySelector('.device-health')!)).toBe(path + 'two'));
+    card.hass = { ...api.hass, user: { is_admin: false } };
+    await vi.waitFor(() => expect(root.querySelector('.connection-settings')).toBeNull());
+    expect(api.hass.callService).not.toHaveBeenCalled();
+  });
+
+  it('omits connection links for missing or ambiguous owners and users without admin rights', async () => {
+    const api = diagnosticFixture({ user: { is_admin: true } });
+    const status = api.registry.entities.find((entry) => entry.entity_id === 'sensor.one_print_status')!;
+    status.config_entry_id = 'target';
+    api.registry.entities.push({ ...status, entity_id: 'sensor.alternate_print_status', config_entry_id: 'other' });
+    const card = new BambuDashboardCard();
+    card.hass = api.hass;
+    document.body.append(card);
+    const root = card.shadowRoot!;
+    await vi.waitFor(() => expect(root.querySelectorAll('.tile-health')).toHaveLength(2));
+    expect(root.querySelector('.connection-settings')).toBeNull();
+    api.registry.entities.pop();
+    card.hass = { ...api.hass, user: { is_admin: false } };
+    await card.updateComplete;
+    expect(root.querySelector('.connection-settings')).toBeNull();
+    card.hass = api.hass;
+    await card.updateComplete;
+    expect(root.querySelectorAll('.connection-settings')).toHaveLength(1);
+  });
+
   it('shows alarms, rejected help links and offline uncertainty without an all-clear badge', async () => {
     const api = diagnosticFixture();
     api.hass.states['binary_sensor.one_hms_errors'].state = 'on';
@@ -43,7 +93,7 @@ describe('diagnostic detail blocks', () => {
     expect(element.textContent).toContain('已禁用');
   });
 
-  it('adds exactly four stable draggable cards while extending existing stage/fan information', async () => {
+  it('keeps diagnostics and both reminders as independent draggable cards for each A1', async () => {
     const api = diagnosticFixture({ callApi: vi.fn().mockResolvedValue([]) });
     api.registry.devices.push({ id: 'external-one', name: 'External', model: 'External Spool', via_device_id: 'printer-one' });
     api.registry.entities.push({ entity_id: 'sensor.one_external_spool', device_id: 'external-one', platform: 'bambu_lab', translation_key: 'external_spool' });
@@ -55,15 +105,15 @@ describe('diagnostic detail blocks', () => {
     document.body.append(dashboard);
     await vi.waitFor(() => expect(dashboard.shadowRoot!.querySelectorAll('.printer-link')).toHaveLength(2));
     [...dashboard.shadowRoot!.querySelectorAll<HTMLButtonElement>('.printer-link')].find((button) => button.textContent!.includes('Workshop'))!.click();
-    await vi.waitFor(() => expect(dashboard.shadowRoot!.querySelectorAll('[data-layout-id]')).toHaveLength(11));
+    await vi.waitFor(() => expect(dashboard.shadowRoot!.querySelectorAll('[data-layout-id]')).toHaveLength(12));
     const root = dashboard.shadowRoot!;
-    for (const id of ['alerts', 'temperature-history', 'device-health', 'recent-events']) expect(root.querySelector(`[data-layout-id="${id}"]`)).not.toBeNull();
+    for (const id of ['alerts', 'temperature-history', 'device-health', 'recent-events', 'notifications', 'fault-notifications']) expect(root.querySelector(`[data-layout-id="${id}"]`)).not.toBeNull();
     expect(root.querySelector('.job-stage')!.textContent).toContain('预热热床');
     expect(root.querySelector('.detail-metrics')!.textContent).toContain('热端风扇');
     [...root.querySelectorAll<HTMLButtonElement>('.layout-actions button')].find((button) => button.textContent!.includes('编辑布局'))!.click();
-    await vi.waitFor(() => expect(root.querySelectorAll('.layout-card-content[inert]')).toHaveLength(11));
-    expect(root.querySelectorAll('[data-layout-handle]')).toHaveLength(11);
+    await vi.waitFor(() => expect(root.querySelectorAll('.layout-card-content[inert]')).toHaveLength(12));
+    expect(root.querySelectorAll('[data-layout-handle]')).toHaveLength(12);
     [...root.querySelectorAll<HTMLButtonElement>('.printer-link')].find((button) => button.textContent!.includes('Studio'))!.click();
-    await vi.waitFor(() => expect(root.querySelectorAll('[data-layout-id]')).toHaveLength(10));
+    await vi.waitFor(() => expect(root.querySelectorAll('[data-layout-id]')).toHaveLength(11));
   });
 });
